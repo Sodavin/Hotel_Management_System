@@ -9,9 +9,22 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    --font-serif:
+        'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --font-mono:
+        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
+
+    --color-gold: var(--gold);
+    --color-gold-foreground: var(--gold-foreground);
+    --color-gold-muted: var(--gold-muted);
+    --color-ivory: var(--ivory);
+    --color-espresso: var(--espresso);
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -95,6 +108,11 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.87 0 0);
+    --gold: #b5893d;
+    --gold-foreground: #ffffff;
+    --gold-muted: #f5efe2;
+    --ivory: #faf8f5;
+    --espresso: #1c1917;
 }
 
 .dark {
@@ -130,8 +148,208 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(0.269 0 0);
     --sidebar-ring: oklch(0.439 0 0);
+    --gold: #d4ad63;
+    --gold-foreground: #141210;
+    --gold-muted: #262119;
+    --ivory: #141210;
+    --espresso: #f5f2eb;
 }
 
+/* ─── Smooth dark/light mode transition (layered so Tailwind transition-* utilities win) ── */
+@layer base {
+    *,
+    *::before,
+    *::after {
+        transition:
+            background-color 0.18s ease,
+            border-color 0.18s ease,
+            color 0.12s ease,
+            box-shadow 0.18s ease,
+            opacity 0.15s ease;
+    }
+
+    img,
+    video,
+    svg,
+    canvas,
+    [data-no-transition] {
+        transition:
+            opacity 0.2s ease,
+            filter 0.25s ease;
+    }
+}
+
+/* ─── Shimmer keyframe for skeleton loaders ─────────────────────────── */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes skeleton-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes dropdown-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes calendar-slide-left {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes calendar-slide-right {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ─── Utility classes ───────────────────────────────────────────────── */
+.animate-shimmer {
+    background: linear-gradient(
+        90deg,
+        var(--shimmer-base, oklch(0.93 0 0)) 25%,
+        var(--shimmer-shine, oklch(0.98 0 0)) 50%,
+        var(--shimmer-base, oklch(0.93 0 0)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.dark .animate-shimmer {
+    --shimmer-base: oklch(0.22 0 0);
+    --shimmer-shine: oklch(0.28 0 0);
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.45s ease both;
+}
+
+.animate-scale-in {
+    animation: scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-dropdown-in {
+    animation: dropdown-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-1 {
+    animation-delay: 0.06s;
+}
+.stagger-2 {
+    animation-delay: 0.12s;
+}
+.stagger-3 {
+    animation-delay: 0.18s;
+}
+.stagger-4 {
+    animation-delay: 0.24s;
+}
+.stagger-5 {
+    animation-delay: 0.3s;
+}
+.stagger-6 {
+    animation-delay: 0.36s;
+}
+.stagger-7 {
+    animation-delay: 0.42s;
+}
+.stagger-8 {
+    animation-delay: 0.48s;
+}
+
+/* Staggered entrance animation for every direct child on page navigation */
+[data-page-animate] > section,
+[data-page-animate] > div {
+    animation: fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-page-animate] > section:nth-child(1),
+[data-page-animate] > div:nth-child(1) {
+    animation-delay: 0.04s;
+}
+[data-page-animate] > section:nth-child(2),
+[data-page-animate] > div:nth-child(2) {
+    animation-delay: 0.1s;
+}
+[data-page-animate] > section:nth-child(3),
+[data-page-animate] > div:nth-child(3) {
+    animation-delay: 0.16s;
+}
+[data-page-animate] > section:nth-child(4),
+[data-page-animate] > div:nth-child(4) {
+    animation-delay: 0.22s;
+}
+[data-page-animate] > section:nth-child(5),
+[data-page-animate] > div:nth-child(5) {
+    animation-delay: 0.28s;
+}
+[data-page-animate] > section:nth-child(6),
+[data-page-animate] > div:nth-child(6) {
+    animation-delay: 0.34s;
+}
+
+/* ─── Base layer ────────────────────────────────────────────────────── */
 @layer base {
     * {
         @apply border-border outline-ring/50;

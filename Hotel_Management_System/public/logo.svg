@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none">
+  <!-- Emblem Box -->
+  <rect x="2" y="4" width="48" height="48" rx="6" fill="#1C1A17" />
+  <rect
+    x="3.5"
+    y="5.5"
+    width="45"
+    height="45"
+    rx="4.5"
+    stroke="#D4AD63"
+    stroke-opacity="0.35"
+    stroke-width="1"
+  />
+  <!-- Outer Khmer Arch -->
+  <path
+    d="M13 40V24.5C13 17.5964 18.5964 12 25.5 12C32.4036 12 38 17.5964 38 24.5V40"
+    stroke="#D4AD63"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <!-- Inner Arch -->
+  <path
+    d="M19 40V25.5C19 21.9101 21.9101 19 25.5 19C29.0899 19 32 21.9101 32 25.5V40"
+    stroke="#E6C580"
+    stroke-opacity="0.75"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+  <!-- Keyhole Dot -->
+  <circle cx="25.5" cy="26.25" r="2.4" fill="#E6C580" />
+  <!-- Architectural Base -->
+  <path
+    d="M10.5 40H40.5"
+    stroke="#D4AD63"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <!-- Wordmark -->
+  <text
+    x="64"
+    y="32"
+    fill="#1C1A17"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="25"
+    font-weight="600"
+    letter-spacing="-0.4"
+  >
+    GrandStay
+  </text>
+  <text
+    x="65"
+    y="45"
+    fill="#B5893D"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="8.5"
+    font-weight="600"
+    letter-spacing="3.2"
+  >
+    HOTELS &amp; RESORTS
+  </text>
+</svg>

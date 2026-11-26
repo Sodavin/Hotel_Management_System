@@ -32,25 +32,27 @@ export function BrandLogo({ variant = 'auto', className }: BrandLogoProps) {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-5 w-5"
-                    aria-hidden="true"
+                    role="img"
+                    aria-label="GrandStay Hotels & Resorts logo"
                 >
                     <path
-                        d="M7 26V14C7 9.02944 11.0294 5 16 5C20.9706 5 25 9.02944 25 14V26"
+                        d="M7.5 25V14.5C7.5 9.80558 11.3056 6 16 6C20.6944 6 24.5 9.80558 24.5 14.5V25"
                         stroke="currentColor"
-                        strokeWidth="1.6"
+                        strokeWidth="1.7"
                         strokeLinecap="round"
                     />
                     <path
-                        d="M11.5 26V15C11.5 12.5147 13.5147 10.5 16 10.5C18.4853 10.5 20.5 12.5147 20.5 15V26"
+                        d="M11.5 25V15.25C11.5 12.7647 13.5147 10.75 16 10.75C18.4853 10.75 20.5 12.7647 20.5 15.25V25"
                         stroke="currentColor"
-                        strokeWidth="1.3"
-                        strokeOpacity="0.7"
+                        strokeWidth="1.25"
+                        strokeOpacity="0.72"
+                        strokeLinecap="round"
                     />
-                    <circle cx="16" cy="15.5" r="1.75" fill="currentColor" />
+                    <circle cx="16" cy="15.75" r="1.85" fill="currentColor" />
                     <path
-                        d="M5 26H27"
+                        d="M5.5 25H26.5"
                         stroke="currentColor"
-                        strokeWidth="1.6"
+                        strokeWidth="1.7"
                         strokeLinecap="round"
                     />
                 </svg>

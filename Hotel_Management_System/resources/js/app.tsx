@@ -20,7 +20,7 @@ const HOTEL_PAGE_PREFIXES = [
 ];
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: (title) => (title ? `${appName} | ${title}` : appName),
     layout: (name) => {
         switch (true) {
             case name === 'welcome' ||

@@ -53,8 +53,34 @@ class HotelPageController extends Controller
         $room->loadAvg(['reviews' => fn ($query) => $query->where('is_approved', true)], 'rating');
         $room->loadCount(['reviews' => fn ($query) => $query->where('is_approved', true)]);
 
+        $reviews = $room->reviews()
+            ->where('is_approved', true)
+            ->latest()
+            ->take(6)
+            ->get()
+            ->map(fn ($review) => [
+                'id' => $review->id,
+                'guest_name' => $review->guest_name,
+                'rating' => (int) $review->rating,
+                'comment' => $review->comment,
+                'created_at' => $review->created_at?->format('M Y'),
+            ]);
+
+        $relatedRooms = Room::query()
+            ->where('status', 'Available')
+            ->where('id', '!=', $room->id)
+            ->where('destination', $room->destination)
+            ->withAvg(['reviews' => fn ($query) => $query->where('is_approved', true)], 'rating')
+            ->withCount(['reviews' => fn ($query) => $query->where('is_approved', true)])
+            ->orderByDesc('is_featured')
+            ->take(3)
+            ->get()
+            ->map(fn (Room $related) => $this->roomPreview($related));
+
         return Inertia::render('suites/detail', [
             'room' => $this->roomPreview($room),
+            'reviews' => $reviews,
+            'relatedRooms' => $relatedRooms,
         ]);
     }
 

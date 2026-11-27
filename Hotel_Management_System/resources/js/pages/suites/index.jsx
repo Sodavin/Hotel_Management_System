@@ -1,12 +1,12 @@
 import { Head } from '@inertiajs/react';
 import { HotelLayout } from '@/layouts/hotel/hotel-layout';
-export default function SuitesPage() {
+import { SuiteAndRooms } from '@/components/hotel/suite-and-rooms';
+
+export default function SuitesPage({ rooms = [], destinations = [] }) {
     return (
         <HotelLayout>
             <Head title="Suites & Rooms" />
-            <section className="mx-auto max-w-7xl px-4 pt-32 pb-24 sm:px-6 lg:px-8">
-                <div className="animate-fade-in-up stagger-1 min-h-[50vh]" />
-            </section>
+            <SuiteAndRooms rooms={rooms} destinations={destinations} />
         </HotelLayout>
     );
 }

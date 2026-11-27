@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Hotel;
 
 use App\Http\Controllers\Controller;
+use App\Models\Room;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -10,7 +12,50 @@ class HotelPageController extends Controller
 {
     public function suites(): Response
     {
-        return Inertia::render('suites/index');
+        $rooms = Room::query()
+            ->available()
+            ->withAvg(['reviews' => fn ($query) => $query->where('is_approved', true)], 'rating')
+            ->withCount(['reviews' => fn ($query) => $query->where('is_approved', true)])
+            ->orderByDesc('is_featured')
+            ->orderBy('destination')
+            ->orderBy('price_per_night')
+            ->get()
+            ->map(fn (Room $room) => $this->roomPreview($room));
+
+        $destinations = Room::query()
+            ->available()
+            ->select(
+                'destination',
+                DB::raw('COUNT(*) as rooms_count'),
+                DB::raw('MIN(price_per_night) as starting_price'),
+                DB::raw('MAX(image_path) as image_path'),
+            )
+            ->groupBy('destination')
+            ->orderByDesc('rooms_count')
+            ->get()
+            ->map(fn ($row) => [
+                'name' => $row->destination,
+                'rooms_count' => (int) $row->rooms_count,
+                'starting_price' => (float) $row->starting_price,
+                'image_path' => $row->image_path,
+            ]);
+
+        return Inertia::render('suites/index', [
+            'rooms' => $rooms,
+            'destinations' => $destinations,
+        ]);
+    }
+
+    public function suiteDetail(Room $room): Response
+    {
+        abort_if($room->status !== 'Available', 404);
+
+        $room->loadAvg(['reviews' => fn ($query) => $query->where('is_approved', true)], 'rating');
+        $room->loadCount(['reviews' => fn ($query) => $query->where('is_approved', true)]);
+
+        return Inertia::render('suites/detail', [
+            'room' => $this->roomPreview($room),
+        ]);
     }
 
     public function mekongViewPool(): Response
@@ -71,5 +116,27 @@ class HotelPageController extends Controller
     public function concierge(): Response
     {
         return Inertia::render('concierge/index');
+    }
+
+    private function roomPreview(Room $room): array
+    {
+        return [
+            'id' => $room->id,
+            'room_number' => $room->room_number,
+            'room_name' => $room->room_name,
+            'room_type' => $room->room_type,
+            'destination' => $room->destination,
+            'price_per_night' => (float) $room->price_per_night,
+            'max_adults' => $room->max_adults,
+            'max_children' => $room->max_children,
+            'amenities' => $room->amenities_list,
+            'image_path' => $room->image_path,
+            'images' => $room->images ?? [],
+            'status' => $room->status,
+            'description' => $room->description,
+            'is_featured' => $room->is_featured,
+            'rating' => $room->reviews_avg_rating ? round((float) $room->reviews_avg_rating, 1) : 5.0,
+            'reviews_count' => (int) $room->reviews_count,
+        ];
     }
 }

@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { ArrowUpRight, MapPin, Star, Users } from 'lucide-react';
 export function RoomPreviewCard({ room }) {
     const displayedAmenities = room.amenities.slice(0, 3);
@@ -101,10 +102,14 @@ export function RoomPreviewCard({ room }) {
                         </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 px-3 py-1 text-[11px] font-medium text-stone-800 transition-all duration-300 ease-out group-hover:border-stone-900 group-hover:bg-stone-900 group-hover:text-white dark:border-stone-700 dark:text-stone-200 dark:group-hover:border-[#D4AD63] dark:group-hover:bg-[#D4AD63] dark:group-hover:text-stone-950">
+                    <Link
+                        href={`/suites/${room.id}`}
+                        aria-label={`View details for ${room.room_name}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-stone-200 px-3 py-1 text-[11px] font-medium text-stone-800 transition-all duration-300 ease-out group-hover:border-stone-900 group-hover:bg-stone-900 group-hover:text-white dark:border-stone-700 dark:text-stone-200 dark:group-hover:border-[#D4AD63] dark:group-hover:bg-[#D4AD63] dark:group-hover:text-stone-950"
+                    >
                         <span>View Suite</span>
                         <ArrowUpRight className="h-3 w-3 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+                    </Link>
                 </div>
             </div>
         </article>

@@ -533,7 +533,7 @@ export default function Home({ featuredRooms, destinations, reviews, stats }) {
                                               {review.guest_name}
                                           </div>
                                           <div className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
-                                              {review.room_name} ·{' '}
+                                              {review.room_name} &middot;{' '}
                                               {review.destination}
                                           </div>
                                       </figcaption>

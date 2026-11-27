@@ -1,12 +1,73 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Menu, ShieldCheck, Sparkles, User as UserIcon, X } from 'lucide-react';
+import {
+    ChevronDown,
+    Dumbbell,
+    Flame,
+    Flower2,
+    Menu,
+    ShieldCheck,
+    Shirt,
+    Sparkles,
+    Trophy,
+    User as UserIcon,
+    Waves,
+    X,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BrandLogo } from '@/components/hotel/brand-logo';
 import { ThemeToggle } from '@/components/hotel/theme-toggle';
 import { cn } from '@/lib/utils';
 import { dashboard, login, register } from '@/routes';
+
+const HOTEL_FACILITIES = [
+    {
+        label: 'Mekong View Pool',
+        href: '/facilities/mekong-view-pool',
+        description:
+            'Refresh in our pool with stunning Mekong River views, open daily.',
+        icon: Waves,
+    },
+    {
+        label: 'Gym',
+        href: '/facilities/gym',
+        description:
+            'Effective workouts with guidance from professional gym trainers. Stay fit daily.',
+        icon: Dumbbell,
+    },
+    {
+        label: 'Steam and Sauna',
+        href: '/facilities/steam-and-sauna',
+        description:
+            'Detox and relax in steam and sauna rooms for ultimate rejuvenation.',
+        icon: Flame,
+    },
+    {
+        label: 'Laundry',
+        href: '/facilities/laundry',
+        description: 'Dry-cleaning service, laundry facilities',
+        icon: Shirt,
+    },
+    {
+        label: 'Tennis',
+        href: '/facilities/tennis',
+        description: 'Play on standard-size courts, open from 6 AM to 8 PM.',
+        icon: Trophy,
+    },
+    {
+        label: 'Spa & Massage',
+        href: '/facilities/spa-and-massage',
+        description:
+            'Pamper yourself with massages, aromatherapy, and specialized beauty treatments.',
+        icon: Flower2,
+    },
+];
+
 const NAV_LINKS = [
-    { label: 'Suites & Rooms', href: '/suites' },
+    {
+        label: 'Suites & Rooms',
+        href: '/suites',
+        hasFacilitiesDropdown: true,
+    },
     { label: 'Destinations', href: '/destinations' },
     { label: 'About Us', href: '/about' },
     { label: 'Contact', href: '/contact' },
@@ -16,6 +77,7 @@ export function HotelNavbar({ transparentOnTop = false }) {
     const { url } = usePage();
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [facilitiesOpen, setFacilitiesOpen] = useState(false);
     useEffect(() => {
         const onScroll = () => {
             setScrolled(window.scrollY > 36);
@@ -27,6 +89,8 @@ export function HotelNavbar({ transparentOnTop = false }) {
     const isTransparent = transparentOnTop && !scrolled && !mobileOpen;
     const isAdmin = auth.user?.role && auth.user.role.toLowerCase() === 'admin';
     const isActive = (href) => url === href || url.startsWith(`${href}?`);
+    const isSuitesOrFacilityActive =
+        isActive('/suites') || url.startsWith('/facilities/');
     return (
         <header
             className={cn(
@@ -46,7 +110,128 @@ export function HotelNavbar({ transparentOnTop = false }) {
                     className="hidden items-center gap-8 lg:flex xl:gap-12"
                 >
                     {NAV_LINKS.map((item) => {
-                        const active = isActive(item.href);
+                        const active = item.hasFacilitiesDropdown
+                            ? isSuitesOrFacilityActive
+                            : isActive(item.href);
+
+                        if (item.hasFacilitiesDropdown) {
+                            return (
+                                <div
+                                    key={item.href}
+                                    className="relative"
+                                    onMouseEnter={() => setFacilitiesOpen(true)}
+                                    onMouseLeave={() =>
+                                        setFacilitiesOpen(false)
+                                    }
+                                >
+                                    <Link
+                                        href={item.href}
+                                        aria-expanded={facilitiesOpen}
+                                        className={cn(
+                                            'relative inline-flex items-center gap-1 text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:bg-[#B5893D] after:transition-all after:duration-300 hover:after:w-full dark:after:bg-[#D4AD63]',
+                                            active
+                                                ? 'after:w-full'
+                                                : 'after:w-0',
+                                            isTransparent
+                                                ? active
+                                                    ? 'text-white'
+                                                    : 'text-white/90 hover:text-white'
+                                                : active
+                                                  ? 'text-[#916B29] dark:text-[#E6C580]'
+                                                  : 'text-stone-700 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white',
+                                        )}
+                                    >
+                                        <span>{item.label}</span>
+                                        <ChevronDown
+                                            className={cn(
+                                                'h-3.5 w-3.5 transition-transform duration-200',
+                                                facilitiesOpen && 'rotate-180',
+                                            )}
+                                        />
+                                    </Link>
+
+                                    {facilitiesOpen && (
+                                        <div className="absolute top-full left-1/2 z-50 w-[640px] -translate-x-1/2 pt-3">
+                                            <div className="overflow-hidden rounded-xl border border-stone-200/90 bg-[#FAF8F5]/98 p-5 shadow-2xl shadow-black/10 backdrop-blur-md dark:border-stone-800 dark:bg-[#161412]/98 dark:shadow-black/50">
+                                                <div className="mb-3 flex items-center justify-between border-b border-stone-200/80 pb-2.5 dark:border-stone-800">
+                                                    <span className="font-serif text-xs font-semibold tracking-[0.18em] text-[#916B29] uppercase dark:text-[#E6C580]">
+                                                        Hotel Facilities
+                                                    </span>
+                                                    <Link
+                                                        href="/suites"
+                                                        onClick={() =>
+                                                            setFacilitiesOpen(
+                                                                false,
+                                                            )
+                                                        }
+                                                        className="text-[11px] font-medium text-stone-500 transition-colors hover:text-[#916B29] dark:text-stone-400 dark:hover:text-[#E6C580]"
+                                                    >
+                                                        View All Suites &rarr;
+                                                    </Link>
+                                                </div>
+                                                <div className="grid grid-cols-2 gap-2.5">
+                                                    {HOTEL_FACILITIES.map(
+                                                        (facility) => {
+                                                            const Icon =
+                                                                facility.icon;
+                                                            const facilityActive =
+                                                                isActive(
+                                                                    facility.href,
+                                                                );
+                                                            return (
+                                                                <Link
+                                                                    key={
+                                                                        facility.href
+                                                                    }
+                                                                    href={
+                                                                        facility.href
+                                                                    }
+                                                                    onClick={() =>
+                                                                        setFacilitiesOpen(
+                                                                            false,
+                                                                        )
+                                                                    }
+                                                                    className={cn(
+                                                                        'group flex items-start gap-3 rounded-lg p-2.5 transition-colors',
+                                                                        facilityActive
+                                                                            ? 'bg-[#B5893D]/12 dark:bg-[#D4AD63]/15'
+                                                                            : 'hover:bg-stone-200/50 dark:hover:bg-stone-800/60',
+                                                                    )}
+                                                                >
+                                                                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#B5893D]/25 bg-[#B5893D]/10 text-[#916B29] transition-colors group-hover:border-[#B5893D]/50 dark:border-[#D4AD63]/25 dark:bg-[#D4AD63]/10 dark:text-[#E6C580]">
+                                                                        <Icon className="h-4 w-4" />
+                                                                    </span>
+                                                                    <span className="min-w-0">
+                                                                        <span
+                                                                            className={cn(
+                                                                                'block text-xs font-semibold tracking-wide',
+                                                                                facilityActive
+                                                                                    ? 'text-[#916B29] dark:text-[#E6C580]'
+                                                                                    : 'text-stone-900 group-hover:text-[#916B29] dark:text-stone-100 dark:group-hover:text-[#E6C580]',
+                                                                            )}
+                                                                        >
+                                                                            {
+                                                                                facility.label
+                                                                            }
+                                                                        </span>
+                                                                        <span className="mt-0.5 line-clamp-2 block text-[11px] leading-relaxed text-stone-500 dark:text-stone-400">
+                                                                            {
+                                                                                facility.description
+                                                                            }
+                                                                        </span>
+                                                                    </span>
+                                                                </Link>
+                                                            );
+                                                        },
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        }
+
                         return (
                             <Link
                                 key={item.href}
@@ -164,19 +349,50 @@ export function HotelNavbar({ transparentOnTop = false }) {
                 <div className="border-t border-stone-200/80 bg-[#FAF8F5] px-4 py-5 shadow-lg lg:hidden dark:border-stone-800 dark:bg-[#141210]">
                     <nav className="flex flex-col space-y-2">
                         {NAV_LINKS.map((item) => (
-                            <Link
-                                key={item.href}
-                                href={item.href}
-                                onClick={() => setMobileOpen(false)}
-                                className={cn(
-                                    'rounded-md px-2 py-1.5 text-sm font-medium transition-colors',
-                                    isActive(item.href)
-                                        ? 'bg-[#B5893D]/10 text-[#916B29] dark:bg-[#D4AD63]/15 dark:text-[#E6C580]'
-                                        : 'text-stone-800 hover:bg-stone-200/50 dark:text-stone-200 dark:hover:bg-stone-800',
+                            <div key={item.href}>
+                                <Link
+                                    href={item.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className={cn(
+                                        'block rounded-md px-2 py-1.5 text-sm font-medium transition-colors',
+                                        isActive(item.href)
+                                            ? 'bg-[#B5893D]/10 text-[#916B29] dark:bg-[#D4AD63]/15 dark:text-[#E6C580]'
+                                            : 'text-stone-800 hover:bg-stone-200/50 dark:text-stone-200 dark:hover:bg-stone-800',
+                                    )}
+                                >
+                                    {item.label}
+                                </Link>
+                                {item.hasFacilitiesDropdown && (
+                                    <div className="mt-1 ml-3 flex flex-col space-y-1 border-l border-stone-200 pl-3 dark:border-stone-800">
+                                        <span className="px-2 pt-1 text-[10px] font-semibold tracking-[0.16em] text-stone-400 uppercase dark:text-stone-500">
+                                            Hotel Facilities
+                                        </span>
+                                        {HOTEL_FACILITIES.map((facility) => {
+                                            const Icon = facility.icon;
+                                            return (
+                                                <Link
+                                                    key={facility.href}
+                                                    href={facility.href}
+                                                    onClick={() =>
+                                                        setMobileOpen(false)
+                                                    }
+                                                    className={cn(
+                                                        'inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium transition-colors',
+                                                        isActive(facility.href)
+                                                            ? 'bg-[#B5893D]/10 text-[#916B29] dark:bg-[#D4AD63]/15 dark:text-[#E6C580]'
+                                                            : 'text-stone-600 hover:bg-stone-200/50 dark:text-stone-400 dark:hover:bg-stone-800',
+                                                    )}
+                                                >
+                                                    <Icon className="h-3.5 w-3.5 text-[#B5893D] dark:text-[#D4AD63]" />
+                                                    <span>
+                                                        {facility.label}
+                                                    </span>
+                                                </Link>
+                                            );
+                                        })}
+                                    </div>
                                 )}
-                            >
-                                {item.label}
-                            </Link>
+                            </div>
                         ))}
                         <Link
                             href="/concierge"

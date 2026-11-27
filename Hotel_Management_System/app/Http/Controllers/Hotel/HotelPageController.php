@@ -13,6 +13,36 @@ class HotelPageController extends Controller
         return Inertia::render('suites/index');
     }
 
+    public function mekongViewPool(): Response
+    {
+        return Inertia::render('facilities/mekong-view-pool');
+    }
+
+    public function gym(): Response
+    {
+        return Inertia::render('facilities/gym');
+    }
+
+    public function steamAndSauna(): Response
+    {
+        return Inertia::render('facilities/steam-and-sauna');
+    }
+
+    public function laundry(): Response
+    {
+        return Inertia::render('facilities/laundry');
+    }
+
+    public function tennis(): Response
+    {
+        return Inertia::render('facilities/tennis');
+    }
+
+    public function spaAndMassage(): Response
+    {
+        return Inertia::render('facilities/spa-and-massage');
+    }
+
     public function destinations(): Response
     {
         return Inertia::render('destinations/index');

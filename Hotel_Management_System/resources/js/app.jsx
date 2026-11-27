@@ -9,6 +9,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'GrandStay Hotel';
 const HOTEL_PAGE_PREFIXES = [
     'home/',
     'suites/',
+    'facilities/',
     'destinations/',
     'experiences/',
     'reviews/',

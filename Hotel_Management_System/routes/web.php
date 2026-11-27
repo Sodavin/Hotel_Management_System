@@ -1,8 +1,18 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminBookingController;
+use App\Http\Controllers\Admin\AdminBranchController;
+use App\Http\Controllers\Admin\AdminCalendarController;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminPaymentController;
+use App\Http\Controllers\Admin\AdminReviewController;
+use App\Http\Controllers\Admin\AdminRoomController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Hotel\HomeController;
 use App\Http\Controllers\Hotel\HotelPageController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -32,7 +42,40 @@ Route::controller(HotelPageController::class)->group(function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', function (Request $request) {
+        if ($request->user()?->role === 'Admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return Inertia::render('dashboard');
+    })->name('dashboard');
 });
+
+Route::middleware(['auth', 'verified', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::post('/branch', [AdminBranchController::class, 'update'])->name('branch.update');
+        Route::get('/calendar', [AdminCalendarController::class, 'index'])->name('calendar');
+
+        Route::get('/rooms', [AdminRoomController::class, 'index'])->name('rooms.index');
+        Route::post('/rooms', [AdminRoomController::class, 'store'])->name('rooms.store');
+        Route::put('/rooms/{room}', [AdminRoomController::class, 'update'])->name('rooms.update');
+        Route::delete('/rooms/{room}', [AdminRoomController::class, 'destroy'])->name('rooms.destroy');
+
+        Route::get('/bookings', [AdminBookingController::class, 'index'])->name('bookings.index');
+        Route::patch('/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('bookings.status');
+
+        Route::get('/payments', [AdminPaymentController::class, 'index'])->name('payments.index');
+        Route::patch('/payments/{payment}', [AdminPaymentController::class, 'update'])->name('payments.update');
+
+        Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
+        Route::patch('/reviews/{review}/approve', [AdminReviewController::class, 'toggleApproval'])->name('reviews.approve');
+        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
+
+        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+        Route::patch('/users/{user}/role', [AdminUserController::class, 'updateRole'])->name('users.role');
+    });
 
 require __DIR__.'/settings.php';

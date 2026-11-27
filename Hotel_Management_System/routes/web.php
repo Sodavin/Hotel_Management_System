@@ -8,6 +8,7 @@ Route::get('/', HomeController::class)->name('home');
 
 Route::controller(HotelPageController::class)->group(function () {
     Route::get('/suites', 'suites')->name('hotel.suites');
+    Route::get('/suites/{room}', 'suiteDetail')->name('hotel.suites.detail');
     Route::get('/facilities/mekong-view-pool', 'mekongViewPool')->name(
         'hotel.facilities.pool',
     );

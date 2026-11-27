@@ -35,6 +35,7 @@ class HomeController extends Controller
                 'max_children' => $room->max_children,
                 'amenities' => $room->amenities_list,
                 'image_path' => $room->image_path,
+                'images' => $room->images ?? [],
                 'status' => $room->status,
                 'description' => $room->description,
                 'is_featured' => $room->is_featured,

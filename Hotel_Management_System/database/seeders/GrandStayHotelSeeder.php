@@ -83,7 +83,7 @@ class GrandStayHotelSeeder extends Seeder
                 ],
                 'exclusive' => [
                     'id' => 14,
-                    'room_number' => 'PP-401',
+                    'room_number' => 'PP-1101',
                     'room_name' => 'Mekong Anantara Suite',
                     'room_type' => 'Anantara Suite',
                     'price_per_night' => 420.00,
@@ -112,7 +112,7 @@ class GrandStayHotelSeeder extends Seeder
                 ],
                 'exclusive' => [
                     'id' => 15,
-                    'room_number' => 'SR-401',
+                    'room_number' => 'SR-901',
                     'room_name' => 'Angkor One Bedroom Courtyard Suite',
                     'room_type' => 'One Bedroom Courtyard Suite',
                     'price_per_night' => 275.00,
@@ -139,7 +139,7 @@ class GrandStayHotelSeeder extends Seeder
                 ],
                 'exclusive' => [
                     'id' => 7,
-                    'room_number' => 'SHV-401',
+                    'room_number' => 'SHV-801',
                     'room_name' => 'Ream One Bedroom Suite',
                     'room_type' => 'One Bedroom Suite',
                     'price_per_night' => 255.00,
@@ -166,7 +166,7 @@ class GrandStayHotelSeeder extends Seeder
                 ],
                 'exclusive' => [
                     'id' => 9,
-                    'room_number' => 'KPT-401',
+                    'room_number' => 'KPT-1001',
                     'room_name' => 'Pepper Trail Premium One Bedroom Suite',
                     'room_type' => 'Premium One Bedroom Suite',
                     'price_per_night' => 340.00,
@@ -191,7 +191,7 @@ class GrandStayHotelSeeder extends Seeder
                 'ids' => [],
                 'exclusive' => [
                     'id' => 11,
-                    'room_number' => 'BTB-401',
+                    'room_number' => 'BTB-1201',
                     'room_name' => 'Battambang Presidential Suite',
                     'room_type' => 'Presidential Suite',
                     'price_per_night' => 560.00,
@@ -216,7 +216,7 @@ class GrandStayHotelSeeder extends Seeder
                 'ids' => [],
                 'exclusive' => [
                     'id' => 12,
-                    'room_number' => 'KEP-401',
+                    'room_number' => 'KEP-1301',
                     'room_name' => 'Kep Two Bedroom Presidential Suite',
                     'room_type' => 'Two Bedroom Presidential Suite',
                     'price_per_night' => 680.00,
@@ -255,7 +255,7 @@ class GrandStayHotelSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'code' => '102',
+                'code' => '201',
                 'room_type' => 'Premium Room',
                 'room_category' => 'room',
                 'base_price' => 145.00,
@@ -272,7 +272,7 @@ class GrandStayHotelSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'code' => '103',
+                'code' => '301',
                 'room_type' => 'Premium Balcony Room',
                 'room_category' => 'room',
                 'base_price' => 175.00,
@@ -289,7 +289,7 @@ class GrandStayHotelSeeder extends Seeder
                 'is_featured' => true,
             ],
             [
-                'code' => '104',
+                'code' => '401',
                 'room_type' => 'Grand Premium Room',
                 'room_category' => 'room',
                 'base_price' => 195.00,
@@ -307,7 +307,7 @@ class GrandStayHotelSeeder extends Seeder
             ],
             // 3 Default Suite types (available in every destination)
             [
-                'code' => '201',
+                'code' => '501',
                 'room_type' => 'Junior Suite',
                 'room_category' => 'suite',
                 'base_price' => 195.00,
@@ -324,7 +324,7 @@ class GrandStayHotelSeeder extends Seeder
                 'is_featured' => true,
             ],
             [
-                'code' => '202',
+                'code' => '601',
                 'room_type' => 'Junior Twin Suite',
                 'room_category' => 'suite',
                 'base_price' => 195.00,
@@ -341,7 +341,7 @@ class GrandStayHotelSeeder extends Seeder
                 'is_featured' => false,
             ],
             [
-                'code' => '203',
+                'code' => '701',
                 'room_type' => 'Junior Balcony Suite',
                 'room_category' => 'suite',
                 'base_price' => 225.00,
@@ -364,46 +364,58 @@ class GrandStayHotelSeeder extends Seeder
 
         foreach ($destinationsConfig as $destination => $cfg) {
             foreach ($sharedTemplates as $tpl) {
-                $id = $cfg['ids'][$tpl['room_type']] ?? $nextId++;
-                $rooms[] = [
-                    'id' => $id,
-                    'room_number' => $cfg['prefix'] . '-' . $tpl['code'],
-                    'room_name' => $cfg['label'] . ' ' . $tpl['room_type'],
-                    'room_type' => $tpl['room_type'],
-                    'room_category' => $tpl['room_category'],
-                    'destination' => $destination,
-                    'price_per_night' => max(85.00, $tpl['base_price'] + $cfg['price_offset']),
-                    'max_adults' => $tpl['max_adults'],
-                    'max_children' => $tpl['max_children'],
-                    'size_sqm' => $tpl['size_sqm'],
-                    'amenities' => $tpl['amenities'],
-                    'image_path' => $tpl['image_path'],
-                    'images' => $tpl['images'],
-                    'status' => 'Available',
-                    'description' => sprintf($tpl['description_tpl'], $cfg['room_context']),
-                    'is_featured' => $tpl['is_featured'] && $destination === 'Phnom Penh',
-                ];
+                $unitCount = $tpl['room_category'] === 'room' ? 10 : 5;
+                $baseNum = (int) $tpl['code'];
+
+                for ($i = 0; $i < $unitCount; $i++) {
+                    $id = ($i === 0 && isset($cfg['ids'][$tpl['room_type']]))
+                        ? $cfg['ids'][$tpl['room_type']]
+                        : $nextId++;
+
+                    $rooms[] = [
+                        'id' => $id,
+                        'room_number' => $cfg['prefix'] . '-' . ($baseNum + $i),
+                        'room_name' => $cfg['label'] . ' ' . $tpl['room_type'],
+                        'room_type' => $tpl['room_type'],
+                        'room_category' => $tpl['room_category'],
+                        'destination' => $destination,
+                        'price_per_night' => max(85.00, $tpl['base_price'] + $cfg['price_offset']),
+                        'max_adults' => $tpl['max_adults'],
+                        'max_children' => $tpl['max_children'],
+                        'size_sqm' => $tpl['size_sqm'],
+                        'amenities' => $tpl['amenities'],
+                        'image_path' => $tpl['image_path'],
+                        'images' => $tpl['images'],
+                        'status' => 'Available',
+                        'description' => sprintf($tpl['description_tpl'], $cfg['room_context']),
+                        'is_featured' => $i === 0 && $tpl['is_featured'] && $destination === 'Phnom Penh',
+                    ];
+                }
             }
 
             $exc = $cfg['exclusive'];
-            $rooms[] = [
-                'id' => $exc['id'],
-                'room_number' => $exc['room_number'],
-                'room_name' => $exc['room_name'],
-                'room_type' => $exc['room_type'],
-                'room_category' => 'suite',
-                'destination' => $destination,
-                'price_per_night' => $exc['price_per_night'],
-                'max_adults' => $exc['max_adults'],
-                'max_children' => $exc['max_children'],
-                'size_sqm' => $exc['size_sqm'],
-                'amenities' => $exc['amenities'],
-                'image_path' => $exc['image_path'],
-                'images' => $exc['images'],
-                'status' => 'Available',
-                'description' => $exc['description'],
-                'is_featured' => $exc['is_featured'],
-            ];
+            $excBaseNum = (int) explode('-', $exc['room_number'])[1];
+            for ($i = 0; $i < 5; $i++) {
+                $id = ($i === 0) ? $exc['id'] : $nextId++;
+                $rooms[] = [
+                    'id' => $id,
+                    'room_number' => $cfg['prefix'] . '-' . ($excBaseNum + $i),
+                    'room_name' => $exc['room_name'],
+                    'room_type' => $exc['room_type'],
+                    'room_category' => 'suite',
+                    'destination' => $destination,
+                    'price_per_night' => $exc['price_per_night'],
+                    'max_adults' => $exc['max_adults'],
+                    'max_children' => $exc['max_children'],
+                    'size_sqm' => $exc['size_sqm'],
+                    'amenities' => $exc['amenities'],
+                    'image_path' => $exc['image_path'],
+                    'images' => $exc['images'],
+                    'status' => 'Available',
+                    'description' => $exc['description'],
+                    'is_featured' => $i === 0 && $exc['is_featured'],
+                ];
+            }
         }
 
         usort($rooms, fn ($a, $b) => $a['id'] <=> $b['id']);

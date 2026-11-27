@@ -249,6 +249,9 @@ export function Dropdown({
                     createPortal(
                         <div
                             ref={panelRef}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onMouseDown={(e) => e.stopPropagation()}
+                            onWheel={(e) => e.stopPropagation()}
                             style={{
                                 position: 'fixed',
                                 top: coords.top,
@@ -257,7 +260,7 @@ export function Dropdown({
                                 minWidth: coords.width,
                             }}
                             className={cn(
-                                'z-40 overflow-hidden rounded-lg border border-stone-200/90 bg-white shadow-xl shadow-black/10 dark:border-stone-800 dark:bg-[#1C1A17] dark:shadow-black/40',
+                                'pointer-events-auto z-[60] overflow-hidden rounded-lg border border-stone-200/90 bg-white shadow-xl shadow-black/10 dark:border-stone-800 dark:bg-[#1C1A17] dark:shadow-black/40',
                                 panelAnimClass,
                             )}
                         >

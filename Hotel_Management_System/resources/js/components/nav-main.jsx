@@ -7,11 +7,13 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
-export function NavMain({ items }) {
+export function NavMain({ items, label = 'Management' }) {
     const { isCurrentUrl } = useCurrentUrl();
     return (
         <SidebarGroup className="px-2 py-0">
-            <SidebarGroupLabel>Platform</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-[10px] font-semibold tracking-[0.18em] text-[#916B29]/80 uppercase dark:text-[#D4AD63]/80">
+                {label}
+            </SidebarGroupLabel>
             <SidebarMenu>
                 {items.map((item) => (
                     <SidebarMenuItem key={item.title}>

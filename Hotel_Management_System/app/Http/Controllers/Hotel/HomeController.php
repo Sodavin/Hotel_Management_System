@@ -29,6 +29,8 @@ class HomeController extends Controller
                 'room_number' => $room->room_number,
                 'room_name' => $room->room_name,
                 'room_type' => $room->room_type,
+                'room_category' => $room->room_category,
+                'size_sqm' => $room->size_sqm,
                 'destination' => $room->destination,
                 'price_per_night' => (float) $room->price_per_night,
                 'max_adults' => $room->max_adults,

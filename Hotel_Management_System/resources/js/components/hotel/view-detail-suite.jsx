@@ -40,6 +40,7 @@ import {
     formatLocalDate,
 } from '@/components/hotel/calendar';
 import { RoomPreviewCard } from '@/components/hotel/room-preview-card';
+import { handleBackToSuites } from '@/lib/scroll-restoration';
 
 function getAmenityIcon(amenity) {
     const name = amenity.toLowerCase();
@@ -119,9 +120,8 @@ export function ViewDetailSuite({ room, reviews = [], relatedRooms = [] }) {
     const primaryImage = gallery[activeImage] ?? room.image_path;
 
     const roomType =
-        room.room_type?.toLowerCase() === 'suite'
-            ? 'Suite'
-            : `${room.room_type || 'Standard'} Room`;
+        room.room_type ||
+        (room.room_category === 'suite' ? 'Suite' : 'Standard Room');
 
     const changeImage = (direction) => {
         if (!gallery.length) return;
@@ -222,6 +222,7 @@ export function ViewDetailSuite({ room, reviews = [], relatedRooms = [] }) {
                 >
                     <Link
                         href="/suites"
+                        onClick={handleBackToSuites}
                         className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-stone-500 transition hover:text-[#916B29] dark:text-stone-400 dark:hover:text-[#D4AD63]"
                     >
                         <ArrowLeft size={15} />

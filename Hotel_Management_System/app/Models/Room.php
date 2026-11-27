@@ -16,10 +16,12 @@ class Room extends Model
         'room_number',
         'room_name',
         'room_type',
+        'room_category',
         'destination',
         'price_per_night',
         'max_adults',
         'max_children',
+        'size_sqm',
         'amenities',
         'image_path',
         'images',
@@ -34,6 +36,7 @@ class Room extends Model
             'price_per_night' => 'decimal:2',
             'max_adults' => 'integer',
             'max_children' => 'integer',
+            'size_sqm' => 'integer',
             'images' => 'array',
             'is_featured' => 'boolean',
         ];
@@ -77,6 +80,14 @@ class Room extends Model
     public function scopeByType(Builder $query, string $type): Builder
     {
         return $query->where('room_type', $type);
+    }
+
+    /**
+     * Scope by room category (room | suite)
+     */
+    public function scopeByCategory(Builder $query, string $category): Builder
+    {
+        return $query->where('room_category', $category);
     }
 
     /**

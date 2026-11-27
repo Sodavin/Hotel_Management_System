@@ -3,7 +3,6 @@ import {
     ArrowUpDown,
     BedDouble,
     Crown,
-    LayoutGrid,
     MapPin,
     RotateCcw,
     Search,
@@ -14,14 +13,6 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { Dropdown } from '@/components/hotel/dropdown';
 import { RoomPreviewCard } from '@/components/hotel/room-preview-card';
-
-function getAccommodationType(room) {
-    const type = room.room_type?.toLowerCase() ?? '';
-
-    return type.includes('suite') || type.includes('presidential')
-        ? 'suite'
-        : 'room';
-}
 
 function readInitialFilters() {
     if (typeof window === 'undefined') {
@@ -40,10 +31,7 @@ function readInitialFilters() {
     const guestsParam = params.get('guests');
 
     return {
-        type:
-            typeParam === 'room' || typeParam === 'suite' || typeParam === 'all'
-                ? typeParam
-                : 'all',
+        type: typeParam === 'suite' ? 'suite' : 'room',
         destination: params.get('destination') || 'all',
         q: params.get('q') || '',
         guests: ['2', '4', '6'].includes(guestsParam) ? guestsParam : 'all',
@@ -87,7 +75,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
         if (typeof window === 'undefined') return;
 
         const params = new URLSearchParams();
-        if (activeTab !== 'all') params.set('type', activeTab);
+        if (activeTab === 'suite') params.set('type', 'suite');
         if (selectedDestination !== 'all') {
             params.set('destination', selectedDestination);
         }
@@ -97,45 +85,47 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
 
         const query = params.toString();
         const nextUrl = `${window.location.pathname}${query ? `?${query}` : ''}`;
-        window.history.replaceState({}, '', nextUrl);
+        window.history.replaceState(window.history.state, '', nextUrl);
     }, [activeTab, selectedDestination, searchQuery, minGuests, sortBy]);
 
-    const roomCounts = useMemo(
-        () => ({
-            all: rooms.length,
-            room: rooms.filter((room) => getAccommodationType(room) === 'room')
-                .length,
-            suite: rooms.filter(
-                (room) => getAccommodationType(room) === 'suite',
-            ).length,
-        }),
-        [rooms],
-    );
+    const typeCounts = useMemo(() => {
+        const roomTypes = new Set();
+        const suiteTypes = new Set();
+
+        for (const room of rooms) {
+            const typeKey = (room.room_type || 'Standard').trim().toLowerCase();
+            if (room.room_category === 'suite') {
+                suiteTypes.add(typeKey);
+            } else {
+                roomTypes.add(typeKey);
+            }
+        }
+
+        return {
+            room: roomTypes.size,
+            suite: suiteTypes.size,
+        };
+    }, [rooms]);
 
     const hasActiveFilters =
-        activeTab !== 'all' ||
         selectedDestination !== 'all' ||
         searchQuery.trim() !== '' ||
         minGuests !== 'all' ||
         sortBy !== 'featured';
 
     const resetFilters = () => {
-        setActiveTab('all');
         setSelectedDestination('all');
         setSearchQuery('');
         setMinGuests('all');
         setSortBy('featured');
     };
 
-    const filteredRooms = useMemo(() => {
+    const filteredTypeGroups = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
         const guestThreshold = minGuests === 'all' ? 0 : Number(minGuests);
 
-        const result = rooms.filter((room) => {
-            if (
-                activeTab !== 'all' &&
-                getAccommodationType(room) !== activeTab
-            ) {
+        const matchingRooms = rooms.filter((room) => {
+            if (room.room_category !== activeTab) {
                 return false;
             }
             if (
@@ -169,7 +159,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
             return true;
         });
 
-        return [...result].sort((a, b) => {
+        const sortedRooms = [...matchingRooms].sort((a, b) => {
             switch (sortBy) {
                 case 'price_asc':
                     return a.price_per_night - b.price_per_night;
@@ -187,14 +177,42 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                     return a.price_per_night - b.price_per_night;
             }
         });
+
+        const groupsByType = new Map();
+
+        for (const room of sortedRooms) {
+            const label = (room.room_type || 'Standard').trim();
+            const key = label.toLowerCase();
+            const existing = groupsByType.get(key);
+
+            if (!existing) {
+                groupsByType.set(key, {
+                    key,
+                    label,
+                    representative: room,
+                    count: 1,
+                    destinations: room.destination ? [room.destination] : [],
+                    startingPrice: Number(room.price_per_night || 0),
+                });
+            } else {
+                existing.count += 1;
+                if (
+                    room.destination &&
+                    !existing.destinations.includes(room.destination)
+                ) {
+                    existing.destinations.push(room.destination);
+                }
+                const price = Number(room.price_per_night || 0);
+                if (price < existing.startingPrice) {
+                    existing.startingPrice = price;
+                }
+            }
+        }
+
+        return Array.from(groupsByType.values());
     }, [rooms, activeTab, selectedDestination, searchQuery, minGuests, sortBy]);
 
-    const activeLabel =
-        activeTab === 'all'
-            ? 'All Rooms & Suites'
-            : activeTab === 'room'
-              ? 'Rooms'
-              : 'Suites';
+    const activeLabel = activeTab === 'room' ? 'Room Types' : 'Suite Types';
 
     return (
         <>
@@ -235,10 +253,12 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
 
                     <div className="animate-fade-in-up stagger-4 mt-8 inline-flex items-center gap-4 rounded-full border border-white/15 bg-black/35 px-5 py-2 text-xs text-stone-200 backdrop-blur-md">
                         <span className="font-serif text-lg font-semibold text-[#E6C580]">
-                            {String(rooms.length).padStart(2, '0')}
+                            {String(
+                                typeCounts.room + typeCounts.suite,
+                            ).padStart(2, '0')}
                         </span>
                         <span className="text-[11px] font-medium tracking-[0.16em] text-stone-300 uppercase">
-                            Thoughtfully Curated Stays
+                            Signature Room &amp; Suite Types
                         </span>
                     </div>
                 </div>
@@ -271,40 +291,13 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                                 aria-label="Choose accommodation type"
                                 className="inline-flex w-full items-center rounded-2xl border border-stone-200 bg-stone-100/70 p-1.5 sm:w-auto dark:border-stone-800 dark:bg-[#1B1916]"
                             >
-                                {/* ALL TAB */}
-                                <button
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={activeTab === 'all'}
-                                    onClick={() => setActiveTab('all')}
-                                    className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 transition-all duration-300 sm:flex-none ${
-                                        activeTab === 'all'
-                                            ? 'bg-white text-[#A47B35] shadow-sm dark:bg-[#30291E] dark:text-[#E6C580]'
-                                            : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white'
-                                    }`}
-                                >
-                                    <LayoutGrid size={16} strokeWidth={1.8} />
-                                    <span className="text-sm font-semibold">
-                                        All
-                                    </span>
-                                    <span
-                                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
-                                            activeTab === 'all'
-                                                ? 'bg-[#C9A050]/15 text-[#A47B35] dark:text-[#E6C580]'
-                                                : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
-                                        }`}
-                                    >
-                                        {roomCounts.all}
-                                    </span>
-                                </button>
-
                                 {/* ROOMS TAB */}
                                 <button
                                     type="button"
                                     role="tab"
                                     aria-selected={activeTab === 'room'}
                                     onClick={() => setActiveTab('room')}
-                                    className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 transition-all duration-300 sm:flex-none ${
+                                    className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 transition-all duration-300 sm:flex-none ${
                                         activeTab === 'room'
                                             ? 'bg-white text-[#A47B35] shadow-sm dark:bg-[#30291E] dark:text-[#E6C580]'
                                             : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white'
@@ -321,7 +314,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                                                 : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
                                         }`}
                                     >
-                                        {roomCounts.room}
+                                        {typeCounts.room}
                                     </span>
                                 </button>
 
@@ -331,7 +324,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                                     role="tab"
                                     aria-selected={activeTab === 'suite'}
                                     onClick={() => setActiveTab('suite')}
-                                    className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 transition-all duration-300 sm:flex-none ${
+                                    className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 transition-all duration-300 sm:flex-none ${
                                         activeTab === 'suite'
                                             ? 'bg-white text-[#A47B35] shadow-sm dark:bg-[#30291E] dark:text-[#E6C580]'
                                             : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white'
@@ -348,7 +341,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                                                 : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
                                         }`}
                                     >
-                                        {roomCounts.suite}
+                                        {typeCounts.suite}
                                     </span>
                                 </button>
                             </div>
@@ -463,10 +456,10 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                             </p>
 
                             <span className="text-xs text-stone-400">
-                                ({filteredRooms.length}{' '}
-                                {filteredRooms.length === 1
-                                    ? 'property'
-                                    : 'properties'}
+                                ({filteredTypeGroups.length}{' '}
+                                {filteredTypeGroups.length === 1
+                                    ? 'type'
+                                    : 'types'}
                                 )
                             </span>
                         </div>
@@ -490,28 +483,46 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                         </div>
                     </div>
 
-                    {/* ================= ROOM CARDS ================= */}
-                    {filteredRooms.length > 0 ? (
+                    {/* ================= ROOM TYPE SHOWCASE ================= */}
+                    {filteredTypeGroups.length > 0 ? (
                         <div
                             key={`${activeTab}-${selectedDestination}-${sortBy}`}
                             id="all-suites"
-                            className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+                            className={`mt-7 grid grid-cols-1 gap-6 ${
+                                filteredTypeGroups.length === 1
+                                    ? 'md:max-w-xl'
+                                    : filteredTypeGroups.length === 2
+                                      ? 'md:grid-cols-2'
+                                      : 'sm:grid-cols-2 lg:grid-cols-3'
+                            }`}
                         >
-                            {filteredRooms.map((room, index) => (
+                            {filteredTypeGroups.map((group, index) => (
                                 <div
-                                    key={room.id}
-                                    className="animate-fade-in-up"
+                                    key={group.key}
+                                    className="animate-fade-in-up flex flex-col gap-3"
                                     style={{
-                                        animationDelay: `${index * 60}ms`,
+                                        animationDelay: `${index * 80}ms`,
                                         animationFillMode: 'both',
                                     }}
                                 >
+                                    <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
+                                        <h3 className="font-serif text-xl font-semibold text-stone-900 dark:text-white">
+                                            {group.label}
+                                        </h3>
+                                        <span className="text-xs text-stone-500 dark:text-stone-400">
+                                            From $
+                                            {group.startingPrice.toFixed(0)}
+                                            /night
+                                        </span>
+                                    </div>
                                     <RoomPreviewCard
                                         room={{
-                                            ...room,
+                                            ...group.representative,
                                             image_path:
-                                                room.image_path ??
-                                                room.images?.[0] ??
+                                                group.representative
+                                                    .image_path ??
+                                                group.representative
+                                                    .images?.[0] ??
                                                 null,
                                         }}
                                     />

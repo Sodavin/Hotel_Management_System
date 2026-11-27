@@ -3,9 +3,7 @@ import { ArrowUpRight, MapPin, Sparkles, Star, Users } from 'lucide-react';
 export function RoomPreviewCard({ room }) {
     const displayedAmenities = room.amenities.slice(0, 3);
     const remainingAmenities = Math.max(0, room.amenities.length - 3);
-    const isSuite =
-        room.room_type?.toLowerCase().includes('suite') ||
-        room.room_type?.toLowerCase().includes('presidential');
+    const isSuite = room.room_category === 'suite';
     return (
         <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#B5893D]/55 hover:shadow-[0_14px_30px_-10px_rgba(28,25,23,0.12)] dark:border-stone-800 dark:bg-[#181613] dark:hover:border-[#D4AD63]/50 dark:hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)]">
             {/* Fixed-height Media Frame */}

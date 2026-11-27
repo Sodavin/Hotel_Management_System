@@ -78,9 +78,9 @@ class HotelPageController extends Controller
         return Inertia::render('facilities/laundry');
     }
 
-    public function tennis(): Response
+    public function golf(): Response
     {
-        return Inertia::render('facilities/tennis');
+        return Inertia::render('facilities/golf');
     }
 
     public function spaAndMassage(): Response

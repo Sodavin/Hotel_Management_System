@@ -1,6 +1,18 @@
-
-import { useMemo, useState } from 'react';
-import { Sparkles, BedDouble, Crown, ArrowRight } from 'lucide-react';
+import {
+    ArrowRight,
+    ArrowUpDown,
+    BedDouble,
+    Crown,
+    LayoutGrid,
+    MapPin,
+    RotateCcw,
+    Search,
+    Sparkles,
+    Users,
+    X,
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Dropdown } from '@/components/hotel/dropdown';
 import { RoomPreviewCard } from '@/components/hotel/room-preview-card';
 
 function getAccommodationType(room) {
@@ -11,256 +23,535 @@ function getAccommodationType(room) {
         : 'room';
 }
 
-export function SuiteAndRooms({ rooms = [], destinations = [] }) {
-    const [activeTab, setActiveTab] = useState('room');
+function readInitialFilters() {
+    if (typeof window === 'undefined') {
+        return {
+            type: 'all',
+            destination: 'all',
+            q: '',
+            guests: 'all',
+            sort: 'featured',
+        };
+    }
 
-    const roomCounts = useMemo(() => ({
-        room: rooms.filter((room) => getAccommodationType(room) === 'room').length,
-        suite: rooms.filter((room) => getAccommodationType(room) === 'suite').length,
-    }), [rooms]);
+    const params = new URLSearchParams(window.location.search);
+    const typeParam = params.get('type');
+    const sortParam = params.get('sort');
+    const guestsParam = params.get('guests');
+
+    return {
+        type:
+            typeParam === 'room' || typeParam === 'suite' || typeParam === 'all'
+                ? typeParam
+                : 'all',
+        destination: params.get('destination') || 'all',
+        q: params.get('q') || '',
+        guests: ['2', '4', '6'].includes(guestsParam) ? guestsParam : 'all',
+        sort: ['featured', 'price_asc', 'price_desc', 'rating'].includes(
+            sortParam,
+        )
+            ? sortParam
+            : 'featured',
+    };
+}
+
+const SUITES_HERO_IMAGE =
+    'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=2000&q=80';
+
+const GUEST_OPTIONS = [
+    { value: 'all', label: 'Any guests' },
+    { value: '2', label: '2+ guests' },
+    { value: '4', label: '4+ guests' },
+    { value: '6', label: '6+ guests' },
+];
+
+const SORT_OPTIONS = [
+    { value: 'featured', label: 'Featured first' },
+    { value: 'price_asc', label: 'Price: Low to High' },
+    { value: 'price_desc', label: 'Price: High to Low' },
+    { value: 'rating', label: 'Top Rated' },
+];
+
+export function SuiteAndRooms({ rooms = [], destinations = [] }) {
+    const initial = useMemo(() => readInitialFilters(), []);
+    const [heroLoaded, setHeroLoaded] = useState(false);
+    const [activeTab, setActiveTab] = useState(initial.type);
+    const [selectedDestination, setSelectedDestination] = useState(
+        initial.destination,
+    );
+    const [searchQuery, setSearchQuery] = useState(initial.q);
+    const [minGuests, setMinGuests] = useState(initial.guests);
+    const [sortBy, setSortBy] = useState(initial.sort);
+
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+
+        const params = new URLSearchParams();
+        if (activeTab !== 'all') params.set('type', activeTab);
+        if (selectedDestination !== 'all') {
+            params.set('destination', selectedDestination);
+        }
+        if (searchQuery.trim()) params.set('q', searchQuery.trim());
+        if (minGuests !== 'all') params.set('guests', minGuests);
+        if (sortBy !== 'featured') params.set('sort', sortBy);
+
+        const query = params.toString();
+        const nextUrl = `${window.location.pathname}${query ? `?${query}` : ''}`;
+        window.history.replaceState({}, '', nextUrl);
+    }, [activeTab, selectedDestination, searchQuery, minGuests, sortBy]);
+
+    const roomCounts = useMemo(
+        () => ({
+            all: rooms.length,
+            room: rooms.filter((room) => getAccommodationType(room) === 'room')
+                .length,
+            suite: rooms.filter(
+                (room) => getAccommodationType(room) === 'suite',
+            ).length,
+        }),
+        [rooms],
+    );
+
+    const hasActiveFilters =
+        activeTab !== 'all' ||
+        selectedDestination !== 'all' ||
+        searchQuery.trim() !== '' ||
+        minGuests !== 'all' ||
+        sortBy !== 'featured';
+
+    const resetFilters = () => {
+        setActiveTab('all');
+        setSelectedDestination('all');
+        setSearchQuery('');
+        setMinGuests('all');
+        setSortBy('featured');
+    };
 
     const filteredRooms = useMemo(() => {
-        return rooms.filter((room) => getAccommodationType(room) === activeTab);
-    }, [rooms, activeTab]);
+        const query = searchQuery.trim().toLowerCase();
+        const guestThreshold = minGuests === 'all' ? 0 : Number(minGuests);
+
+        const result = rooms.filter((room) => {
+            if (
+                activeTab !== 'all' &&
+                getAccommodationType(room) !== activeTab
+            ) {
+                return false;
+            }
+            if (
+                selectedDestination !== 'all' &&
+                room.destination !== selectedDestination
+            ) {
+                return false;
+            }
+            if (guestThreshold > 0) {
+                const capacity =
+                    (room.max_adults ?? 0) + (room.max_children ?? 0);
+                if (capacity < guestThreshold) {
+                    return false;
+                }
+            }
+            if (query) {
+                const haystack = [
+                    room.room_name,
+                    room.room_type,
+                    room.destination,
+                    room.description,
+                    ...(room.amenities ?? []),
+                ]
+                    .filter(Boolean)
+                    .join(' ')
+                    .toLowerCase();
+                if (!haystack.includes(query)) {
+                    return false;
+                }
+            }
+            return true;
+        });
+
+        return [...result].sort((a, b) => {
+            switch (sortBy) {
+                case 'price_asc':
+                    return a.price_per_night - b.price_per_night;
+                case 'price_desc':
+                    return b.price_per_night - a.price_per_night;
+                case 'rating':
+                    return (
+                        b.rating - a.rating || b.reviews_count - a.reviews_count
+                    );
+                case 'featured':
+                default:
+                    if (a.is_featured !== b.is_featured) {
+                        return a.is_featured ? -1 : 1;
+                    }
+                    return a.price_per_night - b.price_per_night;
+            }
+        });
+    }, [rooms, activeTab, selectedDestination, searchQuery, minGuests, sortBy]);
+
+    const activeLabel =
+        activeTab === 'all'
+            ? 'All Rooms & Suites'
+            : activeTab === 'room'
+              ? 'Rooms'
+              : 'Suites';
 
     return (
-        <section className="mx-auto max-w-7xl px-4 pt-24 pb-24 sm:px-6 lg:px-8">
+        <>
+            {/* ================= FULL-BLEED HERO SECTION ================= */}
+            <section className="relative flex min-h-[68vh] items-center justify-center overflow-x-clip pt-32 pb-16">
+                {!heroLoaded && (
+                    <div
+                        aria-hidden="true"
+                        className="animate-shimmer absolute inset-0 rounded-none"
+                    />
+                )}
+                <img
+                    src={SUITES_HERO_IMAGE}
+                    alt="GrandStay Luxury Suite Interior"
+                    onLoad={() => setHeroLoaded(true)}
+                    className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${heroLoaded ? 'opacity-100' : 'opacity-0'}`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-[#11100E]/90" />
 
-            {/* ================= HERO SECTION ================= */}
-            <div className="relative overflow-hidden rounded-[2rem] border border-stone-800/80 bg-[#181613] px-6 py-12 sm:px-10 sm:py-16">
-
-                {/* Background Decoration */}
-                <div className="pointer-events-none absolute -right-20 -top-32 h-96 w-96 rounded-full bg-[#C9A050]/10 blur-[100px]" />
-                <div className="pointer-events-none absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-[#C9A050]/5 blur-[100px]" />
-
-                <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-
-                    <div>
-                        <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[#D4AD63]">
-                            <Sparkles size={14} />
-                            Stay a little more
-                        </span>
-
-                        <h1 className="mt-5 max-w-3xl font-serif text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                            A room for every
-                            <span className="text-[#D4AD63]">
-                                {' '}kind of escape.
-                            </span>
-                        </h1>
-
-                        <p className="mt-6 max-w-2xl text-sm leading-7 text-stone-400 sm:text-base">
-                            Find your place to unwind, from riverside city
-                            suites to quiet villas close to Cambodia’s
-                            most treasured destinations.
-                        </p>
+                <div className="relative z-10 mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+                    <div className="animate-fade-in-up stagger-1 inline-flex items-center gap-2 rounded-full border border-[#E6C580]/40 bg-black/35 px-4 py-1.5 text-[11px] font-medium tracking-[0.22em] text-[#F3D89B] uppercase backdrop-blur-md">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>Stay a Little More</span>
                     </div>
 
-                    {/* Total Stays */}
-                    <div className="flex items-center gap-5 border-t border-stone-700/70 pt-6 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-0">
+                    <h1 className="animate-fade-in-up stagger-2 mx-auto mt-6 max-w-4xl font-serif text-4xl leading-[1.08] font-medium tracking-tight text-white sm:text-6xl lg:text-7xl">
+                        A room for every{' '}
+                        <span className="text-[#E6C580] italic">
+                            kind of escape.
+                        </span>
+                    </h1>
 
-                        <span className="font-serif text-5xl text-white">
+                    <p className="animate-fade-in-up stagger-3 mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-stone-200 sm:text-base">
+                        Find your place to unwind, from riverside city suites to
+                        quiet villas close to Cambodia&apos;s most treasured
+                        destinations.
+                    </p>
+
+                    <div className="animate-fade-in-up stagger-4 mt-8 inline-flex items-center gap-4 rounded-full border border-white/15 bg-black/35 px-5 py-2 text-xs text-stone-200 backdrop-blur-md">
+                        <span className="font-serif text-lg font-semibold text-[#E6C580]">
                             {String(rooms.length).padStart(2, '0')}
                         </span>
-
-                        <div>
-                            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400">
-                                Thoughtfully
-                            </p>
-                            <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400">
-                                Curated Stays
-                            </p>
-                        </div>
+                        <span className="text-[11px] font-medium tracking-[0.16em] text-stone-300 uppercase">
+                            Thoughtfully Curated Stays
+                        </span>
                     </div>
-
                 </div>
-            </div>
-
+            </section>
 
             {/* ================= COLLECTION SECTION ================= */}
-            <div className="mt-20">
+            <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+                <div>
+                    {/* Section Heading & Category Tabs */}
+                    <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                        <div>
+                            <span className="text-[10px] font-bold tracking-[0.24em] text-[#B5893D] uppercase">
+                                Find your favourite
+                            </span>
 
-                {/* Section Heading */}
-                <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-stone-900 sm:text-4xl dark:text-white">
+                                The rooms &amp; suites
+                            </h2>
 
-                    <div>
-                        <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#B5893D]">
-                            Find your favourite
-                        </span>
-
-                        <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-stone-900 sm:text-4xl dark:text-white">
-                            The rooms & suites
-                        </h2>
-
-                        <p className="mt-3 max-w-md text-sm leading-6 text-stone-500 dark:text-stone-400">
-                            Discover thoughtfully designed spaces
-                            made for comfort, relaxation and unforgettable stays.
-                        </p>
-                    </div>
-
-                    {/* ================= CATEGORY TABS ================= */}
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-
-                        <div
-                            role="tablist"
-                            aria-label="Choose accommodation type"
-                            className="inline-flex w-full items-center rounded-2xl border border-stone-200 bg-stone-100/70 p-1.5 dark:border-stone-800 dark:bg-[#1B1916] sm:w-auto"
-                        >
-
-                            {/* ROOMS TAB */}
-                            <button
-                                type="button"
-                                role="tab"
-                                aria-selected={activeTab === 'room'}
-                                onClick={() => setActiveTab('room')}
-                                className={`group relative flex flex-1 items-center justify-center gap-2.5 rounded-xl px-5 py-3 transition-all duration-300 sm:flex-none ${
-                                    activeTab === 'room'
-                                        ? 'bg-white text-[#A47B35] shadow-sm dark:bg-[#30291E] dark:text-[#E6C580]'
-                                        : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white'
-                                }`}
-                            >
-                                <BedDouble
-                                    size={17}
-                                    strokeWidth={1.8}
-                                />
-
-                                <span className="text-sm font-semibold">
-                                    Rooms
-                                </span>
-
-                                <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
-                                    activeTab === 'room'
-                                        ? 'bg-[#C9A050]/15 text-[#A47B35] dark:text-[#E6C580]'
-                                        : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
-                                }`}>
-                                    {roomCounts.room}
-                                </span>
-                            </button>
-
-                            {/* SUITES TAB */}
-                            <button
-                                type="button"
-                                role="tab"
-                                aria-selected={activeTab === 'suite'}
-                                onClick={() => setActiveTab('suite')}
-                                className={`group relative flex flex-1 items-center justify-center gap-2.5 rounded-xl px-5 py-3 transition-all duration-300 sm:flex-none ${
-                                    activeTab === 'suite'
-                                        ? 'bg-white text-[#A47B35] shadow-sm dark:bg-[#30291E] dark:text-[#E6C580]'
-                                        : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white'
-                                }`}
-                            >
-                                <Crown
-                                    size={17}
-                                    strokeWidth={1.8}
-                                />
-
-                                <span className="text-sm font-semibold">
-                                    Suites
-                                </span>
-
-                                <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
-                                    activeTab === 'suite'
-                                        ? 'bg-[#C9A050]/15 text-[#A47B35] dark:text-[#E6C580]'
-                                        : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
-                                }`}>
-                                    {roomCounts.suite}
-                                </span>
-                            </button>
-
-                        </div>
-                    </div>
-                </div>
-
-
-                {/* ================= RESULTS HEADER ================= */}
-                <div className="mt-10 flex items-center justify-between border-b border-stone-200 pb-4 dark:border-stone-800">
-
-                    <div className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#C9A050]" />
-
-                        <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
-                            Showing {activeTab === 'room' ? 'Rooms' : 'Suites'}
-                        </p>
-
-                        <span className="text-xs text-stone-400">
-                            ({filteredRooms.length} properties)
-                        </span>
-                    </div>
-
-                    <p className="hidden text-xs text-stone-500 dark:text-stone-400 sm:block">
-                        {destinations.length > 0
-                            ? `${destinations.length} destinations in Cambodia`
-                            : 'Made for memorable stays'}
-                    </p>
-                </div>
-
-
-                {/* ================= ROOM CARDS ================= */}
-                {filteredRooms.length > 0 ? (
-
-                    <div
-                        key={activeTab}
-                        id="all-suites"
-                        className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-                    >
-                        {filteredRooms.map((room, index) => (
-                            <article
-                                key={room.id}
-                                className="animate-fade-in-up"
-                                style={{
-                                    animationDelay: `${index * 80}ms`,
-                                    animationFillMode: 'both',
-                                }}
-                            >
-                                <RoomPreviewCard
-                                    room={{
-                                        ...room,
-                                        image_path:
-                                            room.image_path ??
-                                            room.images?.[0] ??
-                                            null,
-                                    }}
-                                />
-                            </article>
-                        ))}
-                    </div>
-
-                ) : (
-
-                    /* Empty State */
-                    <div className="mt-8 flex flex-col items-center justify-center rounded-3xl border border-dashed border-stone-300 px-6 py-20 text-center dark:border-stone-800">
-
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#C9A050]/10 text-[#B5893D]">
-                            {activeTab === 'room'
-                                ? <BedDouble size={28} strokeWidth={1.5} />
-                                : <Crown size={28} strokeWidth={1.5} />
-                            }
+                            <p className="mt-3 max-w-md text-sm leading-6 text-stone-500 dark:text-stone-400">
+                                Discover thoughtfully designed spaces made for
+                                comfort, relaxation and unforgettable stays.
+                            </p>
                         </div>
 
-                        <h3 className="mt-6 font-serif text-2xl text-stone-900 dark:text-white">
-                            No {activeTab === 'room' ? 'rooms' : 'suites'} available
-                        </h3>
+                        {/* ================= CATEGORY TABS ================= */}
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                            <div
+                                role="tablist"
+                                aria-label="Choose accommodation type"
+                                className="inline-flex w-full items-center rounded-2xl border border-stone-200 bg-stone-100/70 p-1.5 sm:w-auto dark:border-stone-800 dark:bg-[#1B1916]"
+                            >
+                                {/* ALL TAB */}
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={activeTab === 'all'}
+                                    onClick={() => setActiveTab('all')}
+                                    className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 transition-all duration-300 sm:flex-none ${
+                                        activeTab === 'all'
+                                            ? 'bg-white text-[#A47B35] shadow-sm dark:bg-[#30291E] dark:text-[#E6C580]'
+                                            : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white'
+                                    }`}
+                                >
+                                    <LayoutGrid size={16} strokeWidth={1.8} />
+                                    <span className="text-sm font-semibold">
+                                        All
+                                    </span>
+                                    <span
+                                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                                            activeTab === 'all'
+                                                ? 'bg-[#C9A050]/15 text-[#A47B35] dark:text-[#E6C580]'
+                                                : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
+                                        }`}
+                                    >
+                                        {roomCounts.all}
+                                    </span>
+                                </button>
 
-                        <p className="mt-2 max-w-sm text-sm leading-6 text-stone-500 dark:text-stone-400">
-                            We are currently updating our collection.
-                            Please check back soon for new stays.
-                        </p>
+                                {/* ROOMS TAB */}
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={activeTab === 'room'}
+                                    onClick={() => setActiveTab('room')}
+                                    className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 transition-all duration-300 sm:flex-none ${
+                                        activeTab === 'room'
+                                            ? 'bg-white text-[#A47B35] shadow-sm dark:bg-[#30291E] dark:text-[#E6C580]'
+                                            : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white'
+                                    }`}
+                                >
+                                    <BedDouble size={17} strokeWidth={1.8} />
+                                    <span className="text-sm font-semibold">
+                                        Rooms
+                                    </span>
+                                    <span
+                                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                                            activeTab === 'room'
+                                                ? 'bg-[#C9A050]/15 text-[#A47B35] dark:text-[#E6C580]'
+                                                : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
+                                        }`}
+                                    >
+                                        {roomCounts.room}
+                                    </span>
+                                </button>
 
-                        <button
-                            type="button"
-                            onClick={() => setActiveTab(
-                                activeTab === 'room' ? 'suite' : 'room'
+                                {/* SUITES TAB */}
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={activeTab === 'suite'}
+                                    onClick={() => setActiveTab('suite')}
+                                    className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 transition-all duration-300 sm:flex-none ${
+                                        activeTab === 'suite'
+                                            ? 'bg-white text-[#A47B35] shadow-sm dark:bg-[#30291E] dark:text-[#E6C580]'
+                                            : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white'
+                                    }`}
+                                >
+                                    <Crown size={17} strokeWidth={1.8} />
+                                    <span className="text-sm font-semibold">
+                                        Suites
+                                    </span>
+                                    <span
+                                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                                            activeTab === 'suite'
+                                                ? 'bg-[#C9A050]/15 text-[#A47B35] dark:text-[#E6C580]'
+                                                : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
+                                        }`}
+                                    >
+                                        {roomCounts.suite}
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* ================= SEARCH, DESTINATION & SORT TOOLBAR ================= */}
+                    <div className="mt-8 space-y-4 rounded-2xl border border-stone-200/80 bg-white/70 p-4 backdrop-blur-sm dark:border-stone-800 dark:bg-[#181613]/80">
+                        <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_170px_190px]">
+                            {/* Search Input */}
+                            <div className="relative flex items-center">
+                                <Search className="pointer-events-none absolute left-3 h-4 w-4 text-stone-400" />
+                                <input
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) =>
+                                        setSearchQuery(e.target.value)
+                                    }
+                                    placeholder="Search by suite name, destination, or amenity…"
+                                    aria-label="Search rooms and suites"
+                                    className="h-9 w-full rounded-lg border border-stone-200 bg-white pr-8 pl-9 text-xs text-stone-900 transition-colors outline-none placeholder:text-stone-400 focus:border-[#B5893D] focus:ring-2 focus:ring-[#B5893D]/20 dark:border-stone-700 dark:bg-[#1C1A17] dark:text-stone-100 dark:placeholder:text-stone-500 dark:focus:border-[#D4AD63]"
+                                />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchQuery('')}
+                                        aria-label="Clear search"
+                                        className="absolute right-2.5 rounded p-0.5 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"
+                                    >
+                                        <X className="h-3.5 w-3.5" />
+                                    </button>
+                                )}
+                            </div>
+
+                            {/* Guests Filter */}
+                            <Dropdown
+                                value={minGuests}
+                                onChange={setMinGuests}
+                                options={GUEST_OPTIONS}
+                                icon={<Users className="h-3.5 w-3.5" />}
+                                className="h-9"
+                            />
+
+                            {/* Sort Selector */}
+                            <Dropdown
+                                value={sortBy}
+                                onChange={setSortBy}
+                                options={SORT_OPTIONS}
+                                icon={<ArrowUpDown className="h-3.5 w-3.5" />}
+                                className="h-9"
+                            />
+                        </div>
+
+                        {/* Destination Pills */}
+                        {destinations.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-2 border-t border-stone-200/70 pt-3 dark:border-stone-800">
+                                <span className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.16em] text-stone-400 uppercase">
+                                    <MapPin className="h-3 w-3 text-[#B5893D] dark:text-[#D4AD63]" />
+                                    Destinations:
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        setSelectedDestination('all')
+                                    }
+                                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                                        selectedDestination === 'all'
+                                            ? 'bg-stone-900 text-white dark:bg-[#D4AD63] dark:text-stone-950'
+                                            : 'border border-stone-200 bg-white text-stone-600 hover:border-stone-400 hover:text-stone-900 dark:border-stone-700 dark:bg-[#1C1A17] dark:text-stone-300 dark:hover:border-stone-500'
+                                    }`}
+                                >
+                                    All ({rooms.length})
+                                </button>
+                                {destinations.map((dest) => {
+                                    const isSelected =
+                                        selectedDestination === dest.name;
+                                    return (
+                                        <button
+                                            key={dest.name}
+                                            type="button"
+                                            onClick={() =>
+                                                setSelectedDestination(
+                                                    isSelected
+                                                        ? 'all'
+                                                        : dest.name,
+                                                )
+                                            }
+                                            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                                                isSelected
+                                                    ? 'bg-stone-900 text-white dark:bg-[#D4AD63] dark:text-stone-950'
+                                                    : 'border border-stone-200 bg-white text-stone-600 hover:border-stone-400 hover:text-stone-900 dark:border-stone-700 dark:bg-[#1C1A17] dark:text-stone-300 dark:hover:border-stone-500'
+                                            }`}
+                                        >
+                                            {dest.name} ({dest.rooms_count})
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* ================= RESULTS HEADER ================= */}
+                    <div className="mt-8 flex items-center justify-between border-b border-stone-200 pb-4 dark:border-stone-800">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#C9A050]" />
+
+                            <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
+                                Showing {activeLabel}
+                                {selectedDestination !== 'all'
+                                    ? ` in ${selectedDestination}`
+                                    : ''}
+                            </p>
+
+                            <span className="text-xs text-stone-400">
+                                ({filteredRooms.length}{' '}
+                                {filteredRooms.length === 1
+                                    ? 'property'
+                                    : 'properties'}
+                                )
+                            </span>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                            {hasActiveFilters && (
+                                <button
+                                    type="button"
+                                    onClick={resetFilters}
+                                    className="inline-flex items-center gap-1 text-xs font-medium text-[#916B29] transition-colors hover:text-[#B5893D] dark:text-[#E6C580]"
+                                >
+                                    <RotateCcw className="h-3 w-3" />
+                                    Reset filters
+                                </button>
                             )}
-                            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#B5893D] transition-colors hover:text-[#916B29]"
-                        >
-                            Explore {activeTab === 'room' ? 'Suites' : 'Rooms'}
-                            <ArrowRight size={16} />
-                        </button>
-
+                            <p className="hidden text-xs text-stone-500 sm:block dark:text-stone-400">
+                                {destinations.length > 0
+                                    ? `${destinations.length} destinations in Cambodia`
+                                    : 'Made for memorable stays'}
+                            </p>
+                        </div>
                     </div>
-                )}
 
-            </div>
-        </section>
+                    {/* ================= ROOM CARDS ================= */}
+                    {filteredRooms.length > 0 ? (
+                        <div
+                            key={`${activeTab}-${selectedDestination}-${sortBy}`}
+                            id="all-suites"
+                            className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+                        >
+                            {filteredRooms.map((room, index) => (
+                                <div
+                                    key={room.id}
+                                    className="animate-fade-in-up"
+                                    style={{
+                                        animationDelay: `${index * 60}ms`,
+                                        animationFillMode: 'both',
+                                    }}
+                                >
+                                    <RoomPreviewCard
+                                        room={{
+                                            ...room,
+                                            image_path:
+                                                room.image_path ??
+                                                room.images?.[0] ??
+                                                null,
+                                        }}
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        /* Empty State */
+                        <div className="mt-8 flex flex-col items-center justify-center rounded-3xl border border-dashed border-stone-300 px-6 py-20 text-center dark:border-stone-800">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#C9A050]/10 text-[#B5893D]">
+                                {activeTab === 'room' ? (
+                                    <BedDouble size={28} strokeWidth={1.5} />
+                                ) : (
+                                    <Crown size={28} strokeWidth={1.5} />
+                                )}
+                            </div>
+
+                            <h3 className="mt-6 font-serif text-2xl text-stone-900 dark:text-white">
+                                No matching stays found
+                            </h3>
+
+                            <p className="mt-2 max-w-sm text-sm leading-6 text-stone-500 dark:text-stone-400">
+                                Try clearing your search or adjusting the
+                                destination and guest filters to see more rooms
+                                and suites.
+                            </p>
+
+                            <button
+                                type="button"
+                                onClick={resetFilters}
+                                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#B5893D] transition-colors hover:text-[#916B29] dark:text-[#E6C580]"
+                            >
+                                Reset all filters
+                                <ArrowRight size={16} />
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </section>
+        </>
     );
 }
 

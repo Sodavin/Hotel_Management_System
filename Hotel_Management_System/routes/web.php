@@ -19,7 +19,7 @@ Route::controller(HotelPageController::class)->group(function () {
     Route::get('/facilities/laundry', 'laundry')->name(
         'hotel.facilities.laundry',
     );
-    Route::get('/facilities/tennis', 'tennis')->name('hotel.facilities.tennis');
+    Route::get('/facilities/golf', 'golf')->name('hotel.facilities.golf');
     Route::get('/facilities/spa-and-massage', 'spaAndMassage')->name(
         'hotel.facilities.spa',
     );

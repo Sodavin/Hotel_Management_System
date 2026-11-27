@@ -4,7 +4,7 @@ import { SuiteAndRooms } from '@/components/hotel/suite-and-rooms';
 
 export default function SuitesPage({ rooms = [], destinations = [] }) {
     return (
-        <HotelLayout>
+        <HotelLayout transparentNavbar>
             <Head title="Suites & Rooms" />
             <SuiteAndRooms rooms={rooms} destinations={destinations} />
         </HotelLayout>

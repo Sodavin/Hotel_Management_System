@@ -1,8 +1,11 @@
 import { Link } from '@inertiajs/react';
-import { ArrowUpRight, MapPin, Star, Users } from 'lucide-react';
+import { ArrowUpRight, MapPin, Sparkles, Star, Users } from 'lucide-react';
 export function RoomPreviewCard({ room }) {
     const displayedAmenities = room.amenities.slice(0, 3);
     const remainingAmenities = Math.max(0, room.amenities.length - 3);
+    const isSuite =
+        room.room_type?.toLowerCase().includes('suite') ||
+        room.room_type?.toLowerCase().includes('presidential');
     return (
         <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-[#B5893D]/55 hover:shadow-[0_14px_30px_-10px_rgba(28,25,23,0.12)] dark:border-stone-800 dark:bg-[#181613] dark:hover:border-[#D4AD63]/50 dark:hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.5)]">
             {/* Fixed-height Media Frame */}
@@ -33,11 +36,17 @@ export function RoomPreviewCard({ room }) {
                     </span>
                 </div>
 
-                {/* Bottom Room Type Badge */}
-                <div className="absolute bottom-2.5 left-3">
+                {/* Bottom Room Type & Featured Badges */}
+                <div className="absolute bottom-2.5 left-3 flex items-center gap-1.5">
                     <span className="rounded-sm bg-[#C9A050] px-2 py-0.5 text-[9.5px] font-semibold tracking-[0.15em] text-stone-950 uppercase">
                         {room.room_type}
                     </span>
+                    {room.is_featured && (
+                        <span className="inline-flex items-center gap-1 rounded-sm border border-[#E6C580]/40 bg-stone-950/75 px-2 py-0.5 text-[9.5px] font-semibold tracking-[0.12em] text-[#E6C580] uppercase backdrop-blur-md">
+                            <Sparkles className="h-2.5 w-2.5" />
+                            Featured
+                        </span>
+                    )}
                 </div>
             </div>
 
@@ -107,7 +116,7 @@ export function RoomPreviewCard({ room }) {
                         aria-label={`View details for ${room.room_name}`}
                         className="inline-flex items-center gap-1 rounded-full border border-stone-200 px-3 py-1 text-[11px] font-medium text-stone-800 transition-all duration-300 ease-out group-hover:border-stone-900 group-hover:bg-stone-900 group-hover:text-white dark:border-stone-700 dark:text-stone-200 dark:group-hover:border-[#D4AD63] dark:group-hover:bg-[#D4AD63] dark:group-hover:text-stone-950"
                     >
-                        <span>View Suite</span>
+                        <span>{isSuite ? 'View Suite' : 'View Room'}</span>
                         <ArrowUpRight className="h-3 w-3 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                 </div>

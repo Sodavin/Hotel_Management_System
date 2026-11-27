@@ -2,13 +2,13 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     ChevronDown,
     Dumbbell,
+    Flag,
     Flame,
     Flower2,
     Menu,
     ShieldCheck,
     Shirt,
     Sparkles,
-    Trophy,
     User as UserIcon,
     Waves,
     X,
@@ -48,10 +48,11 @@ const HOTEL_FACILITIES = [
         icon: Shirt,
     },
     {
-        label: 'Tennis',
-        href: '/facilities/tennis',
-        description: 'Play on standard-size courts, open from 6 AM to 8 PM.',
-        icon: Trophy,
+        label: 'Golf',
+        href: '/facilities/golf',
+        description:
+            'Enjoy scenic championship greens and private practice fairways, open daily.',
+        icon: Flag,
     },
     {
         label: 'Spa & Massage',

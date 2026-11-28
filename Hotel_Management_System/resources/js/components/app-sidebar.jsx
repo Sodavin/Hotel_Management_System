@@ -9,6 +9,10 @@ import {
     LayoutGrid,
     MapPin,
     MessageSquareQuote,
+    Palette,
+    Settings,
+    ShieldCheck,
+    Sparkles,
     Users,
 } from 'lucide-react';
 import { Dropdown } from '@/components/hotel/dropdown';
@@ -69,6 +73,36 @@ const customerNavItems = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'My Bookings',
+        href: '/my-bookings',
+        icon: CalendarCheck2,
+    },
+    {
+        title: 'Browse Suites',
+        href: '/suites',
+        icon: BedDouble,
+    },
+    {
+        title: 'AI Concierge',
+        href: '/concierge',
+        icon: Sparkles,
+    },
+    {
+        title: 'Profile Settings',
+        href: '/settings/profile',
+        icon: Settings,
+    },
+    {
+        title: 'Security',
+        href: '/settings/security',
+        icon: ShieldCheck,
+    },
+    {
+        title: 'Appearance',
+        href: '/settings/appearance',
+        icon: Palette,
     },
 ];
 

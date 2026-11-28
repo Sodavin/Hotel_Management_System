@@ -70,6 +70,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
     const [searchQuery, setSearchQuery] = useState(initial.q);
     const [minGuests, setMinGuests] = useState(initial.guests);
     const [sortBy, setSortBy] = useState(initial.sort);
+    const [viewMode, setViewMode] = useState('all');
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
@@ -91,19 +92,25 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
     const typeCounts = useMemo(() => {
         const roomTypes = new Set();
         const suiteTypes = new Set();
+        let roomTotal = 0;
+        let suiteTotal = 0;
 
         for (const room of rooms) {
             const typeKey = (room.room_type || 'Standard').trim().toLowerCase();
             if (room.room_category === 'suite') {
                 suiteTypes.add(typeKey);
+                suiteTotal += 1;
             } else {
                 roomTypes.add(typeKey);
+                roomTotal += 1;
             }
         }
 
         return {
             room: roomTypes.size,
             suite: suiteTypes.size,
+            roomTotal,
+            suiteTotal,
         };
     }, [rooms]);
 
@@ -120,7 +127,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
         setSortBy('featured');
     };
 
-    const filteredTypeGroups = useMemo(() => {
+    const { filteredRooms, filteredTypeGroups } = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
         const guestThreshold = minGuests === 'all' ? 0 : Number(minGuests);
 
@@ -144,6 +151,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
             if (query) {
                 const haystack = [
                     room.room_name,
+                    room.room_number,
                     room.room_type,
                     room.destination,
                     room.description,
@@ -209,7 +217,10 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
             }
         }
 
-        return Array.from(groupsByType.values());
+        return {
+            filteredRooms: sortedRooms,
+            filteredTypeGroups: Array.from(groupsByType.values()),
+        };
     }, [rooms, activeTab, selectedDestination, searchQuery, minGuests, sortBy]);
 
     const activeLabel = activeTab === 'room' ? 'Room Types' : 'Suite Types';
@@ -253,12 +264,11 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
 
                     <div className="animate-fade-in-up stagger-4 mt-8 inline-flex items-center gap-4 rounded-full border border-white/15 bg-black/35 px-5 py-2 text-xs text-stone-200 backdrop-blur-md">
                         <span className="font-serif text-lg font-semibold text-[#E6C580]">
-                            {String(
-                                typeCounts.room + typeCounts.suite,
-                            ).padStart(2, '0')}
+                            {String(rooms.length).padStart(2, '0')}
                         </span>
                         <span className="text-[11px] font-medium tracking-[0.16em] text-stone-300 uppercase">
-                            Signature Room &amp; Suite Types
+                            Available Rooms &amp; Suites Across{' '}
+                            {destinations.length} Destinations
                         </span>
                     </div>
                 </div>
@@ -314,7 +324,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                                                 : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
                                         }`}
                                     >
-                                        {typeCounts.room}
+                                        {typeCounts.roomTotal} available
                                     </span>
                                 </button>
 
@@ -341,7 +351,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                                                 : 'bg-stone-200 text-stone-500 dark:bg-stone-800'
                                         }`}
                                     >
-                                        {typeCounts.suite}
+                                        {typeCounts.suiteTotal} available
                                     </span>
                                 </button>
                             </div>
@@ -444,12 +454,13 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                     </div>
 
                     {/* ================= RESULTS HEADER ================= */}
-                    <div className="mt-8 flex items-center justify-between border-b border-stone-200 pb-4 dark:border-stone-800">
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 dark:border-stone-800">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#C9A050]" />
+                            <span className="h-2 w-2 rounded-full bg-emerald-500" />
 
-                            <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
-                                Showing {activeLabel}
+                            <p className="text-xs font-semibold text-stone-700 dark:text-stone-200">
+                                {filteredRooms.length} Available{' '}
+                                {activeTab === 'room' ? 'Rooms' : 'Suites'}
                                 {selectedDestination !== 'all'
                                     ? ` in ${selectedDestination}`
                                     : ''}
@@ -464,7 +475,7 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                             </span>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
                             {hasActiveFilters && (
                                 <button
                                     type="button"
@@ -475,60 +486,127 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                                     Reset filters
                                 </button>
                             )}
-                            <p className="hidden text-xs text-stone-500 sm:block dark:text-stone-400">
-                                {destinations.length > 0
-                                    ? `${destinations.length} destinations in Cambodia`
-                                    : 'Made for memorable stays'}
-                            </p>
+                            <div className="inline-flex items-center rounded-lg border border-stone-200 bg-stone-100/80 p-0.5 text-[11px] dark:border-stone-800 dark:bg-[#1B1916]">
+                                <button
+                                    type="button"
+                                    onClick={() => setViewMode('all')}
+                                    className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                                        viewMode === 'all'
+                                            ? 'bg-white text-stone-900 shadow-xs dark:bg-[#30291E] dark:text-[#E6C580]'
+                                            : 'text-stone-500 hover:text-stone-900 dark:text-stone-400'
+                                    }`}
+                                >
+                                    All Available ({filteredRooms.length})
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setViewMode('grouped')}
+                                    className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                                        viewMode === 'grouped'
+                                            ? 'bg-white text-stone-900 shadow-xs dark:bg-[#30291E] dark:text-[#E6C580]'
+                                            : 'text-stone-500 hover:text-stone-900 dark:text-stone-400'
+                                    }`}
+                                >
+                                    By Type ({filteredTypeGroups.length})
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    {/* ================= ROOM TYPE SHOWCASE ================= */}
-                    {filteredTypeGroups.length > 0 ? (
-                        <div
-                            key={`${activeTab}-${selectedDestination}-${sortBy}`}
-                            id="all-suites"
-                            className={`mt-7 grid grid-cols-1 gap-6 ${
-                                filteredTypeGroups.length === 1
-                                    ? 'md:max-w-xl'
-                                    : filteredTypeGroups.length === 2
-                                      ? 'md:grid-cols-2'
-                                      : 'sm:grid-cols-2 lg:grid-cols-3'
-                            }`}
-                        >
-                            {filteredTypeGroups.map((group, index) => (
-                                <div
-                                    key={group.key}
-                                    className="animate-fade-in-up flex flex-col gap-3"
-                                    style={{
-                                        animationDelay: `${index * 80}ms`,
-                                        animationFillMode: 'both',
-                                    }}
-                                >
-                                    <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
-                                        <h3 className="font-serif text-xl font-semibold text-stone-900 dark:text-white">
-                                            {group.label}
-                                        </h3>
-                                        <span className="text-xs text-stone-500 dark:text-stone-400">
-                                            From $
-                                            {group.startingPrice.toFixed(0)}
-                                            /night
-                                        </span>
-                                    </div>
-                                    <RoomPreviewCard
-                                        room={{
-                                            ...group.representative,
-                                            image_path:
-                                                group.representative
-                                                    .image_path ??
-                                                group.representative
-                                                    .images?.[0] ??
-                                                null,
+                    {/* ================= ROOM / SUITE SHOWCASE ================= */}
+                    {filteredRooms.length > 0 ? (
+                        viewMode === 'all' ? (
+                            <div
+                                key={`all-${activeTab}-${selectedDestination}-${sortBy}`}
+                                id="all-suites"
+                                className={`mt-7 grid grid-cols-1 gap-6 ${
+                                    filteredRooms.length === 1
+                                        ? 'md:max-w-xl'
+                                        : filteredRooms.length === 2
+                                          ? 'md:grid-cols-2'
+                                          : 'sm:grid-cols-2 lg:grid-cols-3'
+                                }`}
+                            >
+                                {filteredRooms.map((room, index) => (
+                                    <div
+                                        key={room.id}
+                                        className="animate-fade-in-up"
+                                        style={{
+                                            animationDelay: `${Math.min(index, 8) * 60}ms`,
+                                            animationFillMode: 'both',
                                         }}
-                                    />
-                                </div>
-                            ))}
-                        </div>
+                                    >
+                                        <RoomPreviewCard
+                                            room={{
+                                                ...room,
+                                                image_path:
+                                                    room.image_path ??
+                                                    room.images?.[0] ??
+                                                    null,
+                                            }}
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        ) : (
+                            <div
+                                key={`grouped-${activeTab}-${selectedDestination}-${sortBy}`}
+                                id="all-suites"
+                                className={`mt-7 grid grid-cols-1 gap-6 ${
+                                    filteredTypeGroups.length === 1
+                                        ? 'md:max-w-xl'
+                                        : filteredTypeGroups.length === 2
+                                          ? 'md:grid-cols-2'
+                                          : 'sm:grid-cols-2 lg:grid-cols-3'
+                                }`}
+                            >
+                                {filteredTypeGroups.map((group, index) => (
+                                    <div
+                                        key={group.key}
+                                        className="animate-fade-in-up flex flex-col gap-3"
+                                        style={{
+                                            animationDelay: `${index * 80}ms`,
+                                            animationFillMode: 'both',
+                                        }}
+                                    >
+                                        <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
+                                            <div>
+                                                <h3 className="font-serif text-xl font-semibold text-stone-900 dark:text-white">
+                                                    {group.label}
+                                                </h3>
+                                                <p className="text-[11px] text-stone-500 dark:text-stone-400">
+                                                    {group.count}{' '}
+                                                    {group.count === 1
+                                                        ? 'room'
+                                                        : 'rooms'}{' '}
+                                                    available in{' '}
+                                                    {group.destinations.join(
+                                                        ', ',
+                                                    )}
+                                                </p>
+                                            </div>
+                                            <span className="text-xs text-stone-500 dark:text-stone-400">
+                                                From $
+                                                {group.startingPrice.toFixed(0)}
+                                                /night
+                                            </span>
+                                        </div>
+                                        <RoomPreviewCard
+                                            availableCount={group.count}
+                                            room={{
+                                                ...group.representative,
+                                                image_path:
+                                                    group.representative
+                                                        .image_path ??
+                                                    group.representative
+                                                        .images?.[0] ??
+                                                    null,
+                                            }}
+                                        />
+                                    </div>
+                                ))}</div
+                            >
+                        )
                     ) : (
                         /* Empty State */
                         <div className="mt-8 flex flex-col items-center justify-center rounded-3xl border border-dashed border-stone-300 px-6 py-20 text-center dark:border-stone-800">

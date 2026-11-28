@@ -6,6 +6,7 @@ export default function SuiteDetailPage({
     room,
     reviews = [],
     relatedRooms = [],
+    bookedRanges = [],
 }) {
     return (
         <HotelLayout>
@@ -15,6 +16,7 @@ export default function SuiteDetailPage({
                     room={room}
                     reviews={reviews}
                     relatedRooms={relatedRooms}
+                    bookedRanges={bookedRanges}
                 />
             )}
         </HotelLayout>

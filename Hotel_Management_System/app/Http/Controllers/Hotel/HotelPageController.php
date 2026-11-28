@@ -77,10 +77,21 @@ class HotelPageController extends Controller
             ->get()
             ->map(fn (Room $related) => $this->roomPreview($related));
 
+        $bookedRanges = $room->bookings()
+            ->whereIn('booking_status', ['Pending', 'Confirmed', 'Checked-In'])
+            ->where('check_out_date', '>=', now()->toDateString())
+            ->orderBy('check_in_date')
+            ->get(['check_in_date', 'check_out_date'])
+            ->map(fn ($b) => [
+                'check_in' => $b->check_in_date?->format('Y-m-d'),
+                'check_out' => $b->check_out_date?->format('Y-m-d'),
+            ]);
+
         return Inertia::render('suites/detail', [
             'room' => $this->roomPreview($room),
             'reviews' => $reviews,
             'relatedRooms' => $relatedRooms,
+            'bookedRanges' => $bookedRanges,
         ]);
     }
 

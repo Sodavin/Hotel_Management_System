@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    BookOpen,
     ChevronDown,
     Dumbbell,
     Flag,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BrandLogo } from '@/components/hotel/brand-logo';
+import { MyBookingsDrawer } from '@/components/hotel/my-bookings-drawer';
 import { ThemeToggle } from '@/components/hotel/theme-toggle';
 import { cn } from '@/lib/utils';
 import { dashboard, login, register } from '@/routes';
@@ -79,6 +81,7 @@ export function HotelNavbar({ transparentOnTop = false }) {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [facilitiesOpen, setFacilitiesOpen] = useState(false);
+    const [bookingsDrawerOpen, setBookingsDrawerOpen] = useState(false);
     useEffect(() => {
         const onScroll = () => {
             setScrolled(window.scrollY > 36);
@@ -276,24 +279,43 @@ export function HotelNavbar({ transparentOnTop = false }) {
                     <ThemeToggle transparentMode={isTransparent} />
 
                     {auth.user ? (
-                        <Link
-                            href={dashboard()}
-                            className={cn(
-                                'inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-all',
-                                isTransparent
-                                    ? 'border-white/30 bg-white/15 text-white backdrop-blur-sm hover:bg-white hover:text-stone-900'
-                                    : 'border-stone-900 bg-stone-900 text-white hover:bg-stone-800 dark:border-[#D4AD63] dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#E6C580]',
+                        <div className="flex items-center gap-2">
+                            {!isAdmin && (
+                                <button
+                                    type="button"
+                                    onClick={() => setBookingsDrawerOpen(true)}
+                                    className={cn(
+                                        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all',
+                                        isTransparent
+                                            ? 'border-white/25 bg-white/10 text-white/90 hover:bg-white/20 hover:text-white'
+                                            : bookingsDrawerOpen
+                                              ? 'border-stone-900 bg-stone-900 text-white dark:border-[#D4AD63] dark:bg-[#D4AD63] dark:text-stone-950'
+                                              : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900/60 dark:text-stone-300 dark:hover:bg-stone-800',
+                                    )}
+                                >
+                                    <BookOpen className="h-3.5 w-3.5" />
+                                    <span>My Bookings</span>
+                                </button>
                             )}
-                        >
-                            {isAdmin ? (
-                                <ShieldCheck className="h-3.5 w-3.5 text-[#E6C580] dark:text-stone-950" />
-                            ) : (
-                                <UserIcon className="h-3.5 w-3.5" />
-                            )}
-                            <span>
-                                {isAdmin ? 'Admin Portal' : auth.user.name}
-                            </span>
-                        </Link>
+                            <Link
+                                href={dashboard()}
+                                className={cn(
+                                    'inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-all',
+                                    isTransparent
+                                        ? 'border-white/30 bg-white/15 text-white backdrop-blur-sm hover:bg-white hover:text-stone-900'
+                                        : 'border-stone-900 bg-stone-900 text-white hover:bg-stone-800 dark:border-[#D4AD63] dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#E6C580]',
+                                )}
+                            >
+                                {isAdmin ? (
+                                    <ShieldCheck className="h-3.5 w-3.5 text-[#E6C580] dark:text-stone-950" />
+                                ) : (
+                                    <UserIcon className="h-3.5 w-3.5" />
+                                )}
+                                <span>
+                                    {isAdmin ? 'Admin Portal' : auth.user.name}
+                                </span>
+                            </Link>
+                        </div>
                     ) : (
                         <div className="flex items-center gap-1.5">
                             <Link
@@ -407,14 +429,29 @@ export function HotelNavbar({ transparentOnTop = false }) {
 
                     <div className="mt-4 flex flex-col gap-2 border-t border-stone-200 pt-4 dark:border-stone-800">
                         {auth.user ? (
-                            <Link
-                                href={dashboard()}
-                                className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white dark:bg-[#D4AD63] dark:text-stone-950"
-                            >
-                                {isAdmin
-                                    ? 'Open Admin Portal'
-                                    : `Dashboard (${auth.user.name})`}
-                            </Link>
+                            <>
+                                {!isAdmin && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setMobileOpen(false);
+                                            setBookingsDrawerOpen(true);
+                                        }}
+                                        className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 px-4 py-2 text-xs font-semibold text-stone-800 dark:border-stone-700 dark:text-stone-200"
+                                    >
+                                        <BookOpen className="h-3.5 w-3.5" />
+                                        My Bookings
+                                    </button>
+                                )}
+                                <Link
+                                    href={dashboard()}
+                                    className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white dark:bg-[#D4AD63] dark:text-stone-950"
+                                >
+                                    {isAdmin
+                                        ? 'Open Admin Portal'
+                                        : `Dashboard (${auth.user.name})`}
+                                </Link>
+                            </>
                         ) : (
                             <>
                                 <Link
@@ -433,6 +470,13 @@ export function HotelNavbar({ transparentOnTop = false }) {
                         )}
                     </div>
                 </div>
+            )}
+
+            {auth.user && !isAdmin && (
+                <MyBookingsDrawer
+                    open={bookingsDrawerOpen}
+                    onOpenChange={setBookingsDrawerOpen}
+                />
             )}
         </header>
     );

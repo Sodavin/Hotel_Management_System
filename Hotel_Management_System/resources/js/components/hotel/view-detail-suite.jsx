@@ -1,5 +1,6 @@
-import { Link } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import {
+    AlertCircle,
     ArrowLeft,
     ArrowRight,
     Bath,
@@ -10,6 +11,7 @@ import {
     ChevronRight,
     Clock,
     Coffee,
+    CreditCard,
     Dumbbell,
     Expand,
     Heart,
@@ -17,15 +19,18 @@ import {
     MapPin,
     Minus,
     Plus,
+    QrCode,
     Quote,
     Refrigerator,
     Share2,
     ShieldCheck,
+    Smartphone,
     Sparkles,
     Star,
     Tv,
     Users,
     Utensils,
+    Wallet,
     WashingMachine,
     Wifi,
     Wind,
@@ -81,12 +86,28 @@ function getAmenityIcon(amenity) {
     return Sparkles;
 }
 
-export function ViewDetailSuite({ room, reviews = [], relatedRooms = [] }) {
+export function ViewDetailSuite({
+    room,
+    reviews = [],
+    relatedRooms = [],
+    bookedRanges = [],
+}) {
+    const { auth } = usePage().props;
+    const authUser = auth?.user;
+
     const [activeImage, setActiveImage] = useState(0);
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [copied, setCopied] = useState(false);
     const [saved, setSaved] = useState(false);
     const [bookingModalOpen, setBookingModalOpen] = useState(false);
+    const [bookingStep, setBookingStep] = useState(1);
+    const [submitting, setSubmitting] = useState(false);
+    const [bookingErrors, setBookingErrors] = useState({});
+    const [guestName, setGuestName] = useState(authUser?.name || '');
+    const [guestEmail, setGuestEmail] = useState(authUser?.email || '');
+    const [guestPhone, setGuestPhone] = useState(authUser?.phone || '');
+    const [specialRequests, setSpecialRequests] = useState('');
+    const [paymentMethod, setPaymentMethod] = useState('ABA KHQR');
     const [navHeight, setNavHeight] = useState(72);
     const [barHeight, setBarHeight] = useState(0);
     const barRef = useRef(null);
@@ -122,6 +143,53 @@ export function ViewDetailSuite({ room, reviews = [], relatedRooms = [] }) {
     const roomType =
         room.room_type ||
         (room.room_category === 'suite' ? 'Suite' : 'Standard Room');
+
+    const hasDateConflict = bookedRanges.some(
+        (range) => checkIn < range.check_out && checkOut > range.check_in,
+    );
+
+    const openBookingModal = () => {
+        setBookingErrors({});
+        setBookingStep(1);
+        setBookingModalOpen(true);
+    };
+
+    const handleBookingSubmit = (e) => {
+        e.preventDefault();
+        setSubmitting(true);
+        setBookingErrors({});
+
+        router.post(
+            `/suites/${room.id}/book`,
+            {
+                check_in_date: checkIn,
+                check_out_date: checkOut,
+                adults_count: adults,
+                children_count: children,
+                guest_name: guestName,
+                guest_email: guestEmail,
+                guest_phone: guestPhone || null,
+                special_requests: specialRequests || null,
+                payment_method: paymentMethod,
+            },
+            {
+                preserveScroll: true,
+                onError: (errors) => {
+                    setBookingErrors(errors);
+                    if (
+                        errors.check_in_date ||
+                        errors.check_out_date ||
+                        errors.guest_name ||
+                        errors.guest_email
+                    ) {
+                        setBookingStep(1);
+                    }
+                    setSubmitting(false);
+                },
+                onFinish: () => setSubmitting(false),
+            },
+        );
+    };
 
     const changeImage = (direction) => {
         if (!gallery.length) return;
@@ -775,11 +843,48 @@ export function ViewDetailSuite({ room, reviews = [], relatedRooms = [] }) {
                                 </div>
                             </div>
 
+                            {/* DESTINATION & PERKS CLARIFICATION */}
+                            <div className="mt-5 rounded-xl border border-[#B5893D]/25 bg-[#B5893D]/6 p-3.5 text-xs dark:border-[#D4AD63]/25 dark:bg-[#D4AD63]/6">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="inline-flex items-center gap-1.5 font-semibold text-stone-900 dark:text-white">
+                                        <MapPin className="h-3.5 w-3.5 text-[#B5893D] dark:text-[#D4AD63]" />
+                                        GrandStay {room.destination}, Cambodia
+                                    </span>
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                        Room #{room.room_number}
+                                    </span>
+                                </div>
+                                <div className="mt-2 flex flex-wrap gap-1.5 text-[10.5px] text-stone-600 dark:text-stone-300">
+                                    <span className="rounded bg-white/80 px-1.5 py-0.5 dark:bg-stone-900/70">
+                                        {roomType}
+                                    </span>
+                                    {room.size_sqm && (
+                                        <span className="rounded bg-white/80 px-1.5 py-0.5 dark:bg-stone-900/70">
+                                            {room.size_sqm} m²
+                                        </span>
+                                    )}
+                                    <span className="rounded bg-white/80 px-1.5 py-0.5 dark:bg-stone-900/70">
+                                        Pool, Gym &amp; Thermal Included
+                                    </span>
+                                </div>
+                            </div>
+
+                            {hasDateConflict && (
+                                <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-300">
+                                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                                    <span>
+                                        Selected dates overlap an existing reservation. Please adjust your check-in or check-out dates.
+                                    </span>
+                                </div>
+                            )}
+
                             {/* BOOK NOW CTA */}
                             <button
                                 type="button"
-                                onClick={() => setBookingModalOpen(true)}
-                                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#B5893D] px-6 py-3.5 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#916B29] hover:shadow-lg hover:shadow-[#B5893D]/20 dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#E6C580]"
+                                disabled={hasDateConflict}
+                                onClick={openBookingModal}
+                                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#B5893D] px-6 py-3.5 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#916B29] hover:shadow-lg hover:shadow-[#B5893D]/20 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#E6C580]"
                             >
                                 <span>Reserve This Stay</span>
                                 <ArrowRight className="h-3.5 w-3.5" />
@@ -896,94 +1001,251 @@ export function ViewDetailSuite({ room, reviews = [], relatedRooms = [] }) {
                     document.body,
                 )}
 
-            {/* RESERVATION SUMMARY MODAL */}
+            {/* RESERVATION & PAYMENT MODAL */}
             {bookingModalOpen &&
                 typeof document !== 'undefined' &&
                 createPortal(
                     <div
                         role="dialog"
                         aria-modal="true"
-                        onClick={() => setBookingModalOpen(false)}
-                        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+                        onClick={() => !submitting && setBookingModalOpen(false)}
+                        className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm"
                     >
                         <div
                             onClick={(e) => e.stopPropagation()}
-                            className="relative w-full max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-[#191714]"
+                            className="relative my-auto w-full max-w-lg rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl dark:border-stone-800 dark:bg-[#191714]"
                         >
                             <button
                                 type="button"
+                                disabled={submitting}
                                 onClick={() => setBookingModalOpen(false)}
-                                aria-label="Close reservation summary"
+                                aria-label="Close booking modal"
                                 className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
                             >
                                 <X className="h-4 w-4" />
                             </button>
 
-                            <span className="text-[10px] font-semibold tracking-[0.22em] text-[#B5893D] uppercase dark:text-[#D4AD63]">
-                                Stay Summary
-                            </span>
+                            {/* Step Indicator */}
+                            <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] text-[#B5893D] uppercase dark:text-[#D4AD63]">
+                                <span>
+                                    Step {bookingStep} of 2 ·{' '}
+                                    {bookingStep === 1
+                                        ? 'Confirm Stay & Guest Info'
+                                        : 'Payment & Receipt'}
+                                </span>
+                            </div>
+
                             <h3 className="mt-1.5 font-serif text-2xl font-medium text-stone-900 dark:text-white">
                                 {room.room_name}
                             </h3>
-                            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
-                                {room.destination}, Cambodia · Room{' '}
-                                {room.room_number}
+                            <p className="mt-1 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
+                                <MapPin className="h-3.5 w-3.5 text-[#B5893D] dark:text-[#D4AD63]" />
+                                <span>
+                                    Destination: GrandStay {room.destination}, Cambodia · Room #{room.room_number}
+                                </span>
                             </p>
 
-                            <div className="mt-5 space-y-2.5 rounded-xl bg-[#FAF8F5] p-4 text-xs dark:bg-[#12100E]">
+                            {/* Stay & Perks Summary */}
+                            <div className="mt-4 space-y-2 rounded-xl bg-[#FAF8F5] p-3.5 text-xs dark:bg-[#12100E]">
                                 <div className="flex justify-between">
-                                    <span className="text-stone-500">
-                                        Check-in
-                                    </span>
+                                    <span className="text-stone-500">Dates</span>
                                     <span className="font-mono font-medium text-stone-900 dark:text-white">
-                                        {checkIn}
+                                        {checkIn} → {checkOut} ({nights} {nights === 1 ? 'night' : 'nights'})
                                     </span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-stone-500">
-                                        Check-out
-                                    </span>
-                                    <span className="font-mono font-medium text-stone-900 dark:text-white">
-                                        {checkOut}
-                                    </span>
-                                </div>
-                                <div className="flex justify-between">
-                                    <span className="text-stone-500">
-                                        Guests
-                                    </span>
+                                    <span className="text-stone-500">Guests</span>
                                     <span className="font-medium text-stone-900 dark:text-white">
-                                        {adults} Adults
-                                        {children > 0
-                                            ? `, ${children} Children`
+                                        {adults} Adult{adults !== 1 ? 's' : ''}
+                                        {children > 0 ? `, ${children} Child` : ''}
+                                    </span>
+                                </div>
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="text-stone-500">Included Perks</span>
+                                    <span className="text-right font-medium text-emerald-700 dark:text-emerald-400">
+                                        Pool, Gym &amp; Thermal
+                                        {amenities.length > 0
+                                            ? ` + ${amenities.slice(0, 2).join(', ')}`
                                             : ''}
                                     </span>
                                 </div>
-                                <div className="flex justify-between border-t border-stone-200 pt-2.5 text-sm font-semibold dark:border-stone-800">
+                                <div className="flex justify-between border-t border-stone-200 pt-2 text-sm font-semibold dark:border-stone-800">
                                     <span className="text-stone-900 dark:text-white">
-                                        Total ({nights}{' '}
-                                        {nights === 1 ? 'night' : 'nights'})
+                                        Total Amount
                                     </span>
                                     <span className="font-mono text-[#916B29] dark:text-[#E6C580]">
-                                        ${totalPrice.toFixed(0)}
+                                        ${totalPrice.toFixed(2)}
                                     </span>
                                 </div>
                             </div>
 
-                            <div className="mt-6 flex flex-col gap-2.5">
-                                <Link
-                                    href="/concierge"
-                                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#B5893D] px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#916B29]"
-                                >
-                                    <Sparkles className="h-3.5 w-3.5" />
-                                    Complete With AI Concierge
-                                </Link>
-                                <Link
-                                    href="/contact"
-                                    className="flex w-full items-center justify-center rounded-full border border-stone-200 px-5 py-3 text-xs font-semibold tracking-wider text-stone-700 uppercase transition hover:border-[#B5893D] dark:border-stone-700 dark:text-stone-300"
-                                >
-                                    Contact Reservations Desk
-                                </Link>
-                            </div>
+                            {Object.keys(bookingErrors).length > 0 && (
+                                <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-700 dark:text-rose-300">
+                                    {Object.values(bookingErrors)[0]}
+                                </div>
+                            )}
+
+                            <form onSubmit={handleBookingSubmit} className="mt-4">
+                                {bookingStep === 1 ? (
+                                    <div className="space-y-3">
+                                        <div>
+                                            <label className="mb-1 block text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                                                Full Name *
+                                            </label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={guestName}
+                                                onChange={(e) => setGuestName(e.target.value)}
+                                                placeholder="Your full name"
+                                                className="h-9 w-full rounded-lg border border-stone-200 bg-white px-3 text-xs text-stone-900 outline-none focus:border-[#B5893D] dark:border-stone-700 dark:bg-[#12100E] dark:text-white"
+                                            />
+                                        </div>
+
+                                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                            <div>
+                                                <label className="mb-1 block text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                                                    Email Address *
+                                                </label>
+                                                <input
+                                                    type="email"
+                                                    required
+                                                    value={guestEmail}
+                                                    onChange={(e) => setGuestEmail(e.target.value)}
+                                                    placeholder="you@example.com"
+                                                    className="h-9 w-full rounded-lg border border-stone-200 bg-white px-3 text-xs text-stone-900 outline-none focus:border-[#B5893D] dark:border-stone-700 dark:bg-[#12100E] dark:text-white"
+                                                />
+                                            </div>
+                                            <div>
+                                                <label className="mb-1 block text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                                                    Phone (optional)
+                                                </label>
+                                                <input
+                                                    type="tel"
+                                                    value={guestPhone}
+                                                    onChange={(e) => setGuestPhone(e.target.value)}
+                                                    placeholder="+855 ..."
+                                                    className="h-9 w-full rounded-lg border border-stone-200 bg-white px-3 text-xs text-stone-900 outline-none focus:border-[#B5893D] dark:border-stone-700 dark:bg-[#12100E] dark:text-white"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label className="mb-1 block text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                                                Special Requests (optional)
+                                            </label>
+                                            <textarea
+                                                rows={2}
+                                                value={specialRequests}
+                                                onChange={(e) => setSpecialRequests(e.target.value)}
+                                                placeholder="Late check-in, airport pickup, extra pillows..."
+                                                className="w-full rounded-lg border border-stone-200 bg-white p-2.5 text-xs text-stone-900 outline-none focus:border-[#B5893D] dark:border-stone-700 dark:bg-[#12100E] dark:text-white"
+                                            />
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            disabled={!guestName.trim() || !guestEmail.trim()}
+                                            onClick={() => setBookingStep(2)}
+                                            className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#B5893D] px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#916B29] disabled:opacity-50 dark:bg-[#D4AD63] dark:text-stone-950"
+                                        >
+                                            <span>Continue to Payment</span>
+                                            <ArrowRight className="h-3.5 w-3.5" />
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-3">
+                                        <div className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                                            Select Payment Method
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-2.5">
+                                            {[
+                                                {
+                                                    id: 'ABA KHQR',
+                                                    label: 'ABA KHQR',
+                                                    sub: 'Instant QR pay',
+                                                    icon: QrCode,
+                                                },
+                                                {
+                                                    id: 'Credit Card',
+                                                    label: 'Credit Card',
+                                                    sub: 'Visa / Mastercard',
+                                                    icon: CreditCard,
+                                                },
+                                                {
+                                                    id: 'Wing',
+                                                    label: 'Wing Pay',
+                                                    sub: 'Mobile wallet',
+                                                    icon: Smartphone,
+                                                },
+                                                {
+                                                    id: 'Cash',
+                                                    label: 'Pay at Hotel',
+                                                    sub: 'Settle at check-in',
+                                                    icon: Wallet,
+                                                },
+                                            ].map((m) => {
+                                                const Icon = m.icon;
+                                                const active = paymentMethod === m.id;
+                                                return (
+                                                    <button
+                                                        key={m.id}
+                                                        type="button"
+                                                        onClick={() => setPaymentMethod(m.id)}
+                                                        className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition ${
+                                                            active
+                                                                ? 'border-[#B5893D] bg-[#B5893D]/10 dark:border-[#D4AD63] dark:bg-[#D4AD63]/15'
+                                                                : 'border-stone-200 hover:border-stone-300 dark:border-stone-800 dark:hover:border-stone-700'
+                                                        }`}
+                                                    >
+                                                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#B5893D] dark:text-[#D4AD63]" />
+                                                        <div>
+                                                            <div className="text-xs font-semibold text-stone-900 dark:text-white">
+                                                                {m.label}
+                                                            </div>
+                                                            <div className="text-[10px] text-stone-500">
+                                                                {m.sub}
+                                                            </div>
+                                                        </div>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+
+                                        <div className="rounded-xl border border-stone-200 bg-[#FAF8F5] p-3 text-[11px] text-stone-600 dark:border-stone-800 dark:bg-[#12100E] dark:text-stone-400">
+                                            {paymentMethod === 'Cash'
+                                                ? 'Your room will be reserved immediately. Pay in full at the front desk upon arrival and receive your receipt.'
+                                                : `Your ${paymentMethod} payment of $${totalPrice.toFixed(2)} will be confirmed immediately and an official payment receipt will be generated.`}
+                                        </div>
+
+                                        <div className="flex gap-2.5 pt-1">
+                                            <button
+                                                type="button"
+                                                disabled={submitting}
+                                                onClick={() => setBookingStep(1)}
+                                                className="rounded-full border border-stone-200 px-4 py-3 text-xs font-semibold text-stone-700 transition hover:border-stone-400 dark:border-stone-700 dark:text-stone-300"
+                                            >
+                                                Back
+                                            </button>
+                                            <button
+                                                type="submit"
+                                                disabled={submitting}
+                                                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#B5893D] px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#916B29] disabled:opacity-50 dark:bg-[#D4AD63] dark:text-stone-950"
+                                            >
+                                                <span>
+                                                    {submitting
+                                                        ? 'Processing...'
+                                                        : paymentMethod === 'Cash'
+                                                          ? 'Confirm & Get Receipt'
+                                                          : `Pay $${totalPrice.toFixed(2)} & Get Receipt`}
+                                                </span>
+                                                <ArrowRight className="h-3.5 w-3.5" />
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </form>
                         </div>
                     </div>,
                     document.body,

@@ -8,11 +8,12 @@ use App\Http\Controllers\Admin\AdminPaymentController;
 use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminRoomController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Hotel\BookingController;
 use App\Http\Controllers\Hotel\HomeController;
 use App\Http\Controllers\Hotel\HotelPageController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Hotel\UserBookingController;
+use App\Http\Controllers\Hotel\UserDashboardController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -41,17 +42,18 @@ Route::controller(HotelPageController::class)->group(function () {
     Route::get('/concierge', 'concierge')->name('hotel.concierge');
 });
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function (Request $request) {
-        if ($request->user()?->role === 'Admin') {
-            return redirect()->route('admin.dashboard');
-        }
+Route::post('/suites/{room}/book', [BookingController::class, 'store'])->name('bookings.store');
+Route::get('/bookings/{booking}/receipt', [BookingController::class, 'receipt'])->name('bookings.receipt');
 
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+Route::middleware(['auth'])->group(function () {
+    Route::get('dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('my-bookings', [UserBookingController::class, 'index'])->name('bookings.index');
+    Route::get('my-bookings/drawer', [UserBookingController::class, 'drawer'])->name('bookings.drawer');
+    Route::patch('my-bookings/{booking}/cancel', [UserBookingController::class, 'cancel'])->name('bookings.cancel');
 });
 
-Route::middleware(['auth', 'verified', 'admin'])
+Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {

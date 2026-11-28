@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ArrowUpRight, MapPin, Sparkles, Star, Users } from 'lucide-react';
-export function RoomPreviewCard({ room }) {
+export function RoomPreviewCard({ room, availableCount = null }) {
     const displayedAmenities = room.amenities.slice(0, 3);
     const remainingAmenities = Math.max(0, room.amenities.length - 3);
     const isSuite = room.room_category === 'suite';
@@ -29,9 +29,17 @@ export function RoomPreviewCard({ room }) {
                         <MapPin className="h-2.5 w-2.5 shrink-0 text-[#E6C580]" />
                         <span className="truncate">{room.destination}</span>
                     </span>
-                    <span className="shrink-0 rounded-full border border-white/25 bg-white/15 px-2 py-0.5 font-mono text-[9.5px] font-medium tracking-wider text-white backdrop-blur-md">
-                        {room.room_number}
-                    </span>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-950/75 px-2 py-0.5 text-[9.5px] font-semibold text-emerald-300 backdrop-blur-md">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            {availableCount !== null
+                                ? `${availableCount} Available`
+                                : 'Available'}
+                        </span>
+                        <span className="rounded-full border border-white/25 bg-white/15 px-2 py-0.5 font-mono text-[9.5px] font-medium tracking-wider text-white backdrop-blur-md">
+                            #{room.room_number}
+                        </span>
+                    </div>
                 </div>
 
                 {/* Bottom Room Type & Featured Badges */}
@@ -97,6 +105,7 @@ export function RoomPreviewCard({ room }) {
                                 {room.max_children > 0
                                     ? ` · ${room.max_children} Child`
                                     : ''}
+                                {room.size_sqm ? ` · ${room.size_sqm} m²` : ''}
                             </span>
                         </div>
                         <div className="mt-0.5 flex items-baseline gap-1">

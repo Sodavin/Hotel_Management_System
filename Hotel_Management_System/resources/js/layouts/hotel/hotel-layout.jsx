@@ -1,5 +1,6 @@
 import { router, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
+import { AiConciergeWidget } from '@/components/hotel/ai-concierge-widget';
 import { HotelFooter } from '@/components/hotel/hotel-footer';
 import { HotelNavbar } from '@/components/hotel/hotel-navbar';
 import { PageLoadingOverlay } from '@/components/hotel/skeletons';
@@ -22,6 +23,7 @@ export function HotelLayout({ children, transparentNavbar = false }) {
                 {children}
             </main>
             <HotelFooter />
+            <AiConciergeWidget />
         </div>
     );
 }

@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminRoomController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Hotel\BookingController;
+use App\Http\Controllers\Hotel\ConciergeController;
 use App\Http\Controllers\Hotel\HomeController;
 use App\Http\Controllers\Hotel\HotelPageController;
 use App\Http\Controllers\Hotel\UserBookingController;
@@ -39,8 +40,14 @@ Route::controller(HotelPageController::class)->group(function () {
     Route::get('/reviews', 'reviews')->name('hotel.reviews');
     Route::get('/about', 'about')->name('hotel.about');
     Route::get('/contact', 'contact')->name('hotel.contact');
-    Route::get('/concierge', 'concierge')->name('hotel.concierge');
 });
+
+Route::get('/concierge', [ConciergeController::class, 'index'])->name('hotel.concierge');
+Route::get('/concierge/history', [ConciergeController::class, 'history'])->name('hotel.concierge.history');
+Route::post('/concierge/message', [ConciergeController::class, 'send'])
+    ->middleware('throttle:20,1')
+    ->name('hotel.concierge.send');
+Route::post('/concierge/reset', [ConciergeController::class, 'reset'])->name('hotel.concierge.reset');
 
 Route::post('/suites/{room}/book', [BookingController::class, 'store'])->name('bookings.store');
 Route::get('/bookings/{booking}/receipt', [BookingController::class, 'receipt'])->name('bookings.receipt');

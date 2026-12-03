@@ -261,20 +261,23 @@ export function HotelNavbar({ transparentOnTop = false }) {
                 {/* Right Controls */}
                 <div className="hidden items-center gap-2.5 lg:flex">
                     {/* Subtle Gemini Concierge Pill */}
-                    <Link
-                        href="/concierge"
+                    <button
+                        type="button"
+                        onClick={() =>
+                            window.dispatchEvent(
+                                new CustomEvent('open-ai-concierge'),
+                            )
+                        }
                         className={cn(
                             'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all',
                             isTransparent
                                 ? 'border-[#E6C580]/40 bg-black/25 text-[#F3D89B] backdrop-blur-sm hover:border-[#E6C580] hover:bg-black/40'
-                                : isActive('/concierge')
-                                  ? 'border-[#B5893D] bg-[#B5893D]/20 text-[#916B29] dark:border-[#D4AD63] dark:bg-[#D4AD63]/20 dark:text-[#E6C580]'
-                                  : 'border-[#B5893D]/30 bg-[#B5893D]/10 text-[#916B29] hover:bg-[#B5893D]/15 dark:border-[#D4AD63]/30 dark:bg-[#D4AD63]/10 dark:text-[#E6C580]',
+                                : 'border-[#B5893D]/30 bg-[#B5893D]/10 text-[#916B29] hover:bg-[#B5893D]/15 dark:border-[#D4AD63]/30 dark:bg-[#D4AD63]/10 dark:text-[#E6C580]',
                         )}
                     >
                         <Sparkles className="h-3.5 w-3.5" />
                         <span>AI Concierge</span>
-                    </Link>
+                    </button>
 
                     <ThemeToggle transparentMode={isTransparent} />
 
@@ -417,14 +420,19 @@ export function HotelNavbar({ transparentOnTop = false }) {
                                 )}
                             </div>
                         ))}
-                        <Link
-                            href="/concierge"
-                            onClick={() => setMobileOpen(false)}
-                            className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-[#916B29] dark:text-[#D4AD63]"
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMobileOpen(false);
+                                window.dispatchEvent(
+                                    new CustomEvent('open-ai-concierge'),
+                                );
+                            }}
+                            className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-medium text-[#916B29] dark:text-[#D4AD63]"
                         >
                             <Sparkles className="h-4 w-4" />
                             <span>24/7 Gemini AI Concierge</span>
-                        </Link>
+                        </button>
                     </nav>
 
                     <div className="mt-4 flex flex-col gap-2 border-t border-stone-200 pt-4 dark:border-stone-800">

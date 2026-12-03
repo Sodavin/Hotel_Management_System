@@ -48,7 +48,7 @@ export function BackToTop() {
             aria-label="Back to top"
             title="Back to top"
             tabIndex={visible ? 0 : -1}
-            className={`group fixed right-6 bottom-6 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-stone-200/90 bg-white/90 text-stone-800 shadow-[0_8px_24px_rgba(17,16,14,0.12)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B5893D]/60 hover:text-[#916B29] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5893D] dark:border-stone-800 dark:bg-[#191714]/90 dark:text-stone-100 dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] dark:hover:border-[#D4AD63]/60 dark:hover:text-[#E6C580] ${
+            className={`group fixed right-6 bottom-22 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-stone-200/90 bg-white/90 text-stone-800 shadow-[0_8px_24px_rgba(17,16,14,0.12)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B5893D]/60 hover:text-[#916B29] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5893D] dark:border-stone-800 dark:bg-[#191714]/90 dark:text-stone-100 dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] dark:hover:border-[#D4AD63]/60 dark:hover:text-[#E6C580] ${
                 visible
                     ? 'pointer-events-auto translate-y-0 opacity-100'
                     : 'pointer-events-none translate-y-4 opacity-0'

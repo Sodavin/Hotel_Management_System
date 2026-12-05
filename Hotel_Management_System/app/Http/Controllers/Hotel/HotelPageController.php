@@ -113,7 +113,87 @@ class HotelPageController extends Controller
 
     public function destinations(): Response
     {
-        return Inertia::render('destinations/index');
+        $baseDestinations = $this->availableDestinations();
+
+        $categoryStats = DB::table('rooms')
+            ->where('status', 'Available')
+            ->select(
+                'destination',
+                DB::raw("SUM(CASE WHEN room_category = 'suite' THEN 1 ELSE 0 END) as suites_count"),
+                DB::raw("SUM(CASE WHEN room_category = 'room' THEN 1 ELSE 0 END) as standard_rooms_count"),
+            )
+            ->groupBy('destination')
+            ->get()
+            ->keyBy('destination');
+
+        $reviewStats = DB::table('reviews')
+            ->join('rooms', 'reviews.room_id', '=', 'rooms.id')
+            ->where('reviews.is_approved', true)
+            ->where('rooms.status', 'Available')
+            ->select(
+                'rooms.destination',
+                DB::raw('AVG(reviews.rating) as avg_rating'),
+                DB::raw('COUNT(*) as reviews_count'),
+            )
+            ->groupBy('rooms.destination')
+            ->get()
+            ->keyBy('destination');
+
+        $signatureSuites = Room::query()
+            ->available()
+            ->where('room_category', 'suite')
+            ->orderByDesc('is_featured')
+            ->orderByDesc('price_per_night')
+            ->get([
+                'id',
+                'room_name',
+                'room_type',
+                'destination',
+                'price_per_night',
+                'size_sqm',
+                'image_path',
+            ])
+            ->groupBy('destination')
+            ->map(fn (Collection $group) => $group->first());
+
+        $destinations = $baseDestinations->map(function (array $dest) use ($categoryStats, $reviewStats, $signatureSuites) {
+            $name = $dest['name'];
+            $cat = $categoryStats->get($name);
+            $rev = $reviewStats->get($name);
+            $suite = $signatureSuites->get($name);
+
+            return [
+                'name' => $name,
+                'rooms_count' => $dest['rooms_count'],
+                'suites_count' => $cat !== null ? (int) $cat->suites_count : 0,
+                'standard_rooms_count' => $cat !== null ? (int) $cat->standard_rooms_count : 0,
+                'starting_price' => $dest['starting_price'],
+                'image_path' => $dest['image_path'],
+                'avg_rating' => $rev !== null ? round((float) $rev->avg_rating, 1) : 5.0,
+                'reviews_count' => $rev !== null ? (int) $rev->reviews_count : 0,
+                'signature_suite' => $suite !== null ? [
+                    'id' => $suite->id,
+                    'room_name' => $suite->room_name,
+                    'room_type' => $suite->room_type,
+                    'price_per_night' => (float) $suite->price_per_night,
+                    'size_sqm' => $suite->size_sqm,
+                    'image_path' => $suite->image_path,
+                ] : null,
+            ];
+        })->values();
+
+        $avgRating = Review::where('is_approved', true)->avg('rating');
+        $minPrice = $destinations->min('starting_price');
+
+        return Inertia::render('destinations/index', [
+            'destinations' => $destinations,
+            'stats' => [
+                'totalDestinations' => $destinations->count(),
+                'totalRooms' => Room::available()->count(),
+                'startingPrice' => $minPrice !== null ? (float) $minPrice : 0.0,
+                'avgRating' => round((float) ($avgRating ?? 5.0), 1),
+            ],
+        ]);
     }
 
     public function experiences(): Response

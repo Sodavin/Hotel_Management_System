@@ -31,11 +31,15 @@ export default function PasskeyVerify({
                 <Button
                     type="button"
                     variant="outline"
-                    className="w-full"
+                    className="h-11 w-full rounded-full border-stone-300 bg-transparent text-stone-800 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-100 dark:hover:bg-stone-800/70"
                     onClick={verify}
                     disabled={isLoading}
                 >
-                    {isLoading ? <Spinner /> : <KeyRound className="h-4 w-4" />}
+                    {isLoading ? (
+                        <Spinner />
+                    ) : (
+                        <KeyRound className="h-4 w-4 text-[#B5893D] dark:text-[#D4AD63]" />
+                    )}
                     {isLoading
                         ? (loadingLabel ?? 'Authenticating...')
                         : (label ?? 'Sign in with a passkey')}
@@ -45,15 +49,12 @@ export default function PasskeyVerify({
                 )}
             </div>
 
-            <div className="relative my-6">
-                <div className="absolute inset-0 flex items-center">
-                    <Separator className="w-full" />
-                </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">
-                        {separator ?? 'Or continue with email'}
-                    </span>
-                </div>
+            <div className="my-5 flex items-center gap-3">
+                <Separator className="flex-1 bg-stone-200 dark:bg-stone-800" />
+                <span className="shrink-0 text-[11px] font-medium tracking-[0.16em] text-stone-500 uppercase dark:text-stone-400">
+                    {separator ?? 'Or continue with email'}
+                </span>
+                <Separator className="flex-1 bg-stone-200 dark:bg-stone-800" />
             </div>
         </>
     );

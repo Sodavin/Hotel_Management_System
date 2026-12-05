@@ -2,14 +2,41 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property string $room_number
+ * @property string $room_name
+ * @property string $room_type
+ * @property string $room_category
+ * @property string $destination
+ * @property string $price_per_night
+ * @property int $max_adults
+ * @property int $max_children
+ * @property int|null $size_sqm
+ * @property string|null $amenities
+ * @property string|null $image_path
+ * @property array<int, string>|null $images
+ * @property string $status
+ * @property string|null $description
+ * @property bool $is_featured
+ * @property CarbonInterface|null $created_at
+ * @property CarbonInterface|null $updated_at
+ * @property-read list<string> $amenities_list
+ * @property-read float|int|string|null $reviews_avg_rating
+ * @property-read int|null $reviews_count
+ * @property-read int|null $bookings_count
+ */
 class Room extends Model
 {
+    /** @use HasFactory<Factory<self>> */
     use HasFactory;
 
     protected $fillable = [
@@ -44,6 +71,8 @@ class Room extends Model
 
     /**
      * Bookings for this room
+     *
+     * @return HasMany<Booking, $this>
      */
     public function bookings(): HasMany
     {
@@ -52,6 +81,8 @@ class Room extends Model
 
     /**
      * Reviews for this room
+     *
+     * @return HasMany<Review, $this>
      */
     public function reviews(): HasMany
     {
@@ -60,6 +91,9 @@ class Room extends Model
 
     /**
      * Scope for available rooms
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
      */
     public function scopeAvailable(Builder $query): Builder
     {
@@ -68,6 +102,9 @@ class Room extends Model
 
     /**
      * Scope by destination city
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
      */
     public function scopeByDestination(Builder $query, string $destination): Builder
     {
@@ -76,6 +113,9 @@ class Room extends Model
 
     /**
      * Scope by room type
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
      */
     public function scopeByType(Builder $query, string $type): Builder
     {
@@ -84,6 +124,9 @@ class Room extends Model
 
     /**
      * Scope by room category (room | suite)
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
      */
     public function scopeByCategory(Builder $query, string $category): Builder
     {
@@ -92,6 +135,8 @@ class Room extends Model
 
     /**
      * Amenities as an array
+     *
+     * @return Attribute<list<string>, never>
      */
     protected function amenitiesList(): Attribute
     {
@@ -100,6 +145,7 @@ class Room extends Model
                 if (empty($this->amenities)) {
                     return [];
                 }
+
                 return array_map('trim', explode(',', $this->amenities));
             }
         );

@@ -23,7 +23,7 @@ export default function BookingReceipt({ booking }) {
         <HotelLayout>
             <Head title={`Receipt — ${booking.booking_ref}`} />
 
-            <section className="min-h-screen bg-[#FAF8F5] pt-24 pb-16 print:bg-white print:pt-4 print:pb-4 dark:bg-[#0E0C0A]">
+            <section className="min-h-screen bg-[#FAF8F5] pt-24 pb-16 dark:bg-[#0E0C0A] print:bg-white print:pt-4 print:pb-4">
                 <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
                     {/* Top Actions (hidden on print) */}
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -32,7 +32,9 @@ export default function BookingReceipt({ booking }) {
                             className="inline-flex items-center gap-2 text-xs font-medium text-stone-600 transition-colors hover:text-[#916B29] dark:text-stone-400 dark:hover:text-[#E6C580]"
                         >
                             <ArrowLeft className="h-4 w-4" />
-                            {auth?.user ? 'Back to My Bookings' : 'Back to Suites'}
+                            {auth?.user
+                                ? 'Back to My Bookings'
+                                : 'Back to Suites'}
                         </Link>
 
                         <div className="flex items-center gap-2.5">
@@ -56,7 +58,7 @@ export default function BookingReceipt({ booking }) {
                     </div>
 
                     {/* Receipt Card */}
-                    <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm print:border-stone-300 print:shadow-none dark:border-stone-800 dark:bg-[#181613]">
+                    <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-[#181613] print:border-stone-300 print:shadow-none">
                         {/* Receipt Banner */}
                         <div className="border-b border-stone-200 bg-gradient-to-r from-[#B5893D]/12 via-[#FAF8F5] to-white p-6 sm:p-8 dark:border-stone-800 dark:from-[#D4AD63]/12 dark:via-[#181613] dark:to-[#181613]">
                             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -92,9 +94,16 @@ export default function BookingReceipt({ booking }) {
                                         {booking.booking_ref}
                                     </div>
                                     <div className="mt-2 flex flex-wrap gap-1.5 sm:justify-end">
-                                        <StatusBadge value={booking.booking_status} />
+                                        <StatusBadge
+                                            value={booking.booking_status}
+                                        />
                                         {booking.payment && (
-                                            <StatusBadge value={booking.payment.payment_status} />
+                                            <StatusBadge
+                                                value={
+                                                    booking.payment
+                                                        .payment_status
+                                                }
+                                            />
                                         )}
                                     </div>
                                 </div>
@@ -114,7 +123,8 @@ export default function BookingReceipt({ booking }) {
                                         {booking.room?.room_name}
                                     </div>
                                     <div className="mt-1 text-xs text-stone-600 dark:text-stone-400">
-                                        {booking.room?.destination}, Cambodia · Room{' '}
+                                        {booking.room?.destination}, Cambodia ·
+                                        Room{' '}
                                         <span className="font-mono font-semibold">
                                             {booking.room?.room_number}
                                         </span>
@@ -156,7 +166,9 @@ export default function BookingReceipt({ booking }) {
                                     <div className="mt-1 font-mono font-semibold text-stone-900 dark:text-white">
                                         {booking.check_in_date}
                                     </div>
-                                    <div className="text-[11px] text-stone-400">From 2:00 PM</div>
+                                    <div className="text-[11px] text-stone-400">
+                                        From 2:00 PM
+                                    </div>
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-1 text-[10px] font-semibold tracking-wider text-stone-400 uppercase">
@@ -166,7 +178,9 @@ export default function BookingReceipt({ booking }) {
                                     <div className="mt-1 font-mono font-semibold text-stone-900 dark:text-white">
                                         {booking.check_out_date}
                                     </div>
-                                    <div className="text-[11px] text-stone-400">Until 12:00 PM</div>
+                                    <div className="text-[11px] text-stone-400">
+                                        Until 12:00 PM
+                                    </div>
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-1 text-[10px] font-semibold tracking-wider text-stone-400 uppercase">
@@ -174,10 +188,12 @@ export default function BookingReceipt({ booking }) {
                                         Duration &amp; Guests
                                     </div>
                                     <div className="mt-1 font-semibold text-stone-900 dark:text-white">
-                                        {booking.total_nights} night{booking.total_nights !== 1 ? 's' : ''}
+                                        {booking.total_nights} night
+                                        {booking.total_nights !== 1 ? 's' : ''}
                                     </div>
                                     <div className="text-[11px] text-stone-500">
-                                        {booking.adults_count} Adult{booking.adults_count !== 1 ? 's' : ''}
+                                        {booking.adults_count} Adult
+                                        {booking.adults_count !== 1 ? 's' : ''}
                                         {booking.children_count > 0
                                             ? `, ${booking.children_count} Child`
                                             : ''}
@@ -193,23 +209,28 @@ export default function BookingReceipt({ booking }) {
                                 </div>
                                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                                     <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-                                        Mekong View Pool, Gym &amp; Thermal Access
+                                        Mekong View Pool, Gym &amp; Thermal
+                                        Access
                                     </span>
-                                    {(booking.room?.amenities ?? []).map((perk) => (
-                                        <span
-                                            key={perk}
-                                            className="rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-[11px] text-stone-700 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-300"
-                                        >
-                                            {perk}
-                                        </span>
-                                    ))}
+                                    {(booking.room?.amenities ?? []).map(
+                                        (perk) => (
+                                            <span
+                                                key={perk}
+                                                className="rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-[11px] text-stone-700 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-300"
+                                            >
+                                                {perk}
+                                            </span>
+                                        ),
+                                    )}
                                 </div>
                             </div>
 
                             {/* Special Requests */}
                             {booking.special_requests && (
                                 <div className="rounded-xl border border-stone-200 p-3.5 text-xs dark:border-stone-800">
-                                    <div className="font-semibold text-stone-500">Special Requests</div>
+                                    <div className="font-semibold text-stone-500">
+                                        Special Requests
+                                    </div>
                                     <p className="mt-1 text-stone-700 dark:text-stone-300">
                                         {booking.special_requests}
                                     </p>
@@ -233,14 +254,27 @@ export default function BookingReceipt({ booking }) {
                                 <div className="space-y-2 text-xs">
                                     <div className="flex justify-between text-stone-600 dark:text-stone-400">
                                         <span>
-                                            ${Number(booking.room?.price_per_night ?? 0).toFixed(2)} &times;{' '}
-                                            {booking.total_nights} night{booking.total_nights !== 1 ? 's' : ''}
+                                            $
+                                            {Number(
+                                                booking.room?.price_per_night ??
+                                                    0,
+                                            ).toFixed(2)}{' '}
+                                            &times; {booking.total_nights} night
+                                            {booking.total_nights !== 1
+                                                ? 's'
+                                                : ''}
                                         </span>
-                                        <span className="font-mono">${booking.total_amount.toFixed(2)}</span>
+                                        <span className="font-mono">
+                                            ${booking.total_amount.toFixed(2)}
+                                        </span>
                                     </div>
                                     <div className="flex justify-between text-stone-600 dark:text-stone-400">
-                                        <span>Resort Facilities &amp; Taxes</span>
-                                        <span className="text-emerald-600 dark:text-emerald-400">Included</span>
+                                        <span>
+                                            Resort Facilities &amp; Taxes
+                                        </span>
+                                        <span className="text-emerald-600 dark:text-emerald-400">
+                                            Included
+                                        </span>
                                     </div>
                                     {booking.payment && (
                                         <div className="flex justify-between text-stone-600 dark:text-stone-400">
@@ -254,7 +288,11 @@ export default function BookingReceipt({ booking }) {
                                         </div>
                                     )}
                                     <div className="flex justify-between border-t border-stone-200 pt-2.5 text-sm font-semibold text-stone-900 dark:border-stone-800 dark:text-white">
-                                        <span>{isPaid ? 'Total Paid' : 'Total Due at Check-in'}</span>
+                                        <span>
+                                            {isPaid
+                                                ? 'Total Paid'
+                                                : 'Total Due at Check-in'}
+                                        </span>
                                         <span className="font-mono text-base text-[#916B29] dark:text-[#E6C580]">
                                             ${booking.total_amount.toFixed(2)}
                                         </span>

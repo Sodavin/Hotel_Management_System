@@ -704,7 +704,9 @@ export function ViewDetailSuite({
                                 <span className="inline-flex items-center gap-1 font-semibold text-stone-800 dark:text-stone-100">
                                     <MapPin className="h-3 w-3 shrink-0 text-[#B5893D] dark:text-[#D4AD63]" />
                                     {room.destination}
-                                    {room.size_sqm ? ` · ${room.size_sqm} m²` : ''}
+                                    {room.size_sqm
+                                        ? ` · ${room.size_sqm} m²`
+                                        : ''}
                                 </span>
                                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
                                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -739,7 +741,9 @@ export function ViewDetailSuite({
                             {/* GUESTS (COMPACT SIDE-BY-SIDE) */}
                             <div
                                 className={`mt-3 grid gap-2 rounded-xl border border-stone-200/80 bg-[#FAF8F5] p-2.5 dark:border-stone-800 dark:bg-[#12100E] ${
-                                    maxChildren > 0 ? 'grid-cols-2' : 'grid-cols-1'
+                                    maxChildren > 0
+                                        ? 'grid-cols-2'
+                                        : 'grid-cols-1'
                                 }`}
                             >
                                 <div className="flex items-center justify-between gap-1.5">
@@ -864,7 +868,8 @@ export function ViewDetailSuite({
                                 <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5 text-[11px] text-amber-800 dark:text-amber-300">
                                     <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                                     <span>
-                                        Selected dates overlap an existing reservation. Please adjust your dates.
+                                        Selected dates overlap an existing
+                                        reservation. Please adjust your dates.
                                     </span>
                                 </div>
                             )}
@@ -1003,7 +1008,9 @@ export function ViewDetailSuite({
                     <div
                         role="dialog"
                         aria-modal="true"
-                        onClick={() => !submitting && setBookingModalOpen(false)}
+                        onClick={() =>
+                            !submitting && setBookingModalOpen(false)
+                        }
                         className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm"
                     >
                         <div
@@ -1036,27 +1043,37 @@ export function ViewDetailSuite({
                             <p className="mt-1 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
                                 <MapPin className="h-3.5 w-3.5 text-[#B5893D] dark:text-[#D4AD63]" />
                                 <span>
-                                    Destination: GrandStay {room.destination}, Cambodia · Room #{room.room_number}
+                                    Destination: GrandStay {room.destination},
+                                    Cambodia · Room #{room.room_number}
                                 </span>
                             </p>
 
                             {/* Stay & Perks Summary */}
                             <div className="mt-4 space-y-2 rounded-xl bg-[#FAF8F5] p-3.5 text-xs dark:bg-[#12100E]">
                                 <div className="flex justify-between">
-                                    <span className="text-stone-500">Dates</span>
+                                    <span className="text-stone-500">
+                                        Dates
+                                    </span>
                                     <span className="font-mono font-medium text-stone-900 dark:text-white">
-                                        {checkIn} → {checkOut} ({nights} {nights === 1 ? 'night' : 'nights'})
+                                        {checkIn} → {checkOut} ({nights}{' '}
+                                        {nights === 1 ? 'night' : 'nights'})
                                     </span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-stone-500">Guests</span>
+                                    <span className="text-stone-500">
+                                        Guests
+                                    </span>
                                     <span className="font-medium text-stone-900 dark:text-white">
                                         {adults} Adult{adults !== 1 ? 's' : ''}
-                                        {children > 0 ? `, ${children} Child` : ''}
+                                        {children > 0
+                                            ? `, ${children} Child`
+                                            : ''}
                                     </span>
                                 </div>
                                 <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <span className="text-stone-500">Included Perks</span>
+                                    <span className="text-stone-500">
+                                        Included Perks
+                                    </span>
                                     <span className="text-right font-medium text-emerald-700 dark:text-emerald-400">
                                         Pool, Gym &amp; Thermal
                                         {amenities.length > 0
@@ -1080,7 +1097,10 @@ export function ViewDetailSuite({
                                 </div>
                             )}
 
-                            <form onSubmit={handleBookingSubmit} className="mt-4">
+                            <form
+                                onSubmit={handleBookingSubmit}
+                                className="mt-4"
+                            >
                                 {bookingStep === 1 ? (
                                     <div className="space-y-3">
                                         <div>
@@ -1091,7 +1111,9 @@ export function ViewDetailSuite({
                                                 type="text"
                                                 required
                                                 value={guestName}
-                                                onChange={(e) => setGuestName(e.target.value)}
+                                                onChange={(e) =>
+                                                    setGuestName(e.target.value)
+                                                }
                                                 placeholder="Your full name"
                                                 className="h-9 w-full rounded-lg border border-stone-200 bg-white px-3 text-xs text-stone-900 outline-none focus:border-[#B5893D] dark:border-stone-700 dark:bg-[#12100E] dark:text-white"
                                             />
@@ -1106,7 +1128,11 @@ export function ViewDetailSuite({
                                                     type="email"
                                                     required
                                                     value={guestEmail}
-                                                    onChange={(e) => setGuestEmail(e.target.value)}
+                                                    onChange={(e) =>
+                                                        setGuestEmail(
+                                                            e.target.value,
+                                                        )
+                                                    }
                                                     placeholder="you@example.com"
                                                     className="h-9 w-full rounded-lg border border-stone-200 bg-white px-3 text-xs text-stone-900 outline-none focus:border-[#B5893D] dark:border-stone-700 dark:bg-[#12100E] dark:text-white"
                                                 />
@@ -1118,7 +1144,11 @@ export function ViewDetailSuite({
                                                 <input
                                                     type="tel"
                                                     value={guestPhone}
-                                                    onChange={(e) => setGuestPhone(e.target.value)}
+                                                    onChange={(e) =>
+                                                        setGuestPhone(
+                                                            e.target.value,
+                                                        )
+                                                    }
                                                     placeholder="+855 ..."
                                                     className="h-9 w-full rounded-lg border border-stone-200 bg-white px-3 text-xs text-stone-900 outline-none focus:border-[#B5893D] dark:border-stone-700 dark:bg-[#12100E] dark:text-white"
                                                 />
@@ -1132,7 +1162,11 @@ export function ViewDetailSuite({
                                             <textarea
                                                 rows={2}
                                                 value={specialRequests}
-                                                onChange={(e) => setSpecialRequests(e.target.value)}
+                                                onChange={(e) =>
+                                                    setSpecialRequests(
+                                                        e.target.value,
+                                                    )
+                                                }
                                                 placeholder="Late check-in, airport pickup, extra pillows..."
                                                 className="w-full rounded-lg border border-stone-200 bg-white p-2.5 text-xs text-stone-900 outline-none focus:border-[#B5893D] dark:border-stone-700 dark:bg-[#12100E] dark:text-white"
                                             />
@@ -1140,7 +1174,10 @@ export function ViewDetailSuite({
 
                                         <button
                                             type="button"
-                                            disabled={!guestName.trim() || !guestEmail.trim()}
+                                            disabled={
+                                                !guestName.trim() ||
+                                                !guestEmail.trim()
+                                            }
                                             onClick={() => setBookingStep(2)}
                                             className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#B5893D] px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#916B29] disabled:opacity-50 dark:bg-[#D4AD63] dark:text-stone-950"
                                         >
@@ -1182,12 +1219,17 @@ export function ViewDetailSuite({
                                                 },
                                             ].map((m) => {
                                                 const Icon = m.icon;
-                                                const active = paymentMethod === m.id;
+                                                const active =
+                                                    paymentMethod === m.id;
                                                 return (
                                                     <button
                                                         key={m.id}
                                                         type="button"
-                                                        onClick={() => setPaymentMethod(m.id)}
+                                                        onClick={() =>
+                                                            setPaymentMethod(
+                                                                m.id,
+                                                            )
+                                                        }
                                                         className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition ${
                                                             active
                                                                 ? 'border-[#B5893D] bg-[#B5893D]/10 dark:border-[#D4AD63] dark:bg-[#D4AD63]/15'
@@ -1218,7 +1260,9 @@ export function ViewDetailSuite({
                                             <button
                                                 type="button"
                                                 disabled={submitting}
-                                                onClick={() => setBookingStep(1)}
+                                                onClick={() =>
+                                                    setBookingStep(1)
+                                                }
                                                 className="rounded-full border border-stone-200 px-4 py-3 text-xs font-semibold text-stone-700 transition hover:border-stone-400 dark:border-stone-700 dark:text-stone-300"
                                             >
                                                 Back
@@ -1231,7 +1275,8 @@ export function ViewDetailSuite({
                                                 <span>
                                                     {submitting
                                                         ? 'Processing...'
-                                                        : paymentMethod === 'Cash'
+                                                        : paymentMethod ===
+                                                            'Cash'
                                                           ? 'Confirm & Get Receipt'
                                                           : `Pay $${totalPrice.toFixed(2)} & Get Receipt`}
                                                 </span>

@@ -46,7 +46,7 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
                 const list = Array.isArray(data.bookings) ? data.bookings : [];
                 setBookings(list);
                 setSelected((prev) =>
-                    prev ? list.find((b) => b.id === prev.id) ?? null : null,
+                    prev ? (list.find((b) => b.id === prev.id) ?? null) : null,
                 );
             }
         } catch {
@@ -135,13 +135,17 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
                             <div className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3.5 dark:border-stone-800 dark:bg-[#181613]">
                                 <div>
                                     <div className="font-semibold text-stone-900 dark:text-white">
-                                        Room #{selected.room_number} — {selected.room_name}
+                                        Room #{selected.room_number} —{' '}
+                                        {selected.room_name}
                                     </div>
                                     <div className="mt-0.5 flex items-center gap-1 text-stone-500">
                                         <MapPin className="h-3 w-3 text-[#B5893D] dark:text-[#D4AD63]" />
                                         <span>
-                                            GrandStay {selected.destination}, Cambodia
-                                            {selected.size_sqm ? ` · ${selected.size_sqm} m²` : ''}
+                                            GrandStay {selected.destination},
+                                            Cambodia
+                                            {selected.size_sqm
+                                                ? ` · ${selected.size_sqm} m²`
+                                                : ''}
                                         </span>
                                     </div>
                                 </div>
@@ -149,10 +153,13 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
                             </div>
 
                             <div className="rounded-xl border border-stone-200 bg-white p-3.5 dark:border-stone-800 dark:bg-[#181613]">
-                                <div className="font-semibold text-stone-500">Stay Details</div>
+                                <div className="font-semibold text-stone-500">
+                                    Stay Details
+                                </div>
                                 <div className="mt-1.5 flex items-center gap-1.5 font-mono text-stone-900 dark:text-white">
                                     <CalendarDays className="h-3.5 w-3.5 text-[#B5893D] dark:text-[#D4AD63]" />
-                                    {selected.check_in_date} → {selected.check_out_date} (
+                                    {selected.check_in_date} →{' '}
+                                    {selected.check_out_date} (
                                     {selected.total_nights}n)
                                 </div>
                                 <div className="mt-1 flex items-center gap-1.5 text-stone-500">
@@ -177,14 +184,16 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
                                     <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:text-emerald-300">
                                         Pool, Gym &amp; Thermal
                                     </span>
-                                    {(selected.amenities ?? []).slice(0, 4).map((a) => (
-                                        <span
-                                            key={a}
-                                            className="rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-[10.5px] text-stone-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300"
-                                        >
-                                            {a}
-                                        </span>
-                                    ))}
+                                    {(selected.amenities ?? [])
+                                        .slice(0, 4)
+                                        .map((a) => (
+                                            <span
+                                                key={a}
+                                                className="rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-[10.5px] text-stone-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300"
+                                            >
+                                                {a}
+                                            </span>
+                                        ))}
                                 </div>
                             </div>
 
@@ -196,12 +205,16 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
                                         Payment
                                     </span>
                                     <StatusBadge
-                                        value={selected.payment?.payment_status ?? 'Pending'}
+                                        value={
+                                            selected.payment?.payment_status ??
+                                            'Pending'
+                                        }
                                     />
                                 </div>
                                 <div className="mt-1.5 flex items-center justify-between">
                                     <span className="text-stone-600 dark:text-stone-400">
-                                        {selected.payment?.payment_method ?? 'Pending'}
+                                        {selected.payment?.payment_method ??
+                                            'Pending'}
                                     </span>
                                     <span className="font-mono text-sm font-bold text-stone-900 dark:text-white">
                                         ${selected.total_amount.toFixed(2)}
@@ -236,14 +249,19 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
                                     View Official Receipt
                                 </Link>
                                 {(selected.booking_status === 'Pending' ||
-                                    selected.booking_status === 'Confirmed') && (
+                                    selected.booking_status ===
+                                        'Confirmed') && (
                                     <button
                                         type="button"
                                         disabled={cancelling}
-                                        onClick={() => handleCancel(selected.id)}
+                                        onClick={() =>
+                                            handleCancel(selected.id)
+                                        }
                                         className="w-full rounded-full border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-500/20 disabled:opacity-50 dark:text-rose-300"
                                     >
-                                        {cancelling ? 'Cancelling...' : 'Cancel Reservation'}
+                                        {cancelling
+                                            ? 'Cancelling...'
+                                            : 'Cancel Reservation'}
                                     </button>
                                 )}
                             </div>
@@ -256,7 +274,8 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
                                 No bookings yet
                             </p>
                             <p className="mt-1 text-xs text-stone-400">
-                                Book a room or suite to see your reservations here.
+                                Book a room or suite to see your reservations
+                                here.
                             </p>
                             <Link
                                 href="/suites"
@@ -298,17 +317,22 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
                                                         {b.room_name}
                                                     </div>
                                                 </div>
-                                                <StatusBadge value={b.booking_status} />
+                                                <StatusBadge
+                                                    value={b.booking_status}
+                                                />
                                             </div>
 
                                             <div className="flex items-center gap-1 text-[11px] text-stone-500">
                                                 <MapPin className="h-3 w-3 shrink-0" />
-                                                <span className="truncate">{b.destination}</span>
+                                                <span className="truncate">
+                                                    {b.destination}
+                                                </span>
                                             </div>
 
                                             <div className="mt-auto flex items-center justify-between border-t border-stone-100 pt-1.5 text-[11px] dark:border-stone-800">
                                                 <span className="text-stone-500">
-                                                    {b.check_in_date} ({b.total_nights}n)
+                                                    {b.check_in_date} (
+                                                    {b.total_nights}n)
                                                 </span>
                                                 <span className="font-mono font-semibold text-stone-900 dark:text-white">
                                                     ${b.total_amount.toFixed(2)}

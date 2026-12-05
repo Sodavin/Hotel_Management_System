@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Hotel;
 
 use App\Http\Controllers\Controller;
+use App\Models\Review;
 use App\Models\Room;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -22,23 +24,7 @@ class HotelPageController extends Controller
             ->get()
             ->map(fn (Room $room) => $this->roomPreview($room));
 
-        $destinations = Room::query()
-            ->available()
-            ->select(
-                'destination',
-                DB::raw('COUNT(*) as rooms_count'),
-                DB::raw('MIN(price_per_night) as starting_price'),
-                DB::raw('MAX(image_path) as image_path'),
-            )
-            ->groupBy('destination')
-            ->orderByDesc('rooms_count')
-            ->get()
-            ->map(fn ($row) => [
-                'name' => $row->destination,
-                'rooms_count' => (int) $row->rooms_count,
-                'starting_price' => (float) $row->starting_price,
-                'image_path' => $row->image_path,
-            ]);
+        $destinations = $this->availableDestinations();
 
         return Inertia::render('suites/index', [
             'rooms' => $rooms,
@@ -142,7 +128,17 @@ class HotelPageController extends Controller
 
     public function about(): Response
     {
-        return Inertia::render('about/index');
+        $destinations = $this->availableDestinations();
+        $avgRating = Review::where('is_approved', true)->avg('rating');
+
+        return Inertia::render('about/index', [
+            'destinations' => $destinations,
+            'stats' => [
+                'totalRooms' => Room::available()->count(),
+                'totalDestinations' => $destinations->count(),
+                'avgRating' => round((float) ($avgRating ?? 5.0), 1),
+            ],
+        ]);
     }
 
     public function contact(): Response
@@ -155,6 +151,33 @@ class HotelPageController extends Controller
         return Inertia::render('concierge/index');
     }
 
+    /**
+     * @return Collection<int, array{name: string, rooms_count: int, starting_price: float, image_path: string|null}>
+     */
+    private function availableDestinations(): Collection
+    {
+        return DB::table('rooms')
+            ->where('status', 'Available')
+            ->select(
+                'destination',
+                DB::raw('COUNT(*) as rooms_count'),
+                DB::raw('MIN(price_per_night) as starting_price'),
+                DB::raw('MAX(image_path) as image_path'),
+            )
+            ->groupBy('destination')
+            ->orderByDesc('rooms_count')
+            ->get()
+            ->map(fn ($row) => [
+                'name' => (string) $row->destination,
+                'rooms_count' => (int) $row->rooms_count,
+                'starting_price' => (float) $row->starting_price,
+                'image_path' => $row->image_path !== null ? (string) $row->image_path : null,
+            ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
     private function roomPreview(Room $room): array
     {
         return [

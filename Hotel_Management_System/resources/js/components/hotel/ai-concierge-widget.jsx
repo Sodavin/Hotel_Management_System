@@ -224,30 +224,30 @@ export function AiConciergeWidget() {
                 <div
                     role="dialog"
                     aria-label="GrandStay AI Concierge"
-                    className={`animate-in fade-in-0 slide-in-from-bottom-4 zoom-in-95 fixed right-4 bottom-22 z-50 flex max-h-[82vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_24px_60px_-15px_rgba(17,16,14,0.32)] duration-200 sm:right-6 dark:border-stone-800 dark:bg-[#181613] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)] ${
+                    className={`fixed right-4 bottom-20 z-50 flex max-h-[calc(100vh-7.5rem)] w-[calc(100vw-2rem)] animate-in flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_24px_60px_-15px_rgba(17,16,14,0.32)] duration-200 fade-in-0 zoom-in-95 slide-in-from-bottom-4 sm:right-6 dark:border-stone-800 dark:bg-[#181613] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)] ${
                         expanded
-                            ? 'h-[660px] sm:w-[540px]'
-                            : 'h-[560px] sm:w-[420px]'
+                            ? 'h-[520px] sm:w-[440px]'
+                            : 'h-[430px] sm:w-[340px]'
                     }`}
                 >
                     {/* Header */}
-                    <div className="flex items-center justify-between border-b border-stone-200/80 bg-gradient-to-r from-[#B5893D]/12 via-[#FAF8F5] to-white px-4 py-3.5 dark:border-stone-800 dark:from-[#D4AD63]/14 dark:via-[#141210] dark:to-[#181613]">
-                        <div className="flex items-center gap-3">
-                            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#B5893D]/40 bg-[#B5893D]/15 text-[#916B29] dark:border-[#D4AD63]/40 dark:text-[#E6C580]">
-                                <Sparkles className="h-4 w-4" />
-                                <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500 dark:border-[#181613]" />
+                    <div className="flex items-center justify-between border-b border-stone-200/80 bg-gradient-to-r from-[#B5893D]/12 via-[#FAF8F5] to-white px-3.5 py-2.5 dark:border-stone-800 dark:from-[#D4AD63]/14 dark:via-[#141210] dark:to-[#181613]">
+                        <div className="flex items-center gap-2.5">
+                            <div className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#B5893D]/40 bg-[#B5893D]/15 text-[#916B29] dark:border-[#D4AD63]/40 dark:text-[#E6C580]">
+                                <Sparkles className="h-3.5 w-3.5" />
+                                <span className="absolute right-0 bottom-0 h-2 w-2 rounded-full border-2 border-white bg-emerald-500 dark:border-[#181613]" />
                             </div>
                             <div>
-                                <div className="font-serif text-base font-semibold tracking-tight text-stone-900 dark:text-white">
+                                <div className="font-serif text-sm font-semibold tracking-tight text-stone-900 dark:text-white">
                                     GrandStay AI Concierge
                                 </div>
-                                <div className="text-[10.5px] font-medium text-stone-500 dark:text-stone-400">
+                                <div className="text-[10px] font-medium text-stone-500 dark:text-stone-400">
                                     24/7 Live Suite &amp; Booking Assistant
                                 </div>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-0.5">
                             {messages.length > 0 && (
                                 <button
                                     type="button"
@@ -255,7 +255,7 @@ export function AiConciergeWidget() {
                                     disabled={sending}
                                     title="Start new chat"
                                     aria-label="Start new chat"
-                                    className="flex h-8 w-8 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
+                                    className="flex h-7 w-7 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
                                 >
                                     <RotateCcw className="h-3.5 w-3.5" />
                                 </button>
@@ -263,11 +263,13 @@ export function AiConciergeWidget() {
                             <button
                                 type="button"
                                 onClick={() => setExpanded((prev) => !prev)}
-                                title={expanded ? 'Compact view' : 'Expand view'}
+                                title={
+                                    expanded ? 'Compact view' : 'Expand view'
+                                }
                                 aria-label={
                                     expanded ? 'Compact view' : 'Expand view'
                                 }
-                                className="hidden h-8 w-8 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900 sm:flex dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
+                                className="hidden h-7 w-7 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900 sm:flex dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
                             >
                                 {expanded ? (
                                     <Minimize2 className="h-3.5 w-3.5" />
@@ -279,9 +281,9 @@ export function AiConciergeWidget() {
                                 type="button"
                                 onClick={() => setOpen(false)}
                                 aria-label="Close AI Concierge"
-                                className="flex h-8 w-8 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
+                                className="flex h-7 w-7 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
                             >
-                                <X className="h-4 w-4" />
+                                <X className="h-3.5 w-3.5" />
                             </button>
                         </div>
                     </div>
@@ -289,7 +291,7 @@ export function AiConciergeWidget() {
                     {/* Messages */}
                     <div
                         ref={scrollRef}
-                        className="flex-1 space-y-4 overflow-y-auto p-4"
+                        className="flex-1 space-y-3 overflow-y-auto p-3"
                     >
                         {loadingHistory && messages.length === 0 ? (
                             <div className="flex h-full items-center justify-center text-xs text-stone-400">
@@ -298,25 +300,27 @@ export function AiConciergeWidget() {
                             </div>
                         ) : messages.length === 0 ? (
                             <div className="flex h-full flex-col items-center justify-center px-2 text-center">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B5893D]/30 bg-[#B5893D]/10 text-[#916B29] dark:border-[#D4AD63]/30 dark:text-[#E6C580]">
-                                    <Sparkles className="h-5 w-5" />
+                                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B5893D]/30 bg-[#B5893D]/10 text-[#916B29] dark:border-[#D4AD63]/30 dark:text-[#E6C580]">
+                                    <Sparkles className="h-4 w-4" />
                                 </div>
-                                <h3 className="mt-3.5 font-serif text-xl font-medium text-stone-900 dark:text-white">
+                                <h3 className="mt-2.5 font-serif text-lg font-medium text-stone-900 dark:text-white">
                                     How may we assist your stay?
                                 </h3>
-                                <p className="mt-1 max-w-xs text-xs leading-relaxed text-stone-500 dark:text-stone-400">
-                                    Ask about live room availability, nightly rates, destinations across Cambodia, or included resort perks.
+                                <p className="mt-1 max-w-[260px] text-[11px] leading-relaxed text-stone-500 dark:text-stone-400">
+                                    Ask about live room availability, nightly
+                                    rates, destinations across Cambodia, or
+                                    included resort perks.
                                 </p>
-                                <div className="mt-5 flex w-full flex-col gap-2">
+                                <div className="mt-3.5 flex w-full flex-col gap-1.5">
                                     {quickPrompts.map((prompt) => (
                                         <button
                                             key={prompt}
                                             type="button"
                                             onClick={() => sendMessage(prompt)}
-                                            className="group flex items-center justify-between rounded-xl border border-stone-200 bg-[#FAF8F5] px-3.5 py-2.5 text-left text-xs font-medium text-stone-700 transition hover:border-[#B5893D] hover:bg-white hover:text-[#916B29] dark:border-stone-800 dark:bg-[#12100E] dark:text-stone-300 dark:hover:border-[#D4AD63] dark:hover:bg-[#191714] dark:hover:text-[#E6C580]"
+                                            className="group flex items-center justify-between rounded-xl border border-stone-200 bg-[#FAF8F5] px-3 py-2 text-left text-[11px] font-medium text-stone-700 transition hover:border-[#B5893D] hover:bg-white hover:text-[#916B29] dark:border-stone-800 dark:bg-[#12100E] dark:text-stone-300 dark:hover:border-[#D4AD63] dark:hover:bg-[#191714] dark:hover:text-[#E6C580]"
                                         >
                                             <span>{prompt}</span>
-                                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-stone-400 transition group-hover:text-[#B5893D] dark:group-hover:text-[#D4AD63]" />
+                                            <ArrowUpRight className="h-3 w-3 shrink-0 text-stone-400 transition group-hover:text-[#B5893D] dark:group-hover:text-[#D4AD63]" />
                                         </button>
                                     ))}
                                 </div>
@@ -331,19 +335,19 @@ export function AiConciergeWidget() {
                                 return (
                                     <div
                                         key={msg.id}
-                                        className={`flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
+                                        className={`flex gap-2 ${isUser ? 'justify-end' : 'justify-start'}`}
                                     >
                                         {!isUser && (
-                                            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#B5893D]/30 bg-[#B5893D]/10 text-[#916B29] dark:border-[#D4AD63]/30 dark:text-[#E6C580]">
-                                                <Bot className="h-3.5 w-3.5" />
+                                            <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#B5893D]/30 bg-[#B5893D]/10 text-[#916B29] dark:border-[#D4AD63]/30 dark:text-[#E6C580]">
+                                                <Bot className="h-3 w-3" />
                                             </div>
                                         )}
 
                                         <div
-                                            className={`max-w-[85%] space-y-2 ${isUser ? 'items-end' : 'items-start'}`}
+                                            className={`max-w-[85%] space-y-1.5 ${isUser ? 'items-end' : 'items-start'}`}
                                         >
                                             <div
-                                                className={`rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                                                className={`rounded-2xl px-3 py-2 text-[11.5px] leading-relaxed ${
                                                     isUser
                                                         ? 'rounded-tr-sm bg-stone-900 text-white dark:bg-[#D4AD63] dark:text-stone-950'
                                                         : 'rounded-tl-sm border border-stone-200/80 bg-[#FAF8F5] text-stone-800 dark:border-stone-800 dark:bg-[#12100E] dark:text-stone-200'
@@ -399,7 +403,9 @@ export function AiConciergeWidget() {
                                                                                 }
                                                                             </span>
                                                                             <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-[#916B29] dark:text-[#E6C580]">
-                                                                                View &amp; Book
+                                                                                View
+                                                                                &amp;
+                                                                                Book
                                                                                 <ArrowUpRight className="h-3 w-3" />
                                                                             </span>
                                                                         </div>
@@ -437,7 +443,7 @@ export function AiConciergeWidget() {
                                             )}
 
                                             {suggested.length > 0 && (
-                                                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                                                <div className="flex flex-wrap gap-1 pt-0.5">
                                                     {suggested.map((chip) => (
                                                         <button
                                                             key={chip}
@@ -448,7 +454,7 @@ export function AiConciergeWidget() {
                                                                     chip,
                                                                 )
                                                             }
-                                                            className="rounded-full border border-[#B5893D]/35 bg-[#B5893D]/8 px-2.5 py-1 text-[10.5px] font-medium text-[#916B29] transition hover:bg-[#B5893D]/15 disabled:opacity-50 dark:border-[#D4AD63]/35 dark:text-[#E6C580]"
+                                                            className="rounded-full border border-[#B5893D]/35 bg-[#B5893D]/8 px-2 py-0.5 text-[10px] font-medium text-[#916B29] transition hover:bg-[#B5893D]/15 disabled:opacity-50 dark:border-[#D4AD63]/35 dark:text-[#E6C580]"
                                                         >
                                                             {chip}
                                                         </button>
@@ -466,8 +472,8 @@ export function AiConciergeWidget() {
                                         </div>
 
                                         {isUser && (
-                                            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-200 text-stone-700 dark:bg-stone-800 dark:text-stone-200">
-                                                <UserIcon className="h-3.5 w-3.5" />
+                                            <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-stone-200 text-stone-700 dark:bg-stone-800 dark:text-stone-200">
+                                                <UserIcon className="h-3 w-3" />
                                             </div>
                                         )}
                                     </div>
@@ -476,12 +482,12 @@ export function AiConciergeWidget() {
                         )}
 
                         {sending && (
-                            <div className="flex items-center gap-2.5">
-                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#B5893D]/30 bg-[#B5893D]/10 text-[#916B29] dark:border-[#D4AD63]/30 dark:text-[#E6C580]">
-                                    <Bot className="h-3.5 w-3.5" />
+                            <div className="flex items-center gap-2">
+                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#B5893D]/30 bg-[#B5893D]/10 text-[#916B29] dark:border-[#D4AD63]/30 dark:text-[#E6C580]">
+                                    <Bot className="h-3 w-3" />
                                 </div>
-                                <div className="inline-flex items-center gap-2 rounded-2xl rounded-tl-sm border border-stone-200/80 bg-[#FAF8F5] px-3.5 py-2 text-xs text-stone-500 dark:border-stone-800 dark:bg-[#12100E] dark:text-stone-400">
-                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#B5893D]" />
+                                <div className="inline-flex items-center gap-2 rounded-2xl rounded-tl-sm border border-stone-200/80 bg-[#FAF8F5] px-3 py-1.5 text-[11.5px] text-stone-500 dark:border-stone-800 dark:bg-[#12100E] dark:text-stone-400">
+                                    <Loader2 className="h-3 w-3 animate-spin text-[#B5893D]" />
                                     <span>Checking live availability...</span>
                                 </div>
                             </div>
@@ -489,13 +495,13 @@ export function AiConciergeWidget() {
                     </div>
 
                     {error && (
-                        <div className="border-t border-rose-500/30 bg-rose-500/10 px-4 py-2 text-xs text-rose-700 dark:text-rose-300">
+                        <div className="border-t border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-[11px] text-rose-700 dark:text-rose-300">
                             {error}
                         </div>
                     )}
 
                     {/* Input */}
-                    <div className="border-t border-stone-200 bg-white px-3 pt-2.5 pb-2 dark:border-stone-800 dark:bg-[#181613]">
+                    <div className="border-t border-stone-200 bg-white px-3 pt-2 pb-1.5 dark:border-stone-800 dark:bg-[#181613]">
                         <form
                             onSubmit={(e) => {
                                 e.preventDefault();
@@ -510,18 +516,18 @@ export function AiConciergeWidget() {
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder="Ask about suites, dates, rates, or perks..."
                                 disabled={sending}
-                                className="h-10 flex-1 rounded-full border border-stone-200 bg-[#FAF8F5] px-4 text-xs text-stone-900 outline-none focus:border-[#B5893D] disabled:opacity-60 dark:border-stone-700 dark:bg-[#12100E] dark:text-white dark:focus:border-[#D4AD63]"
+                                className="h-9 flex-1 rounded-full border border-stone-200 bg-[#FAF8F5] px-3.5 text-[11.5px] text-stone-900 outline-none focus:border-[#B5893D] disabled:opacity-60 dark:border-stone-700 dark:bg-[#12100E] dark:text-white dark:focus:border-[#D4AD63]"
                             />
                             <button
                                 type="submit"
                                 disabled={!input.trim() || sending}
                                 aria-label="Send message"
-                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B5893D] text-white transition hover:bg-[#916B29] disabled:opacity-50 dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#E6C580]"
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B5893D] text-white transition hover:bg-[#916B29] disabled:opacity-50 dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#E6C580]"
                             >
-                                <Send className="h-4 w-4" />
+                                <Send className="h-3.5 w-3.5" />
                             </button>
                         </form>
-                        <div className="mt-1.5 text-center text-[9.5px] text-stone-400">
+                        <div className="mt-1 text-center text-[9px] leading-tight text-stone-400">
                             Powered by Gemini AI · Live GrandStay inventory
                         </div>
                     </div>

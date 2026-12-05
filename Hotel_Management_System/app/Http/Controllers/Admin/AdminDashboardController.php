@@ -59,7 +59,7 @@ class AdminDashboardController extends Controller
             ->count();
         $totalGuests = User::where('role', 'Customer')->count();
 
-        $destinationStats = Room::query()
+        $destinationStats = DB::table('rooms')
             ->select(
                 'rooms.destination',
                 DB::raw('COUNT(DISTINCT rooms.id) as rooms_count'),
@@ -112,7 +112,7 @@ class AdminDashboardController extends Controller
                 'total_nights' => $b->total_nights,
                 'total_amount' => (float) $b->total_amount,
                 'booking_status' => $b->booking_status,
-                'payment_status' => $b->payment?->payment_status ?? 'Pending',
+                'payment_status' => $b->payment->payment_status ?? 'Pending',
             ]);
 
         $pendingReviews = Review::query()

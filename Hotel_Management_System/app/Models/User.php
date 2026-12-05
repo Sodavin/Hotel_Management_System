@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -30,7 +31,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-class User extends Authenticatable implements PasskeyUser
+class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
@@ -79,6 +80,8 @@ class User extends Authenticatable implements PasskeyUser
 
     /**
      * Bookings made by the user
+     *
+     * @return HasMany<Booking, $this>
      */
     public function bookings(): HasMany
     {
@@ -87,6 +90,8 @@ class User extends Authenticatable implements PasskeyUser
 
     /**
      * Reviews left by the user
+     *
+     * @return HasMany<Review, $this>
      */
     public function reviews(): HasMany
     {
@@ -95,6 +100,8 @@ class User extends Authenticatable implements PasskeyUser
 
     /**
      * Synchronize name and full_name seamlessly
+     *
+     * @return Attribute<string, string|null>
      */
     protected function fullName(): Attribute
     {

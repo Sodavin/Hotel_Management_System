@@ -374,8 +374,8 @@ class GrandStayHotelSeeder extends Seeder
 
                     $rooms[] = [
                         'id' => $id,
-                        'room_number' => $cfg['prefix'] . '-' . ($baseNum + $i),
-                        'room_name' => $cfg['label'] . ' ' . $tpl['room_type'],
+                        'room_number' => $cfg['prefix'].'-'.($baseNum + $i),
+                        'room_name' => $cfg['label'].' '.$tpl['room_type'],
                         'room_type' => $tpl['room_type'],
                         'room_category' => $tpl['room_category'],
                         'destination' => $destination,
@@ -399,7 +399,7 @@ class GrandStayHotelSeeder extends Seeder
                 $id = ($i === 0) ? $exc['id'] : $nextId++;
                 $rooms[] = [
                     'id' => $id,
-                    'room_number' => $cfg['prefix'] . '-' . ($excBaseNum + $i),
+                    'room_number' => $cfg['prefix'].'-'.($excBaseNum + $i),
                     'room_name' => $exc['room_name'],
                     'room_type' => $exc['room_type'],
                     'room_category' => 'suite',
@@ -413,7 +413,7 @@ class GrandStayHotelSeeder extends Seeder
                     'images' => $exc['images'],
                     'status' => 'Available',
                     'description' => $exc['description'],
-                    'is_featured' => $i === 0 && $exc['is_featured'],
+                    'is_featured' => $i === 0,
                 ];
             }
         }

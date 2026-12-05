@@ -7,7 +7,6 @@ use App\Models\Booking;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -19,7 +18,7 @@ class UserBookingController extends Controller
 
         return Inertia::render('bookings/index', [
             'bookings' => $this->userBookings($request->user()->id, $status),
-            'filters'  => ['status' => $status],
+            'filters' => ['status' => $status],
         ]);
     }
 
@@ -30,7 +29,10 @@ class UserBookingController extends Controller
         ]);
     }
 
-    private function userBookings(int $userId, string $status = 'all'): Collection
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function userBookings(int $userId, string $status = 'all'): array
     {
         return Booking::query()
             ->where('user_id', $userId)
@@ -42,35 +44,37 @@ class UserBookingController extends Controller
             ->latest('id')
             ->get()
             ->map(function (Booking $b) {
-                $imagePath = $b->room?->image_path ?? ($b->room?->images[0] ?? null);
+                $imagePath = $b->room->image_path ?? ($b->room->images[0] ?? null);
 
                 return [
-                    'id'               => $b->id,
-                    'booking_ref'      => $b->booking_ref,
-                    'room_number'      => $b->room?->room_number,
-                    'room_name'        => $b->room?->room_name,
-                    'room_type'        => $b->room?->room_type,
-                    'destination'      => $b->room?->destination,
-                    'size_sqm'         => $b->room?->size_sqm,
-                    'amenities'        => $b->room?->amenities_list ?? [],
-                    'image_path'       => $imagePath,
-                    'check_in_date'    => $b->check_in_date?->format('Y-m-d'),
-                    'check_out_date'   => $b->check_out_date?->format('Y-m-d'),
-                    'total_nights'     => $b->total_nights,
-                    'adults_count'     => $b->adults_count,
-                    'children_count'   => $b->children_count,
-                    'total_amount'     => (float) $b->total_amount,
-                    'booking_status'   => $b->booking_status,
+                    'id' => $b->id,
+                    'booking_ref' => $b->booking_ref,
+                    'room_number' => $b->room?->room_number,
+                    'room_name' => $b->room?->room_name,
+                    'room_type' => $b->room?->room_type,
+                    'destination' => $b->room?->destination,
+                    'size_sqm' => $b->room?->size_sqm,
+                    'amenities' => $b->room->amenities_list ?? [],
+                    'image_path' => $imagePath,
+                    'check_in_date' => $b->check_in_date?->format('Y-m-d'),
+                    'check_out_date' => $b->check_out_date?->format('Y-m-d'),
+                    'total_nights' => $b->total_nights,
+                    'adults_count' => $b->adults_count,
+                    'children_count' => $b->children_count,
+                    'total_amount' => (float) $b->total_amount,
+                    'booking_status' => $b->booking_status,
                     'special_requests' => $b->special_requests,
-                    'booking_date'     => $b->booking_date?->format('M d, Y'),
-                    'payment'          => $b->payment ? [
-                        'amount_paid'     => (float) $b->payment->amount_paid,
-                        'payment_method'  => $b->payment->payment_method,
-                        'payment_status'  => $b->payment->payment_status,
+                    'booking_date' => $b->booking_date?->format('M d, Y'),
+                    'payment' => $b->payment ? [
+                        'amount_paid' => (float) $b->payment->amount_paid,
+                        'payment_method' => $b->payment->payment_method,
+                        'payment_status' => $b->payment->payment_status,
                         'transaction_ref' => $b->payment->transaction_ref,
                     ] : null,
                 ];
-            });
+            })
+            ->values()
+            ->all();
     }
 
     public function cancel(Request $request, Booking $booking): RedirectResponse

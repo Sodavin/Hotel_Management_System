@@ -223,8 +223,6 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
         };
     }, [rooms, activeTab, selectedDestination, searchQuery, minGuests, sortBy]);
 
-    const activeLabel = activeTab === 'room' ? 'Room Types' : 'Suite Types';
-
     return (
         <>
             {/* ================= FULL-BLEED HERO SECTION ================= */}
@@ -604,8 +602,8 @@ export function SuiteAndRooms({ rooms = [], destinations = [] }) {
                                             }}
                                         />
                                     </div>
-                                ))}</div
-                            >
+                                ))}
+                            </div>
                         )
                     ) : (
                         /* Empty State */

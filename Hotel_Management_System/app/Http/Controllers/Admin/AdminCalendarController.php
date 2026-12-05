@@ -79,7 +79,7 @@ class AdminCalendarController extends Controller
                 'total_amount' => (float) $b->total_amount,
                 'booking_status' => $b->booking_status,
                 'special_requests' => $b->special_requests,
-                'payment_status' => $b->payment?->payment_status ?? 'Pending',
+                'payment_status' => $b->payment->payment_status ?? 'Pending',
                 'payment_method' => $b->payment?->payment_method,
             ]);
 

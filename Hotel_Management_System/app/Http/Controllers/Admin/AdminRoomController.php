@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Room;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -152,6 +154,9 @@ class AdminRoomController extends Controller
         return back()->with('success', "Room {$number} deleted.");
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function validateRoom(Request $request, ?int $ignoreId = null): array
     {
         $data = $request->validate([
@@ -178,13 +183,35 @@ class AdminRoomController extends Controller
         return $data;
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     private function handleImageUpload(Request $request, array $data, ?string $existingPath = null): array
     {
         if ($request->hasFile('image') && $request->file('image')->isValid()) {
             $file = $request->file('image');
-            $filename = uniqid('room_', true).'.'.$file->getClientOriginalExtension();
-            $file->move(public_path('images/rooms'), $filename);
-            $data['image_path'] = '/images/rooms/'.$filename;
+
+            if (config('filesystems.default') === 's3') {
+                $path = Storage::disk('s3')->putFile('rooms', $file, 'public');
+                if ($path === false) {
+                    throw ValidationException::withMessages([
+                        'image' => 'Failed to upload image to cloud storage.',
+                    ]);
+                }
+                $data['image_path'] = Storage::disk('s3')->url($path);
+            } else {
+                $targetDir = public_path('images/rooms');
+                if ((! is_dir($targetDir) && ! @mkdir($targetDir, 0755, true)) || ! is_writable($targetDir)) {
+                    throw ValidationException::withMessages([
+                        'image' => 'Local image upload is unavailable on a read-only filesystem. Configure S3 storage or provide an image URL.',
+                    ]);
+                }
+
+                $filename = uniqid('room_', true).'.'.$file->getClientOriginalExtension();
+                $file->move($targetDir, $filename);
+                $data['image_path'] = '/images/rooms/'.$filename;
+            }
         }
 
         if (! empty($data['image_path'])) {

@@ -1,4 +1,4 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import {
     CalendarCheck2,
     CalendarDays,
@@ -46,7 +46,6 @@ export default function MyBookings({ bookings = [], filters }) {
             {/* Page wrapper — hotel theme, full-page */}
             <div className="min-h-screen bg-[#FAF8F5] pt-24 pb-16 dark:bg-[#0E0C0A]">
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-
                     {/* Header */}
                     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                         <div>
@@ -57,7 +56,8 @@ export default function MyBookings({ bookings = [], filters }) {
                                 My Bookings
                             </h1>
                             <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-                                {bookings.length} reservation{bookings.length !== 1 ? 's' : ''} found
+                                {bookings.length} reservation
+                                {bookings.length !== 1 ? 's' : ''} found
                             </p>
                         </div>
 
@@ -80,7 +80,8 @@ export default function MyBookings({ bookings = [], filters }) {
                                 No bookings yet
                             </p>
                             <p className="mt-1 text-sm text-stone-400 dark:text-stone-500">
-                                Your reservations will appear here once you book a suite.
+                                Your reservations will appear here once you book
+                                a suite.
                             </p>
                             <Link
                                 href="/suites"
@@ -104,8 +105,12 @@ export default function MyBookings({ bookings = [], filters }) {
                                             <div className="hidden w-36 shrink-0 sm:block">
                                                 <img
                                                     src={
-                                                        b.image_path.startsWith('http') ||
-                                                        b.image_path.startsWith('/')
+                                                        b.image_path.startsWith(
+                                                            'http',
+                                                        ) ||
+                                                        b.image_path.startsWith(
+                                                            '/',
+                                                        )
                                                             ? b.image_path
                                                             : `/storage/${b.image_path}`
                                                     }
@@ -128,13 +133,21 @@ export default function MyBookings({ bookings = [], filters }) {
                                                     </h2>
                                                     <div className="mt-0.5 flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400">
                                                         <MapPin className="h-3 w-3" />
-                                                        {b.destination} · {b.room_type}
+                                                        {b.destination} ·{' '}
+                                                        {b.room_type}
                                                     </div>
                                                 </div>
                                                 <div className="flex flex-col items-end gap-1.5">
-                                                    <StatusBadge value={b.booking_status} />
+                                                    <StatusBadge
+                                                        value={b.booking_status}
+                                                    />
                                                     {b.payment && (
-                                                        <StatusBadge value={b.payment.payment_status} />
+                                                        <StatusBadge
+                                                            value={
+                                                                b.payment
+                                                                    .payment_status
+                                                            }
+                                                        />
                                                     )}
                                                 </div>
                                             </div>
@@ -144,10 +157,18 @@ export default function MyBookings({ bookings = [], filters }) {
                                                 <div className="flex items-center gap-1.5">
                                                     <CalendarDays className="h-3.5 w-3.5 text-[#B5893D] dark:text-[#D4AD63]" />
                                                     <span>
-                                                        {b.check_in_date} → {b.check_out_date}
+                                                        {b.check_in_date} →{' '}
+                                                        {b.check_out_date}
                                                     </span>
-                                                    <span className="text-stone-400">·</span>
-                                                    <span>{b.total_nights} night{b.total_nights !== 1 ? 's' : ''}</span>
+                                                    <span className="text-stone-400">
+                                                        ·
+                                                    </span>
+                                                    <span>
+                                                        {b.total_nights} night
+                                                        {b.total_nights !== 1
+                                                            ? 's'
+                                                            : ''}
+                                                    </span>
                                                 </div>
                                                 <div className="ml-auto flex items-center gap-1 font-mono font-semibold text-stone-900 dark:text-white">
                                                     <ReceiptText className="h-3.5 w-3.5 text-stone-400" />
@@ -164,7 +185,10 @@ export default function MyBookings({ bookings = [], filters }) {
             </div>
 
             {/* Detail dialog */}
-            <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
+            <Dialog
+                open={Boolean(selected)}
+                onOpenChange={(open) => !open && setSelected(null)}
+            >
                 <DialogContent className="sm:max-w-md">
                     {selected && (
                         <>
@@ -173,7 +197,9 @@ export default function MyBookings({ bookings = [], filters }) {
                                     <DialogTitle className="font-serif text-xl">
                                         {selected.booking_ref}
                                     </DialogTitle>
-                                    <StatusBadge value={selected.booking_status} />
+                                    <StatusBadge
+                                        value={selected.booking_status}
+                                    />
                                 </div>
                             </DialogHeader>
 
@@ -181,22 +207,31 @@ export default function MyBookings({ bookings = [], filters }) {
                                 {/* Room */}
                                 <div className="rounded-xl border border-stone-200 p-3 dark:border-stone-800">
                                     <div className="font-semibold text-stone-900 dark:text-white">
-                                        {selected.room_number} — {selected.room_name}
+                                        {selected.room_number} —{' '}
+                                        {selected.room_name}
                                     </div>
                                     <div className="mt-1 text-stone-500">
-                                        {selected.destination} · {selected.room_type}
+                                        {selected.destination} ·{' '}
+                                        {selected.room_type}
                                     </div>
                                 </div>
 
                                 {/* Stay */}
                                 <div className="rounded-xl border border-stone-200 p-3 dark:border-stone-800">
-                                    <div className="font-medium text-stone-500">Stay Details</div>
+                                    <div className="font-medium text-stone-500">
+                                        Stay Details
+                                    </div>
                                     <div className="mt-1 text-stone-800 dark:text-stone-200">
-                                        {selected.check_in_date} → {selected.check_out_date} ({selected.total_nights} nights)
+                                        {selected.check_in_date} →{' '}
+                                        {selected.check_out_date} (
+                                        {selected.total_nights} nights)
                                     </div>
                                     <div className="mt-0.5 text-stone-500">
-                                        {selected.adults_count} adult{selected.adults_count !== 1 ? 's' : ''}
-                                        {selected.children_count > 0 ? `, ${selected.children_count} child${selected.children_count !== 1 ? 'ren' : ''}` : ''}
+                                        {selected.adults_count} adult
+                                        {selected.adults_count !== 1 ? 's' : ''}
+                                        {selected.children_count > 0
+                                            ? `, ${selected.children_count} child${selected.children_count !== 1 ? 'ren' : ''}`
+                                            : ''}
                                     </div>
                                 </div>
 
@@ -204,28 +239,49 @@ export default function MyBookings({ bookings = [], filters }) {
                                 {selected.payment ? (
                                     <div className="rounded-xl border border-stone-200 p-3 dark:border-stone-800">
                                         <div className="flex items-center justify-between">
-                                            <span className="font-medium text-stone-500">Payment</span>
-                                            <StatusBadge value={selected.payment.payment_status} />
+                                            <span className="font-medium text-stone-500">
+                                                Payment
+                                            </span>
+                                            <StatusBadge
+                                                value={
+                                                    selected.payment
+                                                        .payment_status
+                                                }
+                                            />
                                         </div>
                                         <div className="mt-1 text-stone-800 dark:text-stone-200">
-                                            ${selected.payment.amount_paid.toFixed(2)} via {selected.payment.payment_method}
+                                            $
+                                            {selected.payment.amount_paid.toFixed(
+                                                2,
+                                            )}{' '}
+                                            via{' '}
+                                            {selected.payment.payment_method}
                                         </div>
                                         {selected.payment.transaction_ref && (
                                             <div className="mt-0.5 font-mono text-stone-400">
-                                                {selected.payment.transaction_ref}
+                                                {
+                                                    selected.payment
+                                                        .transaction_ref
+                                                }
                                             </div>
                                         )}
                                     </div>
                                 ) : (
                                     <div className="rounded-xl border border-stone-200 p-3 dark:border-stone-800">
-                                        <span className="font-medium text-stone-500">Payment</span>
-                                        <div className="mt-1 text-stone-400">No payment recorded yet.</div>
+                                        <span className="font-medium text-stone-500">
+                                            Payment
+                                        </span>
+                                        <div className="mt-1 text-stone-400">
+                                            No payment recorded yet.
+                                        </div>
                                     </div>
                                 )}
 
                                 {/* Total */}
                                 <div className="flex items-center justify-between rounded-xl border border-[#B5893D]/30 bg-[#B5893D]/8 px-3 py-2.5 dark:border-[#D4AD63]/30 dark:bg-[#D4AD63]/8">
-                                    <span className="font-medium text-stone-700 dark:text-stone-300">Total Amount</span>
+                                    <span className="font-medium text-stone-700 dark:text-stone-300">
+                                        Total Amount
+                                    </span>
                                     <span className="font-mono font-bold text-stone-900 dark:text-white">
                                         ${selected.total_amount.toFixed(2)}
                                     </span>
@@ -234,7 +290,9 @@ export default function MyBookings({ bookings = [], filters }) {
                                 {/* Special requests */}
                                 {selected.special_requests && (
                                     <div className="rounded-xl border border-stone-200 p-3 dark:border-stone-800">
-                                        <div className="font-medium text-stone-500">Special Requests</div>
+                                        <div className="font-medium text-stone-500">
+                                            Special Requests
+                                        </div>
                                         <p className="mt-1 text-stone-700 dark:text-stone-300">
                                             {selected.special_requests}
                                         </p>
@@ -250,7 +308,8 @@ export default function MyBookings({ bookings = [], filters }) {
                                         View Official Receipt
                                     </Link>
                                     {(selected.booking_status === 'Pending' ||
-                                        selected.booking_status === 'Confirmed') && (
+                                        selected.booking_status ===
+                                            'Confirmed') && (
                                         <button
                                             type="button"
                                             onClick={() => {
@@ -260,14 +319,15 @@ export default function MyBookings({ bookings = [], filters }) {
                                                     {
                                                         preserveScroll: true,
                                                         onSuccess: () =>
-                                                            setSelected((prev) =>
-                                                                prev
-                                                                    ? {
-                                                                          ...prev,
-                                                                          booking_status:
-                                                                              'Cancelled',
-                                                                      }
-                                                                    : null,
+                                                            setSelected(
+                                                                (prev) =>
+                                                                    prev
+                                                                        ? {
+                                                                              ...prev,
+                                                                              booking_status:
+                                                                                  'Cancelled',
+                                                                          }
+                                                                        : null,
                                                             ),
                                                     },
                                                 );

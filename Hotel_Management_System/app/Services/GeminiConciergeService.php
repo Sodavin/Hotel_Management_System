@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Log;
 
 class GeminiConciergeService
 {
+    /**
+     * @return array{reply: string, metadata: array<string, mixed>}
+     */
     public function reply(AiConversation $conversation, string $userMessage): array
     {
         $apiKey = config('services.gemini.api_key');
@@ -45,17 +48,17 @@ class GeminiConciergeService
         }
 
         $inventoryContext = $availableRooms->map(fn (Room $r) => [
-            'id'              => $r->id,
-            'room_number'     => $r->room_number,
-            'room_name'       => $r->room_name,
-            'room_type'       => $r->room_type,
-            'category'        => $r->room_category,
-            'destination'     => $r->destination,
+            'id' => $r->id,
+            'room_number' => $r->room_number,
+            'room_name' => $r->room_name,
+            'room_type' => $r->room_type,
+            'category' => $r->room_category,
+            'destination' => $r->destination,
             'price_per_night' => (float) $r->price_per_night,
-            'max_adults'      => $r->max_adults,
-            'max_children'    => $r->max_children,
-            'size_sqm'        => $r->size_sqm,
-            'amenities'       => $r->amenities_list,
+            'max_adults' => $r->max_adults,
+            'max_children' => $r->max_children,
+            'size_sqm' => $r->size_sqm,
+            'amenities' => $r->amenities_list,
         ])->values()->toJson();
 
         $systemPrompt = <<<PROMPT
@@ -93,14 +96,14 @@ PROMPT;
                 continue;
             }
             $contents[] = [
-                'role'  => $msg->sender === 'assistant' ? 'model' : 'user',
+                'role' => $msg->sender === 'assistant' ? 'model' : 'user',
                 'parts' => [['text' => $msg->message]],
             ];
         }
 
         if (empty($contents) || end($contents)['parts'][0]['text'] !== $userMessage) {
             $contents[] = [
-                'role'  => 'user',
+                'role' => 'user',
                 'parts' => [['text' => $userMessage]],
             ];
         }
@@ -148,7 +151,8 @@ PROMPT;
                 );
             }
 
-            $roomIds = collect($parsed['recommended_room_ids'] ?? [])
+            $rawIds = $parsed['recommended_room_ids'] ?? [];
+            $roomIds = collect(is_array($rawIds) ? $rawIds : [])
                 ->filter(fn ($id) => is_numeric($id))
                 ->map(fn ($id) => (int) $id)
                 ->take(3)
@@ -160,7 +164,8 @@ PROMPT;
                 ->map(fn (Room $r) => $this->formatRoom($r))
                 ->all();
 
-            $suggestedPrompts = collect($parsed['suggested_prompts'] ?? [])
+            $rawPrompts = $parsed['suggested_prompts'] ?? [];
+            $suggestedPrompts = collect(is_array($rawPrompts) ? $rawPrompts : [])
                 ->filter(fn ($p) => is_string($p) && trim($p) !== '')
                 ->take(3)
                 ->values()
@@ -187,6 +192,7 @@ PROMPT;
     /**
      * @param  array<int, int>  $roomIds
      * @param  Collection<int, Room>  $availableRooms
+     * @return array{reply: string, metadata: array<string, mixed>}
      */
     private function fallbackResponse(string $message, array $roomIds, Collection $availableRooms): array
     {
@@ -208,17 +214,20 @@ PROMPT;
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function formatRoom(Room $room): array
     {
         return [
-            'id'              => $room->id,
-            'room_number'     => $room->room_number,
-            'room_name'       => $room->room_name,
-            'room_type'       => $room->room_type,
-            'destination'     => $room->destination,
+            'id' => $room->id,
+            'room_number' => $room->room_number,
+            'room_name' => $room->room_name,
+            'room_type' => $room->room_type,
+            'destination' => $room->destination,
             'price_per_night' => (float) $room->price_per_night,
-            'size_sqm'        => $room->size_sqm,
-            'image_path'      => $room->image_path ?? ($room->images[0] ?? null),
+            'size_sqm' => $room->size_sqm,
+            'image_path' => $room->image_path ?? ($room->images[0] ?? null),
         ];
     }
 }

@@ -45,7 +45,7 @@ class HomeController extends Controller
                 'reviews_count' => (int) $room->reviews_count,
             ]);
 
-        $destinations = Room::query()
+        $destinations = DB::table('rooms')
             ->select(
                 'destination',
                 DB::raw('COUNT(*) as rooms_count'),
@@ -73,8 +73,8 @@ class HomeController extends Controller
                 'guest_name' => $review->guest_name,
                 'rating' => $review->rating,
                 'comment' => $review->comment,
-                'room_name' => $review->room?->room_name ?? 'GrandStay Suite',
-                'destination' => $review->room?->destination ?? 'Cambodia',
+                'room_name' => $review->room->room_name ?? 'GrandStay Suite',
+                'destination' => $review->room->destination ?? 'Cambodia',
             ]);
 
         return Inertia::render('home/index', [

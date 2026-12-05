@@ -1,5 +1,6 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { BackToTop } from '@/components/back-to-top';
+import { TopProgressBar } from '@/components/top-progress-bar';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
@@ -38,15 +39,14 @@ void createInertiaApp({
     withApp(app) {
         return (
             <TooltipProvider delayDuration={0}>
+                <TopProgressBar />
                 {app}
                 <BackToTop />
                 <Toaster />
             </TooltipProvider>
         );
     },
-    progress: {
-        color: '#4B5563',
-    },
+    progress: false,
 });
 // This will set light / dark mode on load...
 initializeTheme();

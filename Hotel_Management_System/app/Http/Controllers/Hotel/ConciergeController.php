@@ -25,8 +25,8 @@ class ConciergeController extends Controller
 
         return Inertia::render('concierge/index', [
             'conversationId' => $conversation->id,
-            'messages'       => $messages,
-            'quickPrompts'   => $this->quickPrompts(),
+            'messages' => $messages,
+            'quickPrompts' => $this->quickPrompts(),
         ]);
     }
 
@@ -41,11 +41,14 @@ class ConciergeController extends Controller
 
         return response()->json([
             'conversationId' => $conversation->id,
-            'messages'       => $messages,
-            'quickPrompts'   => $this->quickPrompts(),
+            'messages' => $messages,
+            'quickPrompts' => $this->quickPrompts(),
         ]);
     }
 
+    /**
+     * @return list<string>
+     */
     private function quickPrompts(): array
     {
         return [
@@ -59,14 +62,14 @@ class ConciergeController extends Controller
     public function send(Request $request, GeminiConciergeService $gemini): JsonResponse
     {
         $validated = $request->validate([
-            'message'         => ['required', 'string', 'max:1000'],
+            'message' => ['required', 'string', 'max:1000'],
             'conversation_id' => ['nullable', 'integer'],
         ]);
 
         $conversation = $this->resolveConversation($request, $validated['conversation_id'] ?? null);
 
         $userMessage = $conversation->messages()->create([
-            'sender'  => 'user',
+            'sender' => 'user',
             'message' => trim($validated['message']),
         ]);
 
@@ -79,14 +82,14 @@ class ConciergeController extends Controller
         $aiResult = $gemini->reply($conversation, $userMessage->message);
 
         $assistantMessage = $conversation->messages()->create([
-            'sender'   => 'assistant',
-            'message'  => $aiResult['reply'],
+            'sender' => 'assistant',
+            'message' => $aiResult['reply'],
             'metadata' => $aiResult['metadata'],
         ]);
 
         return response()->json([
-            'conversationId'   => $conversation->id,
-            'userMessage'      => $this->formatMessage($userMessage),
+            'conversationId' => $conversation->id,
+            'userMessage' => $this->formatMessage($userMessage),
             'assistantMessage' => $this->formatMessage($assistantMessage),
         ]);
     }
@@ -97,14 +100,14 @@ class ConciergeController extends Controller
 
         $conversation = AiConversation::create([
             'session_id' => $sessionId,
-            'user_id'    => $request->user()?->id,
+            'user_id' => $request->user()?->id,
         ]);
 
         $request->session()->put('concierge_conversation_id', $conversation->id);
 
         return response()->json([
             'conversationId' => $conversation->id,
-            'messages'       => [],
+            'messages' => [],
         ]);
     }
 
@@ -127,13 +130,14 @@ class ConciergeController extends Controller
 
             if ($existing) {
                 $request->session()->put('concierge_conversation_id', $existing->id);
+
                 return $existing;
             }
         }
 
         $conversation = AiConversation::create([
             'session_id' => $sessionId,
-            'user_id'    => $userId,
+            'user_id' => $userId,
         ]);
 
         $request->session()->put('concierge_conversation_id', $conversation->id);
@@ -141,13 +145,16 @@ class ConciergeController extends Controller
         return $conversation;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function formatMessage(AiMessage $message): array
     {
         return [
-            'id'         => $message->id,
-            'sender'     => $message->sender,
-            'message'    => $message->message,
-            'metadata'   => $message->metadata ?? [],
+            'id' => $message->id,
+            'sender' => $message->sender,
+            'message' => $message->message,
+            'metadata' => $message->metadata ?? [],
             'created_at' => $message->created_at?->format('H:i'),
         ];
     }

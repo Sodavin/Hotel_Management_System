@@ -100,7 +100,8 @@ export default function Dashboard({
                             Welcome back, {user?.name ?? 'Guest'}
                         </h1>
                         <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
-                            Manage your reservations, upcoming stays, and account preferences in one place.
+                            Manage your reservations, upcoming stays, and
+                            account preferences in one place.
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -156,7 +157,9 @@ export default function Dashboard({
                                 {upcoming.image_path && (
                                     <img
                                         src={
-                                            upcoming.image_path.startsWith('http') ||
+                                            upcoming.image_path.startsWith(
+                                                'http',
+                                            ) ||
                                             upcoming.image_path.startsWith('/')
                                                 ? upcoming.image_path
                                                 : `/storage/${upcoming.image_path}`
@@ -170,7 +173,9 @@ export default function Dashboard({
                                         <span className="text-[10.5px] font-semibold tracking-[0.18em] text-[#916B29] uppercase dark:text-[#E6C580]">
                                             Upcoming Stay
                                         </span>
-                                        <StatusBadge value={upcoming.booking_status} />
+                                        <StatusBadge
+                                            value={upcoming.booking_status}
+                                        />
                                         {upcoming.days_until >= 0 && (
                                             <span className="rounded-full bg-stone-900 px-2 py-0.5 text-[10px] font-medium text-white dark:bg-[#D4AD63] dark:text-stone-950">
                                                 {upcoming.days_until === 0
@@ -180,7 +185,8 @@ export default function Dashboard({
                                         )}
                                     </div>
                                     <h2 className="mt-1 font-serif text-xl font-semibold text-stone-900 dark:text-white">
-                                        {upcoming.room_number} — {upcoming.room_name}
+                                        {upcoming.room_number} —{' '}
+                                        {upcoming.room_name}
                                     </h2>
                                     <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-stone-600 dark:text-stone-400">
                                         <span className="inline-flex items-center gap-1">
@@ -189,7 +195,9 @@ export default function Dashboard({
                                         </span>
                                         <span>·</span>
                                         <span>
-                                            {upcoming.check_in_date} → {upcoming.check_out_date} ({upcoming.total_nights} nights)
+                                            {upcoming.check_in_date} →{' '}
+                                            {upcoming.check_out_date} (
+                                            {upcoming.total_nights} nights)
                                         </span>
                                         <span>·</span>
                                         <span className="font-mono font-semibold text-[#916B29] dark:text-[#E6C580]">
@@ -266,14 +274,19 @@ export default function Dashboard({
                                                 </span>
                                             </div>
                                             <div className="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
-                                                {b.destination} · {b.check_in_date} → {b.check_out_date} ({b.total_nights}n)
+                                                {b.destination} ·{' '}
+                                                {b.check_in_date} →{' '}
+                                                {b.check_out_date} (
+                                                {b.total_nights}n)
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <span className="font-mono text-xs font-semibold text-stone-900 dark:text-white">
                                                 ${b.total_amount.toFixed(2)}
                                             </span>
-                                            <StatusBadge value={b.booking_status} />
+                                            <StatusBadge
+                                                value={b.booking_status}
+                                            />
                                         </div>
                                     </Link>
                                 ))}

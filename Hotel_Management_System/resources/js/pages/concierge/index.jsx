@@ -171,7 +171,10 @@ export default function ConciergePage({
                                         How may we assist your stay?
                                     </h2>
                                     <p className="mt-1.5 max-w-md text-xs leading-relaxed text-stone-500 dark:text-stone-400">
-                                        Ask about available rooms &amp; suites across Cambodia, pricing, included wellness perks, or personalized recommendations.
+                                        Ask about available rooms &amp; suites
+                                        across Cambodia, pricing, included
+                                        wellness perks, or personalized
+                                        recommendations.
                                     </p>
 
                                     <div className="mt-6 grid w-full max-w-xl grid-cols-1 gap-2 sm:grid-cols-2">
@@ -179,7 +182,9 @@ export default function ConciergePage({
                                             <button
                                                 key={prompt}
                                                 type="button"
-                                                onClick={() => sendMessage(prompt)}
+                                                onClick={() =>
+                                                    sendMessage(prompt)
+                                                }
                                                 className="rounded-xl border border-stone-200 bg-[#FAF8F5] px-3.5 py-2.5 text-left text-xs font-medium text-stone-700 transition hover:border-[#B5893D] hover:text-[#916B29] dark:border-stone-800 dark:bg-[#12100E] dark:text-stone-300 dark:hover:border-[#D4AD63] dark:hover:text-[#E6C580]"
                                             >
                                                 {prompt}
@@ -191,7 +196,8 @@ export default function ConciergePage({
                                 messages.map((msg) => {
                                     const isUser = msg.sender === 'user';
                                     const rooms = msg.metadata?.rooms ?? [];
-                                    const suggested = msg.metadata?.suggested_prompts ?? [];
+                                    const suggested =
+                                        msg.metadata?.suggested_prompts ?? [];
 
                                     return (
                                         <div
@@ -221,17 +227,26 @@ export default function ConciergePage({
                                                 {rooms.length > 0 && (
                                                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                                                         {rooms.map((room) => {
-                                                            const imgSrc = resolveImage(room.image_path);
+                                                            const imgSrc =
+                                                                resolveImage(
+                                                                    room.image_path,
+                                                                );
                                                             return (
                                                                 <Link
-                                                                    key={room.id}
+                                                                    key={
+                                                                        room.id
+                                                                    }
                                                                     href={`/suites/${room.id}`}
                                                                     className="group flex overflow-hidden rounded-xl border border-stone-200 bg-white transition hover:border-[#B5893D] hover:shadow-sm dark:border-stone-800 dark:bg-[#191714] dark:hover:border-[#D4AD63]"
                                                                 >
                                                                     {imgSrc && (
                                                                         <img
-                                                                            src={imgSrc}
-                                                                            alt={room.room_name}
+                                                                            src={
+                                                                                imgSrc
+                                                                            }
+                                                                            alt={
+                                                                                room.room_name
+                                                                            }
                                                                             className="h-24 w-24 shrink-0 object-cover"
                                                                         />
                                                                     )}
@@ -239,22 +254,32 @@ export default function ConciergePage({
                                                                         <div>
                                                                             <div className="flex items-center justify-between gap-1">
                                                                                 <span className="font-mono text-[10px] font-semibold text-[#916B29] dark:text-[#E6C580]">
-                                                                                    #{room.room_number}
+                                                                                    #
+                                                                                    {
+                                                                                        room.room_number
+                                                                                    }
                                                                                 </span>
                                                                                 <ArrowUpRight className="h-3.5 w-3.5 text-stone-400 transition group-hover:text-[#B5893D]" />
                                                                             </div>
                                                                             <div className="truncate text-xs font-semibold text-stone-900 dark:text-white">
-                                                                                {room.room_name}
+                                                                                {
+                                                                                    room.room_name
+                                                                                }
                                                                             </div>
                                                                             <div className="mt-0.5 flex items-center gap-1 text-[10.5px] text-stone-500">
                                                                                 <MapPin className="h-2.5 w-2.5" />
                                                                                 <span className="truncate">
-                                                                                    {room.destination}
+                                                                                    {
+                                                                                        room.destination
+                                                                                    }
                                                                                 </span>
                                                                             </div>
                                                                         </div>
                                                                         <div className="mt-1 font-mono text-xs font-semibold text-stone-900 dark:text-white">
-                                                                            ${room.price_per_night.toFixed(0)}
+                                                                            $
+                                                                            {room.price_per_night.toFixed(
+                                                                                0,
+                                                                            )}
                                                                             <span className="font-sans text-[10px] font-normal text-stone-400">
                                                                                 /night
                                                                             </span>
@@ -269,17 +294,25 @@ export default function ConciergePage({
                                                 {/* Suggested Follow-up Chips */}
                                                 {suggested.length > 0 && (
                                                     <div className="flex flex-wrap gap-1.5">
-                                                        {suggested.map((chip) => (
-                                                            <button
-                                                                key={chip}
-                                                                type="button"
-                                                                disabled={sending}
-                                                                onClick={() => sendMessage(chip)}
-                                                                className="rounded-full border border-[#B5893D]/35 bg-[#B5893D]/8 px-3 py-1 text-[11px] font-medium text-[#916B29] transition hover:bg-[#B5893D]/15 disabled:opacity-50 dark:border-[#D4AD63]/35 dark:text-[#E6C580]"
-                                                            >
-                                                                {chip}
-                                                            </button>
-                                                        ))}
+                                                        {suggested.map(
+                                                            (chip) => (
+                                                                <button
+                                                                    key={chip}
+                                                                    type="button"
+                                                                    disabled={
+                                                                        sending
+                                                                    }
+                                                                    onClick={() =>
+                                                                        sendMessage(
+                                                                            chip,
+                                                                        )
+                                                                    }
+                                                                    className="rounded-full border border-[#B5893D]/35 bg-[#B5893D]/8 px-3 py-1 text-[11px] font-medium text-[#916B29] transition hover:bg-[#B5893D]/15 disabled:opacity-50 dark:border-[#D4AD63]/35 dark:text-[#E6C580]"
+                                                                >
+                                                                    {chip}
+                                                                </button>
+                                                            ),
+                                                        )}
                                                     </div>
                                                 )}
                                             </div>
@@ -301,7 +334,9 @@ export default function ConciergePage({
                                     </div>
                                     <div className="inline-flex items-center gap-2 rounded-2xl border border-stone-200/80 bg-[#FAF8F5] px-4 py-2.5 text-xs text-stone-500 dark:border-stone-800 dark:bg-[#12100E] dark:text-stone-400">
                                         <Loader2 className="h-3.5 w-3.5 animate-spin text-[#B5893D]" />
-                                        <span>Checking live availability...</span>
+                                        <span>
+                                            Checking live availability...
+                                        </span>
                                     </div>
                                 </div>
                             )}

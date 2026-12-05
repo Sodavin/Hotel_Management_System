@@ -21,10 +21,10 @@ export function Dropdown({
     onChange,
     options,
     placeholder = 'Select…',
-    label,
-    icon,
+    label = undefined,
+    icon = undefined,
     variant = 'default',
-    className,
+    className = undefined,
     disabled = false,
 }) {
     const id = useId();
@@ -32,6 +32,7 @@ export function Dropdown({
     const [highlightedIndex, setHighlightedIndex] = useState(-1);
     const [coords, setCoords] = useState({
         top: 0,
+        bottom: undefined,
         left: 0,
         width: 180,
         direction: 'below',

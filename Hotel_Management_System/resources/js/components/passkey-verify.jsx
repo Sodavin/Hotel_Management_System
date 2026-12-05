@@ -6,10 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
 export default function PasskeyVerify({
-    routes,
-    label,
-    loadingLabel,
-    separator,
+    routes = undefined,
+    label = undefined,
+    loadingLabel = undefined,
+    separator = undefined,
 } = {}) {
     const { verify, isLoading, error, isSupported } = usePasskeyVerify({
         ...(routes && {

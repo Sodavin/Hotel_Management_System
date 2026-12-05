@@ -86,7 +86,7 @@ function MonthGrid({
 }) {
     const firstDay = startOfMonth(year, month).getDay();
     const totalDays = daysInMonth(year, month);
-    const today = new Date();
+    const [today] = useState(() => new Date());
     const cells = [
         ...Array(firstDay).fill(null),
         ...Array.from(
@@ -185,21 +185,27 @@ function MonthGrid({
 }
 export function Calendar({
     mode = 'single',
-    value,
-    onChange,
-    rangeStart,
-    rangeEnd,
-    onRangeChange,
-    minDate,
-    maxDate,
-    nights,
-    className,
+    value = undefined,
+    onChange = undefined,
+    rangeStart = undefined,
+    rangeEnd = undefined,
+    onRangeChange = undefined,
+    minDate = undefined,
+    maxDate = undefined,
+    nights = undefined,
+    className = undefined,
 }) {
-    const today = new Date();
-    const initialFocus =
-        parseLocalDate(value) ?? parseLocalDate(rangeStart) ?? today;
-    const [viewYear, setViewYear] = useState(initialFocus.getFullYear());
-    const [viewMonth, setViewMonth] = useState(initialFocus.getMonth());
+    const [today] = useState(() => new Date());
+    const [view, setView] = useState(() => {
+        const initialFocus =
+            parseLocalDate(value) ?? parseLocalDate(rangeStart) ?? new Date();
+        return {
+            year: initialFocus.getFullYear(),
+            month: initialFocus.getMonth(),
+        };
+    });
+    const viewYear = view.year;
+    const viewMonth = view.month;
     const [slideClass, setSlideClass] = useState('');
     const [hovered, setHovered] = useState(null);
     const [localRangeStart, setLocalRangeStart] = useState(null);
@@ -217,23 +223,16 @@ export function Calendar({
                 : 'animate-[calendar-slide-right_0.22s_ease_both]',
         );
         setTimeout(() => setSlideClass(''), 250);
-        if (direction === 'next') {
-            setViewMonth((m) => {
-                if (m === 11) {
-                    setViewYear((y) => y + 1);
-                    return 0;
-                }
-                return m + 1;
-            });
-        } else {
-            setViewMonth((m) => {
-                if (m === 0) {
-                    setViewYear((y) => y - 1);
-                    return 11;
-                }
-                return m - 1;
-            });
-        }
+        setView((prev) => {
+            if (direction === 'next') {
+                return prev.month === 11
+                    ? { year: prev.year + 1, month: 0 }
+                    : { year: prev.year, month: prev.month + 1 };
+            }
+            return prev.month === 0
+                ? { year: prev.year - 1, month: 11 }
+                : { year: prev.year, month: prev.month - 1 };
+        });
     }, []);
     const handleDayClick = useCallback(
         (day) => {
@@ -269,8 +268,10 @@ export function Calendar({
         [mode, pickingEnd],
     );
     const goToToday = () => {
-        setViewYear(today.getFullYear());
-        setViewMonth(today.getMonth());
+        setView({
+            year: today.getFullYear(),
+            month: today.getMonth(),
+        });
     };
     return (
         <div
@@ -342,22 +343,23 @@ export function Calendar({
     );
 }
 export function DatePickerInput({
-    value,
-    onChange,
-    minDate,
-    highlightStart,
-    highlightEnd,
-    nights,
-    label,
-    badge,
-    icon,
+    value = undefined,
+    onChange = undefined,
+    minDate = undefined,
+    highlightStart = undefined,
+    highlightEnd = undefined,
+    nights = undefined,
+    label = undefined,
+    badge = undefined,
+    icon = undefined,
     variant = 'default',
     placeholder = 'Pick a date',
-    className,
+    className = undefined,
 }) {
     const [open, setOpen] = useState(false);
     const [coords, setCoords] = useState({
         top: 0,
+        bottom: undefined,
         left: 0,
         direction: 'below',
     });

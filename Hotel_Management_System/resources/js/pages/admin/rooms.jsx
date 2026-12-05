@@ -594,7 +594,7 @@ export default function AdminRooms({
             onError: (errs) => {
                 clearErrors();
                 Object.entries(errs).forEach(([field, message]) => {
-                    setError(field, message);
+                    setError(/** @type {any} */ (field), message);
                 });
             },
         });
@@ -1542,10 +1542,10 @@ export default function AdminRooms({
                                             src={data.image_path}
                                             alt="preview"
                                             className="h-9 w-14 shrink-0 rounded-md object-cover"
-                                            onError={(e) =>
-                                                (e.target.style.display =
-                                                    'none')
-                                            }
+                                            onError={(e) => {
+                                                e.currentTarget.style.display =
+                                                    'none';
+                                            }}
                                         />
                                     )}
                                 </div>

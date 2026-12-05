@@ -100,7 +100,7 @@ export default function AdminCalendar({
         moved: false,
     });
 
-    const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
+    const [todayStr] = useState(() => new Date().toISOString().slice(0, 10));
 
     useEffect(() => {
         if (!calendarOpen) return;

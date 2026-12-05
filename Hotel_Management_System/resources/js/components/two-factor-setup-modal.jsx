@@ -173,7 +173,8 @@ function TwoFactorVerificationStep({ onClose, onBack }) {
                             </InputOTP>
                             <InputError
                                 message={
-                                    errors?.confirmTwoFactorAuthentication?.code
+                                    /** @type {any} */ (errors)
+                                        ?.confirmTwoFactorAuthentication?.code
                                 }
                             />
                         </div>

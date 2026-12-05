@@ -8,7 +8,7 @@ import {
 } from '@/components/hotel/calendar';
 import { Dropdown } from '@/components/hotel/dropdown';
 export function HeroSearchBar({ destinations, onSearch }) {
-    const today = formatLocalDate(new Date());
+    const [today] = useState(() => formatLocalDate(new Date()));
     const tomorrow = addDaysToDateString(today, 1);
     const [selectedDestination, setSelectedDestination] = useState('All');
     const [checkIn, setCheckIn] = useState(today);

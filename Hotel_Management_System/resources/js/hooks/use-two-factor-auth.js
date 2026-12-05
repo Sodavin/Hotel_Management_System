@@ -25,7 +25,7 @@ export const useTwoFactorAuth = () => {
     }, []);
     const fetchQrCode = useCallback(async () => {
         try {
-            const { svg } = await submit(qrCode());
+            const { svg } = /** @type {any} */ (await submit(qrCode()));
             setQrCodeSvg(svg);
         } catch {
             setErrors((prev) => [...prev, 'Failed to fetch QR code']);
@@ -34,7 +34,9 @@ export const useTwoFactorAuth = () => {
     }, [submit]);
     const fetchSetupKey = useCallback(async () => {
         try {
-            const { secretKey: key } = await submit(secretKey());
+            const { secretKey: key } = /** @type {any} */ (
+                await submit(secretKey())
+            );
             setManualSetupKey(key);
         } catch {
             setErrors((prev) => [...prev, 'Failed to fetch a setup key']);
@@ -44,7 +46,7 @@ export const useTwoFactorAuth = () => {
     const fetchRecoveryCodes = useCallback(async () => {
         try {
             setErrors([]);
-            const codes = await submit(recoveryCodes());
+            const codes = /** @type {any} */ (await submit(recoveryCodes()));
             setRecoveryCodesList(codes);
         } catch {
             setErrors((prev) => [...prev, 'Failed to fetch recovery codes']);

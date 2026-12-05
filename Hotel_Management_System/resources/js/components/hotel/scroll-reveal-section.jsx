@@ -5,10 +5,10 @@ import { cn } from '@/lib/utils';
  * (scrolling down or back up), showing its skeleton while off-screen or loading.
  */
 export function ScrollRevealSection({
-    id,
-    className,
+    id = undefined,
+    className = undefined,
     children,
-    skeleton,
+    skeleton = null,
     loadDelayMs = 210,
     minHeightClass = 'min-h-[200px]',
 }) {

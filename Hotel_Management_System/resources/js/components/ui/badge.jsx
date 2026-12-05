@@ -15,7 +15,7 @@ const badgeVariants = cva("inline-flex items-center justify-center rounded-md bo
         variant: "default",
     },
 });
-function Badge({ className, variant, asChild = false, ...props }) {
+function Badge({ className = undefined, variant = undefined, asChild = false, ...props }) {
     const Comp = asChild ? Slot : "span";
     return (<Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props}/>);
 }

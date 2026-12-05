@@ -10,7 +10,7 @@ import {
     Sparkles,
     Star,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HeroSearchBar } from '@/components/hotel/hero-search-bar';
 import { RoomPreviewCard } from '@/components/hotel/room-preview-card';
 import { ScrollRevealSection } from '@/components/hotel/scroll-reveal-section';
@@ -35,15 +35,22 @@ export default function Home({ featuredRooms, destinations, reviews, stats }) {
     const [heroLoaded, setHeroLoaded] = useState(false);
     const [destLoaded, setDestLoaded] = useState({});
     const [roomsLoading, setRoomsLoading] = useState(false);
+    const cityTimerRef = useRef(null);
     const visibleRooms =
         activeCity === 'All'
             ? featuredRooms
             : featuredRooms.filter((r) => r.destination === activeCity);
     useEffect(() => {
+        return () => {
+            if (cityTimerRef.current) clearTimeout(cityTimerRef.current);
+        };
+    }, []);
+    const selectCity = (city) => {
+        setActiveCity(city);
         setRoomsLoading(true);
-        const t = setTimeout(() => setRoomsLoading(false), 300);
-        return () => clearTimeout(t);
-    }, [activeCity]);
+        if (cityTimerRef.current) clearTimeout(cityTimerRef.current);
+        cityTimerRef.current = setTimeout(() => setRoomsLoading(false), 300);
+    };
     const handleDestLoaded = (name) =>
         setDestLoaded((prev) => ({ ...prev, [name]: true }));
     return (
@@ -88,7 +95,7 @@ export default function Home({ featuredRooms, destinations, reviews, stats }) {
                     <div className="animate-fade-in-up stagger-4 mt-16 sm:mt-20">
                         <HeroSearchBar
                             destinations={destinations}
-                            onSearch={(city) => setActiveCity(city)}
+                            onSearch={(city) => selectCity(city)}
                         />
                     </div>
                 </div>
@@ -174,7 +181,7 @@ export default function Home({ featuredRooms, destinations, reviews, stats }) {
                         <div className="flex flex-wrap gap-2">
                             <button
                                 type="button"
-                                onClick={() => setActiveCity('All')}
+                                onClick={() => selectCity('All')}
                                 className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
                                     activeCity === 'All'
                                         ? 'bg-stone-900 text-white dark:bg-[#D4AD63] dark:text-stone-950'
@@ -187,7 +194,7 @@ export default function Home({ featuredRooms, destinations, reviews, stats }) {
                                 <button
                                     key={dest.name}
                                     type="button"
-                                    onClick={() => setActiveCity(dest.name)}
+                                    onClick={() => selectCity(dest.name)}
                                     className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
                                         activeCity === dest.name
                                             ? 'bg-stone-900 text-white dark:bg-[#D4AD63] dark:text-stone-950'
@@ -279,7 +286,7 @@ export default function Home({ featuredRooms, destinations, reviews, stats }) {
                                     key={dest.name}
                                     type="button"
                                     onClick={() => {
-                                        setActiveCity(dest.name);
+                                        selectCity(dest.name);
                                         document
                                             .getElementById('suites')
                                             ?.scrollIntoView({

@@ -57,10 +57,12 @@ export function MyBookingsDrawer({ open, onOpenChange }) {
     }, []);
 
     useEffect(() => {
-        if (open) {
+        if (!open) return;
+        const timer = setTimeout(() => {
             setSelected(null);
             fetchBookings();
-        }
+        }, 0);
+        return () => clearTimeout(timer);
     }, [open, fetchBookings]);
 
     const handleCancel = (bookingId) => {

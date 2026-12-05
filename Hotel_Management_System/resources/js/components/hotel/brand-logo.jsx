@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { home } from '@/routes';
 import { cn } from '@/lib/utils';
-export function BrandLogo({ variant = 'auto', className }) {
+export function BrandLogo({ variant = 'auto', className = undefined }) {
     const isLight = variant === 'light';
     return (
         <Link

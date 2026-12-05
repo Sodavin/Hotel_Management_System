@@ -7,6 +7,7 @@ import {
     ShieldCheck,
     Sparkles,
 } from 'lucide-react';
+import { useState } from 'react';
 import { BrandLogo } from '@/components/hotel/brand-logo';
 import { login, register } from '@/routes';
 const DESTINATIONS = [
@@ -18,6 +19,7 @@ const DESTINATIONS = [
     'Battambang',
 ];
 export function HotelFooter() {
+    const [currentYear] = useState(() => new Date().getFullYear());
     return (
         <footer className="border-t border-stone-200/70 bg-[#151311] text-stone-300 dark:border-stone-800/80">
             <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
@@ -148,8 +150,8 @@ export function HotelFooter() {
                 {/* Bottom Bar */}
                 <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-stone-800/80 pt-6 text-xs text-stone-500 sm:flex-row">
                     <p>
-                        &copy; {new Date().getFullYear()} GrandStay Hotels &amp;
-                        Resorts. All rights reserved.
+                        &copy; {currentYear} GrandStay Hotels &amp; Resorts. All
+                        rights reserved.
                     </p>
                     <div className="flex items-center gap-6">
                         <span>USD ($) Pricing</span>

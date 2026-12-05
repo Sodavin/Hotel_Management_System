@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 /* ─────────────────────────────────────────────────────────────
    Base shimmer block
 ───────────────────────────────────────────────────────────── */
-function Shimmer({ className }) {
+function Shimmer({ className = undefined }) {
     return (
         <div
             aria-hidden="true"
@@ -13,7 +13,7 @@ function Shimmer({ className }) {
 /* ─────────────────────────────────────────────────────────────
    Room preview card skeleton
 ───────────────────────────────────────────────────────────── */
-export function RoomCardSkeleton({ className }) {
+export function RoomCardSkeleton({ className = undefined }) {
     return (
         <div
             className={cn(
@@ -106,7 +106,7 @@ export function StatsStripSkeleton() {
 /* ─────────────────────────────────────────────────────────────
    Destination card skeleton
 ───────────────────────────────────────────────────────────── */
-export function DestinationCardSkeleton({ className }) {
+export function DestinationCardSkeleton({ className = undefined }) {
     return (
         <div
             className={cn(
@@ -129,7 +129,7 @@ export function DestinationCardSkeleton({ className }) {
 /* ─────────────────────────────────────────────────────────────
    Review card skeleton
 ───────────────────────────────────────────────────────────── */
-export function ReviewCardSkeleton({ className }) {
+export function ReviewCardSkeleton({ className = undefined }) {
     return (
         <div
             className={cn(

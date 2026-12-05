@@ -112,7 +112,7 @@ export function ViewDetailSuite({
     const [barHeight, setBarHeight] = useState(0);
     const barRef = useRef(null);
 
-    const todayStr = formatLocalDate(new Date());
+    const [todayStr] = useState(() => formatLocalDate(new Date()));
     const [checkIn, setCheckIn] = useState(todayStr);
     const [checkOut, setCheckOut] = useState(addDaysToDateString(todayStr, 2));
     const [adults, setAdults] = useState(

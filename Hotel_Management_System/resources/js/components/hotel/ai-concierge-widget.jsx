@@ -103,11 +103,13 @@ export function AiConciergeWidget() {
     }, [loaded, loadingHistory]);
 
     useEffect(() => {
-        if (open) {
-            loadHistory();
-            const timer = setTimeout(() => inputRef.current?.focus(), 120);
-            return () => clearTimeout(timer);
-        }
+        if (!open) return;
+        const loadTimer = setTimeout(() => loadHistory(), 0);
+        const focusTimer = setTimeout(() => inputRef.current?.focus(), 120);
+        return () => {
+            clearTimeout(loadTimer);
+            clearTimeout(focusTimer);
+        };
     }, [open, loadHistory]);
 
     useEffect(() => {

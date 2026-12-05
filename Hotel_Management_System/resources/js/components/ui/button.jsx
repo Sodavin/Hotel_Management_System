@@ -24,7 +24,7 @@ const buttonVariants = cva("inline-flex items-center justify-center gap-2 whites
         size: "default",
     },
 });
-function Button({ className, variant, size, asChild = false, ...props }) {
+function Button({ className = undefined, variant = undefined, size = undefined, asChild = false, ...props }) {
     const Comp = asChild ? Slot : "button";
     return (<Comp data-slot="button" className={cn(buttonVariants({ variant, size, className }))} {...props}/>);
 }

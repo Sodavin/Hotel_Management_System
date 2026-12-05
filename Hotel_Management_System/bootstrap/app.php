@@ -34,6 +34,27 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        $exceptions->report(function (Throwable $e): ?bool {
+            $isVercel = ($_ENV['VERCEL'] ?? $_SERVER['VERCEL'] ?? getenv('VERCEL')) !== false
+                && ($_ENV['VERCEL'] ?? $_SERVER['VERCEL'] ?? getenv('VERCEL')) !== '';
+
+            if ($isVercel) {
+                $prev = $e->getPrevious();
+                error_log(sprintf(
+                    '[VercelException] %s: %s (%s:%d)%s',
+                    $e::class,
+                    $e->getMessage(),
+                    $e->getFile(),
+                    $e->getLine(),
+                    $prev ? ' | Prev: '.$prev::class.': '.$prev->getMessage() : ''
+                ));
+
+                return false;
+            }
+
+            return null;
+        });
     })->create();
 
 // Vercel serverless functions have a read-only filesystem except /tmp.

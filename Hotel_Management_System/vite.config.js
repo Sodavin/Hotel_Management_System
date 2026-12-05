@@ -27,9 +27,13 @@ export default defineConfig({
         inertia(),
         react({ compiler: true }),
         tailwindcss(),
-        wayfinder({
-            formVariants: true,
-        }),
+        ...(process.env.VERCEL
+            ? []
+            : [
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ]),
     ]),
     server: {
         watch: {
@@ -68,7 +72,12 @@ export default defineConfig({
         ignorePatterns: [
             '.github/**',
             'composer.json',
+            'neon.ts',
+            'skills-lock.json',
+            'resources/js/actions/**',
             'resources/js/components/ui/*',
+            'resources/js/routes/**',
+            'resources/js/wayfinder/**',
             'resources/views/mail/*',
         ],
         sortTailwindcss: {

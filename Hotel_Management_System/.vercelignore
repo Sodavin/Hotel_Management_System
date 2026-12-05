@@ -1,0 +1,16 @@
+/.agents
+/.git
+/.github
+/.neon
+/.phpunit.cache
+/.phpunit.result.cache
+/.vercel
+/database/database.sqlite
+/node_modules
+/public/hot
+/storage
+/tests
+/vendor
+.env
+.env.*
+!.env.example

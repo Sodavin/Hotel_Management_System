@@ -8,6 +8,7 @@ use App\Models\Review;
 use App\Models\Room;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class GrandStayHotelSeeder extends Seeder
@@ -490,6 +491,12 @@ class GrandStayHotelSeeder extends Seeder
 
         foreach ($reviews as $rev) {
             Review::create($rev);
+        }
+
+        if (DB::getDriverName() === 'pgsql') {
+            foreach (['users', 'rooms', 'bookings', 'payments', 'reviews'] as $table) {
+                DB::statement("SELECT setval(pg_get_serial_sequence('{$table}', 'id'), COALESCE((SELECT MAX(id) FROM {$table}), 1), true)");
+            }
         }
     }
 }

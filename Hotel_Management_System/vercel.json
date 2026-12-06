@@ -22,7 +22,7 @@
             "handle": "filesystem"
         },
         {
-            "src": "/(.*)",
+            "src": "^/(?!_vercel/)(.*)$",
             "dest": "/api/index.php"
         }
     ],

@@ -1,4 +1,5 @@
 import { createInertiaApp } from '@inertiajs/react';
+import { Analytics } from '@vercel/analytics/react';
 import { BackToTop } from '@/components/back-to-top';
 import { TopProgressBar } from '@/components/top-progress-bar';
 import { Toaster } from '@/components/ui/sonner';
@@ -43,6 +44,7 @@ void createInertiaApp({
                 {app}
                 <BackToTop />
                 <Toaster />
+                <Analytics />
             </TooltipProvider>
         );
     },

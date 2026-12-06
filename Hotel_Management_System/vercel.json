@@ -2,6 +2,7 @@
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "version": 2,
     "framework": null,
+    "regions": ["sin1"],
     "buildCommand": "npm run build",
     "outputDirectory": "public",
     "functions": {
@@ -37,7 +38,7 @@
         "APP_SERVICES_CACHE": "/tmp/storage/framework/services.php",
         "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
         "DB_CONNECTION": "pgsql",
-        "SESSION_DRIVER": "database",
+        "SESSION_DRIVER": "cookie",
         "CACHE_STORE": "database",
         "QUEUE_CONNECTION": "sync",
         "FILESYSTEM_DISK": "local"

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::detail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
 export const detail = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ detail.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::detail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
 detail.url = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ detail.url = (args: { room: number | { id: number } } | [room: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::detail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
 detail.get = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -58,7 +58,7 @@ detail.get = (args: { room: number | { id: number } } | [room: number | { id: nu
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::detail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
 detail.head = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -68,7 +68,7 @@ detail.head = (args: { room: number | { id: number } } | [room: number | { id: n
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::detail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
     const detailForm = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -78,7 +78,7 @@ detail.head = (args: { room: number | { id: number } } | [room: number | { id: n
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::detail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
         detailForm.get = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -87,7 +87,7 @@ detail.head = (args: { room: number | { id: number } } | [room: number | { id: n
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::detail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
         detailForm.head = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

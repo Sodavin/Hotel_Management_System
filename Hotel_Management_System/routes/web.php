@@ -40,6 +40,7 @@ Route::controller(HotelPageController::class)->group(function () {
     Route::get('/reviews', 'reviews')->name('hotel.reviews');
     Route::get('/about', 'about')->name('hotel.about');
     Route::get('/contact', 'contact')->name('hotel.contact');
+    Route::post('/contact', 'storeContact')->middleware('throttle:10,1')->name('hotel.contact.store');
 });
 
 Route::get('/concierge', [ConciergeController::class, 'index'])->name('hotel.concierge');

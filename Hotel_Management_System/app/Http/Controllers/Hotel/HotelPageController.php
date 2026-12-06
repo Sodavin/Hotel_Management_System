@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\Hotel;
 
 use App\Http\Controllers\Controller;
+use App\Models\ContactInquiry;
 use App\Models\Review;
 use App\Models\Room;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -221,9 +225,49 @@ class HotelPageController extends Controller
         ]);
     }
 
-    public function contact(): Response
+    public function contact(Request $request): Response
     {
-        return Inertia::render('contact/index');
+        return Inertia::render('contact/index', [
+            'submittedInquiry' => $request->session()->get('contact_inquiry'),
+        ]);
+    }
+
+    public function storeContact(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:120'],
+            'phone' => ['nullable', 'string', 'max:40'],
+            'destination' => ['required', 'string', 'max:80'],
+            'topic' => ['required', 'string', 'max:100'],
+            'dates' => ['nullable', 'string', 'max:120'],
+            'message' => ['required', 'string', 'max:2000'],
+        ]);
+
+        $reference = 'GS-INQ-'.Str::upper(Str::random(6));
+
+        $inquiry = ContactInquiry::create([
+            'reference' => $reference,
+            'user_id' => $request->user()?->id,
+            'name' => trim($validated['name']),
+            'email' => trim($validated['email']),
+            'phone' => isset($validated['phone']) ? trim($validated['phone']) : null,
+            'destination' => trim($validated['destination']),
+            'topic' => trim($validated['topic']),
+            'dates' => isset($validated['dates']) ? trim($validated['dates']) : null,
+            'message' => trim($validated['message']),
+            'status' => 'New',
+        ]);
+
+        return back()
+            ->with('success', 'Your inquiry has been received by our hospitality desk.')
+            ->with('contact_inquiry', [
+                'reference' => $inquiry->reference,
+                'name' => $inquiry->name,
+                'email' => $inquiry->email,
+                'destination' => $inquiry->destination,
+                'topic' => $inquiry->topic,
+            ]);
     }
 
     public function concierge(): Response

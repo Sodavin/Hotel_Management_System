@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suites
- * @see app/Http/Controllers/Hotel/HotelPageController.php:15
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:19
  * @route '/suites'
  */
 export const suites = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ suites.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suites
- * @see app/Http/Controllers/Hotel/HotelPageController.php:15
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:19
  * @route '/suites'
  */
 suites.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ suites.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suites
- * @see app/Http/Controllers/Hotel/HotelPageController.php:15
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:19
  * @route '/suites'
  */
 suites.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ suites.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suites
- * @see app/Http/Controllers/Hotel/HotelPageController.php:15
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:19
  * @route '/suites'
  */
 suites.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ suites.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suites
- * @see app/Http/Controllers/Hotel/HotelPageController.php:15
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:19
  * @route '/suites'
  */
     const suitesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ suites.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suites
- * @see app/Http/Controllers/Hotel/HotelPageController.php:15
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:19
  * @route '/suites'
  */
         suitesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ suites.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suites
- * @see app/Http/Controllers/Hotel/HotelPageController.php:15
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:19
  * @route '/suites'
  */
         suitesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ suites.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     suites.form = suitesForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suiteDetail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
 export const suiteDetail = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ suiteDetail.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suiteDetail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
 suiteDetail.url = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ suiteDetail.url = (args: { room: number | { id: number } } | [room: number | { i
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suiteDetail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
 suiteDetail.get = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -136,7 +136,7 @@ suiteDetail.get = (args: { room: number | { id: number } } | [room: number | { i
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suiteDetail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
 suiteDetail.head = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -146,7 +146,7 @@ suiteDetail.head = (args: { room: number | { id: number } } | [room: number | { 
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suiteDetail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
     const suiteDetailForm = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -156,7 +156,7 @@ suiteDetail.head = (args: { room: number | { id: number } } | [room: number | { 
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suiteDetail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
         suiteDetailForm.get = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -165,7 +165,7 @@ suiteDetail.head = (args: { room: number | { id: number } } | [room: number | { 
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::suiteDetail
- * @see app/Http/Controllers/Hotel/HotelPageController.php:35
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:39
  * @route '/suites/{room}'
  */
         suiteDetailForm.head = (args: { room: number | { id: number } } | [room: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -181,7 +181,7 @@ suiteDetail.head = (args: { room: number | { id: number } } | [room: number | { 
     suiteDetail.form = suiteDetailForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::mekongViewPool
- * @see app/Http/Controllers/Hotel/HotelPageController.php:84
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:88
  * @route '/facilities/mekong-view-pool'
  */
 export const mekongViewPool = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -196,7 +196,7 @@ mekongViewPool.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::mekongViewPool
- * @see app/Http/Controllers/Hotel/HotelPageController.php:84
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:88
  * @route '/facilities/mekong-view-pool'
  */
 mekongViewPool.url = (options?: RouteQueryOptions) => {
@@ -205,7 +205,7 @@ mekongViewPool.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::mekongViewPool
- * @see app/Http/Controllers/Hotel/HotelPageController.php:84
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:88
  * @route '/facilities/mekong-view-pool'
  */
 mekongViewPool.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -214,7 +214,7 @@ mekongViewPool.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::mekongViewPool
- * @see app/Http/Controllers/Hotel/HotelPageController.php:84
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:88
  * @route '/facilities/mekong-view-pool'
  */
 mekongViewPool.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -224,7 +224,7 @@ mekongViewPool.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::mekongViewPool
- * @see app/Http/Controllers/Hotel/HotelPageController.php:84
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:88
  * @route '/facilities/mekong-view-pool'
  */
     const mekongViewPoolForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -234,7 +234,7 @@ mekongViewPool.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::mekongViewPool
- * @see app/Http/Controllers/Hotel/HotelPageController.php:84
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:88
  * @route '/facilities/mekong-view-pool'
  */
         mekongViewPoolForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -243,7 +243,7 @@ mekongViewPool.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::mekongViewPool
- * @see app/Http/Controllers/Hotel/HotelPageController.php:84
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:88
  * @route '/facilities/mekong-view-pool'
  */
         mekongViewPoolForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -259,7 +259,7 @@ mekongViewPool.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
     mekongViewPool.form = mekongViewPoolForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::gym
- * @see app/Http/Controllers/Hotel/HotelPageController.php:89
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:93
  * @route '/facilities/gym'
  */
 export const gym = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -274,7 +274,7 @@ gym.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::gym
- * @see app/Http/Controllers/Hotel/HotelPageController.php:89
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:93
  * @route '/facilities/gym'
  */
 gym.url = (options?: RouteQueryOptions) => {
@@ -283,7 +283,7 @@ gym.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::gym
- * @see app/Http/Controllers/Hotel/HotelPageController.php:89
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:93
  * @route '/facilities/gym'
  */
 gym.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -292,7 +292,7 @@ gym.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::gym
- * @see app/Http/Controllers/Hotel/HotelPageController.php:89
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:93
  * @route '/facilities/gym'
  */
 gym.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -302,7 +302,7 @@ gym.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::gym
- * @see app/Http/Controllers/Hotel/HotelPageController.php:89
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:93
  * @route '/facilities/gym'
  */
     const gymForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -312,7 +312,7 @@ gym.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::gym
- * @see app/Http/Controllers/Hotel/HotelPageController.php:89
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:93
  * @route '/facilities/gym'
  */
         gymForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -321,7 +321,7 @@ gym.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::gym
- * @see app/Http/Controllers/Hotel/HotelPageController.php:89
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:93
  * @route '/facilities/gym'
  */
         gymForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -337,7 +337,7 @@ gym.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     gym.form = gymForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::steamAndSauna
- * @see app/Http/Controllers/Hotel/HotelPageController.php:94
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:98
  * @route '/facilities/steam-and-sauna'
  */
 export const steamAndSauna = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -352,7 +352,7 @@ steamAndSauna.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::steamAndSauna
- * @see app/Http/Controllers/Hotel/HotelPageController.php:94
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:98
  * @route '/facilities/steam-and-sauna'
  */
 steamAndSauna.url = (options?: RouteQueryOptions) => {
@@ -361,7 +361,7 @@ steamAndSauna.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::steamAndSauna
- * @see app/Http/Controllers/Hotel/HotelPageController.php:94
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:98
  * @route '/facilities/steam-and-sauna'
  */
 steamAndSauna.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -370,7 +370,7 @@ steamAndSauna.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::steamAndSauna
- * @see app/Http/Controllers/Hotel/HotelPageController.php:94
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:98
  * @route '/facilities/steam-and-sauna'
  */
 steamAndSauna.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -380,7 +380,7 @@ steamAndSauna.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::steamAndSauna
- * @see app/Http/Controllers/Hotel/HotelPageController.php:94
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:98
  * @route '/facilities/steam-and-sauna'
  */
     const steamAndSaunaForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -390,7 +390,7 @@ steamAndSauna.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::steamAndSauna
- * @see app/Http/Controllers/Hotel/HotelPageController.php:94
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:98
  * @route '/facilities/steam-and-sauna'
  */
         steamAndSaunaForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -399,7 +399,7 @@ steamAndSauna.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::steamAndSauna
- * @see app/Http/Controllers/Hotel/HotelPageController.php:94
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:98
  * @route '/facilities/steam-and-sauna'
  */
         steamAndSaunaForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -415,7 +415,7 @@ steamAndSauna.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
     steamAndSauna.form = steamAndSaunaForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::laundry
- * @see app/Http/Controllers/Hotel/HotelPageController.php:99
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:103
  * @route '/facilities/laundry'
  */
 export const laundry = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -430,7 +430,7 @@ laundry.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::laundry
- * @see app/Http/Controllers/Hotel/HotelPageController.php:99
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:103
  * @route '/facilities/laundry'
  */
 laundry.url = (options?: RouteQueryOptions) => {
@@ -439,7 +439,7 @@ laundry.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::laundry
- * @see app/Http/Controllers/Hotel/HotelPageController.php:99
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:103
  * @route '/facilities/laundry'
  */
 laundry.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -448,7 +448,7 @@ laundry.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::laundry
- * @see app/Http/Controllers/Hotel/HotelPageController.php:99
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:103
  * @route '/facilities/laundry'
  */
 laundry.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -458,7 +458,7 @@ laundry.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::laundry
- * @see app/Http/Controllers/Hotel/HotelPageController.php:99
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:103
  * @route '/facilities/laundry'
  */
     const laundryForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -468,7 +468,7 @@ laundry.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::laundry
- * @see app/Http/Controllers/Hotel/HotelPageController.php:99
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:103
  * @route '/facilities/laundry'
  */
         laundryForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -477,7 +477,7 @@ laundry.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::laundry
- * @see app/Http/Controllers/Hotel/HotelPageController.php:99
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:103
  * @route '/facilities/laundry'
  */
         laundryForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -493,7 +493,7 @@ laundry.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     laundry.form = laundryForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::golf
- * @see app/Http/Controllers/Hotel/HotelPageController.php:104
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:108
  * @route '/facilities/golf'
  */
 export const golf = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -508,7 +508,7 @@ golf.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::golf
- * @see app/Http/Controllers/Hotel/HotelPageController.php:104
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:108
  * @route '/facilities/golf'
  */
 golf.url = (options?: RouteQueryOptions) => {
@@ -517,7 +517,7 @@ golf.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::golf
- * @see app/Http/Controllers/Hotel/HotelPageController.php:104
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:108
  * @route '/facilities/golf'
  */
 golf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -526,7 +526,7 @@ golf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::golf
- * @see app/Http/Controllers/Hotel/HotelPageController.php:104
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:108
  * @route '/facilities/golf'
  */
 golf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -536,7 +536,7 @@ golf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::golf
- * @see app/Http/Controllers/Hotel/HotelPageController.php:104
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:108
  * @route '/facilities/golf'
  */
     const golfForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -546,7 +546,7 @@ golf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::golf
- * @see app/Http/Controllers/Hotel/HotelPageController.php:104
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:108
  * @route '/facilities/golf'
  */
         golfForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -555,7 +555,7 @@ golf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::golf
- * @see app/Http/Controllers/Hotel/HotelPageController.php:104
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:108
  * @route '/facilities/golf'
  */
         golfForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -571,7 +571,7 @@ golf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     golf.form = golfForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::spaAndMassage
- * @see app/Http/Controllers/Hotel/HotelPageController.php:109
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:113
  * @route '/facilities/spa-and-massage'
  */
 export const spaAndMassage = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -586,7 +586,7 @@ spaAndMassage.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::spaAndMassage
- * @see app/Http/Controllers/Hotel/HotelPageController.php:109
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:113
  * @route '/facilities/spa-and-massage'
  */
 spaAndMassage.url = (options?: RouteQueryOptions) => {
@@ -595,7 +595,7 @@ spaAndMassage.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::spaAndMassage
- * @see app/Http/Controllers/Hotel/HotelPageController.php:109
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:113
  * @route '/facilities/spa-and-massage'
  */
 spaAndMassage.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -604,7 +604,7 @@ spaAndMassage.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::spaAndMassage
- * @see app/Http/Controllers/Hotel/HotelPageController.php:109
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:113
  * @route '/facilities/spa-and-massage'
  */
 spaAndMassage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -614,7 +614,7 @@ spaAndMassage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::spaAndMassage
- * @see app/Http/Controllers/Hotel/HotelPageController.php:109
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:113
  * @route '/facilities/spa-and-massage'
  */
     const spaAndMassageForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -624,7 +624,7 @@ spaAndMassage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::spaAndMassage
- * @see app/Http/Controllers/Hotel/HotelPageController.php:109
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:113
  * @route '/facilities/spa-and-massage'
  */
         spaAndMassageForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -633,7 +633,7 @@ spaAndMassage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::spaAndMassage
- * @see app/Http/Controllers/Hotel/HotelPageController.php:109
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:113
  * @route '/facilities/spa-and-massage'
  */
         spaAndMassageForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -649,7 +649,7 @@ spaAndMassage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => (
     spaAndMassage.form = spaAndMassageForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::destinations
- * @see app/Http/Controllers/Hotel/HotelPageController.php:114
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:118
  * @route '/destinations'
  */
 export const destinations = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -664,7 +664,7 @@ destinations.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::destinations
- * @see app/Http/Controllers/Hotel/HotelPageController.php:114
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:118
  * @route '/destinations'
  */
 destinations.url = (options?: RouteQueryOptions) => {
@@ -673,7 +673,7 @@ destinations.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::destinations
- * @see app/Http/Controllers/Hotel/HotelPageController.php:114
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:118
  * @route '/destinations'
  */
 destinations.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -682,7 +682,7 @@ destinations.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::destinations
- * @see app/Http/Controllers/Hotel/HotelPageController.php:114
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:118
  * @route '/destinations'
  */
 destinations.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -692,7 +692,7 @@ destinations.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::destinations
- * @see app/Http/Controllers/Hotel/HotelPageController.php:114
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:118
  * @route '/destinations'
  */
     const destinationsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -702,7 +702,7 @@ destinations.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::destinations
- * @see app/Http/Controllers/Hotel/HotelPageController.php:114
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:118
  * @route '/destinations'
  */
         destinationsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -711,7 +711,7 @@ destinations.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::destinations
- * @see app/Http/Controllers/Hotel/HotelPageController.php:114
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:118
  * @route '/destinations'
  */
         destinationsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -727,7 +727,7 @@ destinations.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     destinations.form = destinationsForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::experiences
- * @see app/Http/Controllers/Hotel/HotelPageController.php:199
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:203
  * @route '/experiences'
  */
 export const experiences = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -742,7 +742,7 @@ experiences.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::experiences
- * @see app/Http/Controllers/Hotel/HotelPageController.php:199
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:203
  * @route '/experiences'
  */
 experiences.url = (options?: RouteQueryOptions) => {
@@ -751,7 +751,7 @@ experiences.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::experiences
- * @see app/Http/Controllers/Hotel/HotelPageController.php:199
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:203
  * @route '/experiences'
  */
 experiences.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -760,7 +760,7 @@ experiences.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::experiences
- * @see app/Http/Controllers/Hotel/HotelPageController.php:199
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:203
  * @route '/experiences'
  */
 experiences.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -770,7 +770,7 @@ experiences.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::experiences
- * @see app/Http/Controllers/Hotel/HotelPageController.php:199
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:203
  * @route '/experiences'
  */
     const experiencesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -780,7 +780,7 @@ experiences.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::experiences
- * @see app/Http/Controllers/Hotel/HotelPageController.php:199
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:203
  * @route '/experiences'
  */
         experiencesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -789,7 +789,7 @@ experiences.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::experiences
- * @see app/Http/Controllers/Hotel/HotelPageController.php:199
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:203
  * @route '/experiences'
  */
         experiencesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -805,7 +805,7 @@ experiences.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     experiences.form = experiencesForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::reviews
- * @see app/Http/Controllers/Hotel/HotelPageController.php:204
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:208
  * @route '/reviews'
  */
 export const reviews = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -820,7 +820,7 @@ reviews.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::reviews
- * @see app/Http/Controllers/Hotel/HotelPageController.php:204
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:208
  * @route '/reviews'
  */
 reviews.url = (options?: RouteQueryOptions) => {
@@ -829,7 +829,7 @@ reviews.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::reviews
- * @see app/Http/Controllers/Hotel/HotelPageController.php:204
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:208
  * @route '/reviews'
  */
 reviews.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -838,7 +838,7 @@ reviews.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::reviews
- * @see app/Http/Controllers/Hotel/HotelPageController.php:204
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:208
  * @route '/reviews'
  */
 reviews.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -848,7 +848,7 @@ reviews.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::reviews
- * @see app/Http/Controllers/Hotel/HotelPageController.php:204
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:208
  * @route '/reviews'
  */
     const reviewsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -858,7 +858,7 @@ reviews.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::reviews
- * @see app/Http/Controllers/Hotel/HotelPageController.php:204
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:208
  * @route '/reviews'
  */
         reviewsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -867,7 +867,7 @@ reviews.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::reviews
- * @see app/Http/Controllers/Hotel/HotelPageController.php:204
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:208
  * @route '/reviews'
  */
         reviewsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -883,7 +883,7 @@ reviews.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     reviews.form = reviewsForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::about
- * @see app/Http/Controllers/Hotel/HotelPageController.php:209
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:213
  * @route '/about'
  */
 export const about = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -898,7 +898,7 @@ about.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::about
- * @see app/Http/Controllers/Hotel/HotelPageController.php:209
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:213
  * @route '/about'
  */
 about.url = (options?: RouteQueryOptions) => {
@@ -907,7 +907,7 @@ about.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::about
- * @see app/Http/Controllers/Hotel/HotelPageController.php:209
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:213
  * @route '/about'
  */
 about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -916,7 +916,7 @@ about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::about
- * @see app/Http/Controllers/Hotel/HotelPageController.php:209
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:213
  * @route '/about'
  */
 about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -926,7 +926,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::about
- * @see app/Http/Controllers/Hotel/HotelPageController.php:209
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:213
  * @route '/about'
  */
     const aboutForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -936,7 +936,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::about
- * @see app/Http/Controllers/Hotel/HotelPageController.php:209
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:213
  * @route '/about'
  */
         aboutForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -945,7 +945,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::about
- * @see app/Http/Controllers/Hotel/HotelPageController.php:209
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:213
  * @route '/about'
  */
         aboutForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -961,7 +961,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     about.form = aboutForm
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::contact
- * @see app/Http/Controllers/Hotel/HotelPageController.php:224
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:228
  * @route '/contact'
  */
 export const contact = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -976,7 +976,7 @@ contact.definition = {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::contact
- * @see app/Http/Controllers/Hotel/HotelPageController.php:224
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:228
  * @route '/contact'
  */
 contact.url = (options?: RouteQueryOptions) => {
@@ -985,7 +985,7 @@ contact.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::contact
- * @see app/Http/Controllers/Hotel/HotelPageController.php:224
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:228
  * @route '/contact'
  */
 contact.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -994,7 +994,7 @@ contact.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::contact
- * @see app/Http/Controllers/Hotel/HotelPageController.php:224
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:228
  * @route '/contact'
  */
 contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -1004,7 +1004,7 @@ contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::contact
- * @see app/Http/Controllers/Hotel/HotelPageController.php:224
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:228
  * @route '/contact'
  */
     const contactForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1014,7 +1014,7 @@ contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::contact
- * @see app/Http/Controllers/Hotel/HotelPageController.php:224
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:228
  * @route '/contact'
  */
         contactForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1023,7 +1023,7 @@ contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Hotel\HotelPageController::contact
- * @see app/Http/Controllers/Hotel/HotelPageController.php:224
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:228
  * @route '/contact'
  */
         contactForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -1037,6 +1037,61 @@ contact.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
     
     contact.form = contactForm
-const HotelPageController = { suites, suiteDetail, mekongViewPool, gym, steamAndSauna, laundry, golf, spaAndMassage, destinations, experiences, reviews, about, contact }
+/**
+* @see \App\Http\Controllers\Hotel\HotelPageController::storeContact
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:235
+ * @route '/contact'
+ */
+export const storeContact = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: storeContact.url(options),
+    method: 'post',
+})
+
+storeContact.definition = {
+    methods: ["post"],
+    url: '/contact',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Hotel\HotelPageController::storeContact
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:235
+ * @route '/contact'
+ */
+storeContact.url = (options?: RouteQueryOptions) => {
+    return storeContact.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Hotel\HotelPageController::storeContact
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:235
+ * @route '/contact'
+ */
+storeContact.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: storeContact.url(options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\Hotel\HotelPageController::storeContact
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:235
+ * @route '/contact'
+ */
+    const storeContactForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: storeContact.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\Hotel\HotelPageController::storeContact
+ * @see app/Http/Controllers/Hotel/HotelPageController.php:235
+ * @route '/contact'
+ */
+        storeContactForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: storeContact.url(options),
+            method: 'post',
+        })
+    
+    storeContact.form = storeContactForm
+const HotelPageController = { suites, suiteDetail, mekongViewPool, gym, steamAndSauna, laundry, golf, spaAndMassage, destinations, experiences, reviews, about, contact, storeContact }
 
 export default HotelPageController

@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import {
     ArrowRight,
     Building2,
@@ -16,7 +16,9 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import InputError from '@/components/input-error';
 import { ScrollRevealSection } from '@/components/hotel/scroll-reveal-section';
+import { Spinner } from '@/components/ui/spinner';
 import { HotelLayout } from '@/layouts/hotel/hotel-layout';
 import { login, register } from '@/routes';
 
@@ -137,30 +139,40 @@ const INITIAL_FORM = {
     message: '',
 };
 
-export default function ContactPage() {
+export default function ContactPage({ submittedInquiry = null }) {
+    const { auth } = usePage().props;
     const [heroLoaded, setHeroLoaded] = useState(false);
-    const [form, setForm] = useState(INITIAL_FORM);
-    const [submittedInquiry, setSubmittedInquiry] = useState(null);
+    const [dismissedConfirmation, setDismissedConfirmation] = useState(false);
     const [openFaq, setOpenFaq] = useState(0);
 
-    const handleChange = (field, value) => {
-        setForm((prev) => ({ ...prev, [field]: value }));
-    };
+    const { data, setData, post, processing, errors, reset } = useForm({
+        name: auth?.user?.name ?? INITIAL_FORM.name,
+        email: auth?.user?.email ?? INITIAL_FORM.email,
+        phone: auth?.user?.phone ?? INITIAL_FORM.phone,
+        destination: INITIAL_FORM.destination,
+        topic: INITIAL_FORM.topic,
+        dates: INITIAL_FORM.dates,
+        message: INITIAL_FORM.message,
+    });
+
+    const showConfirmation =
+        Boolean(submittedInquiry) && !dismissedConfirmation;
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-            toast.error('Please fill in your name, email, and message.');
-            return;
-        }
-
-        setSubmittedInquiry({
-            ...form,
-            reference: `GS-INQ-${Math.floor(1000 + Math.random() * 9000)}`,
+        setDismissedConfirmation(false);
+        post('/contact', {
+            preserveScroll: true,
+            onSuccess: () => {
+                toast.success(
+                    'Your inquiry has been saved and routed to our hospitality desk.',
+                );
+                reset('dates', 'message');
+            },
+            onError: () => {
+                toast.error('Please review the highlighted inquiry fields.');
+            },
         });
-        toast.success(
-            'Your inquiry has been received by our hospitality desk.',
-        );
     };
 
     return (
@@ -283,7 +295,7 @@ export default function ContactPage() {
                                     will follow up shortly.
                                 </p>
 
-                                {submittedInquiry ? (
+                                {showConfirmation && submittedInquiry ? (
                                     <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 dark:border-emerald-900/60 dark:bg-emerald-950/30">
                                         <div className="flex items-start gap-3">
                                             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -318,14 +330,11 @@ export default function ContactPage() {
                                                 <div className="mt-5 flex flex-wrap gap-3">
                                                     <button
                                                         type="button"
-                                                        onClick={() => {
-                                                            setSubmittedInquiry(
-                                                                null,
-                                                            );
-                                                            setForm(
-                                                                INITIAL_FORM,
-                                                            );
-                                                        }}
+                                                        onClick={() =>
+                                                            setDismissedConfirmation(
+                                                                true,
+                                                            )
+                                                        }
                                                         className="rounded-full bg-stone-900 px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-stone-800 dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#e5be74]"
                                                     >
                                                         Send Another Inquiry
@@ -359,15 +368,19 @@ export default function ContactPage() {
                                                 id="contact-name"
                                                 type="text"
                                                 required
-                                                value={form.name}
+                                                value={data.name}
                                                 onChange={(e) =>
-                                                    handleChange(
+                                                    setData(
                                                         'name',
                                                         e.target.value,
                                                     )
                                                 }
                                                 placeholder="Sokha Chan"
                                                 className="mt-2 h-11 w-full rounded-xl border border-stone-200 bg-[#FAF8F5]/70 px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#B5893D] focus:ring-2 focus:ring-[#B5893D]/20 focus:outline-none dark:border-stone-800 dark:bg-[#11100E] dark:text-stone-100 dark:focus:border-[#D4AD63]"
+                                            />
+                                            <InputError
+                                                message={errors.name}
+                                                className="mt-1"
                                             />
                                         </div>
 
@@ -382,15 +395,19 @@ export default function ContactPage() {
                                                 id="contact-email"
                                                 type="email"
                                                 required
-                                                value={form.email}
+                                                value={data.email}
                                                 onChange={(e) =>
-                                                    handleChange(
+                                                    setData(
                                                         'email',
                                                         e.target.value,
                                                     )
                                                 }
                                                 placeholder="guest@example.com"
                                                 className="mt-2 h-11 w-full rounded-xl border border-stone-200 bg-[#FAF8F5]/70 px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#B5893D] focus:ring-2 focus:ring-[#B5893D]/20 focus:outline-none dark:border-stone-800 dark:bg-[#11100E] dark:text-stone-100 dark:focus:border-[#D4AD63]"
+                                            />
+                                            <InputError
+                                                message={errors.email}
+                                                className="mt-1"
                                             />
                                         </div>
 
@@ -404,15 +421,19 @@ export default function ContactPage() {
                                             <input
                                                 id="contact-phone"
                                                 type="tel"
-                                                value={form.phone}
+                                                value={data.phone}
                                                 onChange={(e) =>
-                                                    handleChange(
+                                                    setData(
                                                         'phone',
                                                         e.target.value,
                                                     )
                                                 }
                                                 placeholder="+855 12 345 678"
                                                 className="mt-2 h-11 w-full rounded-xl border border-stone-200 bg-[#FAF8F5]/70 px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#B5893D] focus:ring-2 focus:ring-[#B5893D]/20 focus:outline-none dark:border-stone-800 dark:bg-[#11100E] dark:text-stone-100 dark:focus:border-[#D4AD63]"
+                                            />
+                                            <InputError
+                                                message={errors.phone}
+                                                className="mt-1"
                                             />
                                         </div>
 
@@ -425,9 +446,9 @@ export default function ContactPage() {
                                             </label>
                                             <select
                                                 id="contact-destination"
-                                                value={form.destination}
+                                                value={data.destination}
                                                 onChange={(e) =>
-                                                    handleChange(
+                                                    setData(
                                                         'destination',
                                                         e.target.value,
                                                     )
@@ -447,6 +468,10 @@ export default function ContactPage() {
                                                     Multi-Destination Itinerary
                                                 </option>
                                             </select>
+                                            <InputError
+                                                message={errors.destination}
+                                                className="mt-1"
+                                            />
                                         </div>
 
                                         <div>
@@ -458,9 +483,9 @@ export default function ContactPage() {
                                             </label>
                                             <select
                                                 id="contact-topic"
-                                                value={form.topic}
+                                                value={data.topic}
                                                 onChange={(e) =>
-                                                    handleChange(
+                                                    setData(
                                                         'topic',
                                                         e.target.value,
                                                     )
@@ -476,6 +501,10 @@ export default function ContactPage() {
                                                     </option>
                                                 ))}
                                             </select>
+                                            <InputError
+                                                message={errors.topic}
+                                                className="mt-1"
+                                            />
                                         </div>
 
                                         <div>
@@ -488,15 +517,19 @@ export default function ContactPage() {
                                             <input
                                                 id="contact-dates"
                                                 type="text"
-                                                value={form.dates}
+                                                value={data.dates}
                                                 onChange={(e) =>
-                                                    handleChange(
+                                                    setData(
                                                         'dates',
                                                         e.target.value,
                                                     )
                                                 }
                                                 placeholder="e.g. Dec 20 - Dec 24, 2 guests"
                                                 className="mt-2 h-11 w-full rounded-xl border border-stone-200 bg-[#FAF8F5]/70 px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#B5893D] focus:ring-2 focus:ring-[#B5893D]/20 focus:outline-none dark:border-stone-800 dark:bg-[#11100E] dark:text-stone-100 dark:focus:border-[#D4AD63]"
+                                            />
+                                            <InputError
+                                                message={errors.dates}
+                                                className="mt-1"
                                             />
                                         </div>
 
@@ -511,9 +544,9 @@ export default function ContactPage() {
                                                 id="contact-message"
                                                 rows={4}
                                                 required
-                                                value={form.message}
+                                                value={data.message}
                                                 onChange={(e) =>
-                                                    handleChange(
+                                                    setData(
                                                         'message',
                                                         e.target.value,
                                                     )
@@ -521,14 +554,23 @@ export default function ContactPage() {
                                                 placeholder="Tell us about your preferred suite category, airport pickup, temple guide, or wellness booking..."
                                                 className="mt-2 w-full rounded-xl border border-stone-200 bg-[#FAF8F5]/70 p-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#B5893D] focus:ring-2 focus:ring-[#B5893D]/20 focus:outline-none dark:border-stone-800 dark:bg-[#11100E] dark:text-stone-100 dark:focus:border-[#D4AD63]"
                                             />
+                                            <InputError
+                                                message={errors.message}
+                                                className="mt-1"
+                                            />
                                         </div>
 
                                         <div className="sm:col-span-2">
                                             <button
                                                 type="submit"
-                                                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-6 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#B5893D] sm:w-auto dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#e5be74]"
+                                                disabled={processing}
+                                                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-6 text-xs font-semibold tracking-wider text-white uppercase transition hover:bg-[#B5893D] disabled:opacity-60 sm:w-auto dark:bg-[#D4AD63] dark:text-stone-950 dark:hover:bg-[#e5be74]"
                                             >
-                                                <Send className="h-3.5 w-3.5" />
+                                                {processing ? (
+                                                    <Spinner />
+                                                ) : (
+                                                    <Send className="h-3.5 w-3.5" />
+                                                )}
                                                 <span>Send Inquiry</span>
                                             </button>
                                         </div>

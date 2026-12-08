@@ -7,6 +7,11 @@ import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
+    define: {
+        'import.meta.env.VITE_IS_VERCEL': JSON.stringify(
+            Boolean(process.env.VERCEL),
+        ),
+    },
     plugins: lazyPlugins(() => [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.jsx'],

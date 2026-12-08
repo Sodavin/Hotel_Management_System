@@ -25,11 +25,28 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (app()->isProduction()) {
+        if ($this->shouldForceHttps()) {
             URL::forceScheme('https');
         }
 
         $this->configureDefaults();
+    }
+
+    /**
+     * Determine whether generated URLs should force the HTTPS scheme.
+     */
+    protected function shouldForceHttps(): bool
+    {
+        $configured = config('app.force_https');
+        if ($configured !== null && $configured !== '') {
+            return filter_var($configured, FILTER_VALIDATE_BOOLEAN);
+        }
+
+        $vercel = $_ENV['VERCEL'] ?? $_SERVER['VERCEL'] ?? getenv('VERCEL');
+        $isVercel = $vercel !== false && $vercel !== '';
+
+        return app()->isProduction()
+            && ($isVercel || str_starts_with((string) config('app.url'), 'https://'));
     }
 
     /**

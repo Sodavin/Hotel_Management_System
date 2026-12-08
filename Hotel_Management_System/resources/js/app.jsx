@@ -10,6 +10,9 @@ import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 const appName = import.meta.env.VITE_APP_NAME || 'GrandStay Hotel';
+const showVercelAnalytics =
+    Boolean(import.meta.env.VITE_IS_VERCEL) ||
+    import.meta.env.VITE_VERCEL_ANALYTICS === 'true';
 const HOTEL_PAGE_PREFIXES = [
     'home/',
     'suites/',
@@ -44,7 +47,7 @@ void createInertiaApp({
                 {app}
                 <BackToTop />
                 <Toaster />
-                <Analytics />
+                {showVercelAnalytics && <Analytics />}
             </TooltipProvider>
         );
     },
